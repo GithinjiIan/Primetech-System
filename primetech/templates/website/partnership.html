@@ -1,199 +1,560 @@
 {% extends 'website/base.html' %}
 {% load static %}
 
-{% block title %}Partnership | PrimeTech Foundation{% endblock %}
+{% block title %}Partner with PrimeTech Foundation{% endblock %}
 
 {% block extra_css %}
 <style>
-    .partnership-hero {
-        background: radial-gradient(circle at 80% 30%, rgba(0, 162, 255, 0.82) 0%, transparent 50%),
+    /* ---- Hero Overlay ---- */
+    .partner-hero {
+        background: radial-gradient(circle at 80% 20%, rgba(0, 162, 255, 0.25) 0%, transparent 60%),
+                    radial-gradient(circle at 20% 80%, rgba(247, 148, 29, 0.15) 0%, transparent 50%),
                     var(--brand-dark);
-        min-height: 75vh;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
     }
-    .activity-item {
-        border-left: 4px solid var(--brand-orange);
-        transition: transform 0.3s;
+    .partner-hero::after {
+        content: 'PARTNER';
+        position: absolute;
+        right: -20px;
+        bottom: -60px;
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(100px, 18vw, 280px);
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.03);
+        letter-spacing: -6px;
+        pointer-events: none;
+        z-index: 0;
     }
-    .activity-item:hover {
-        transform: translateY(-5px);
+    .partner-hero .container {
+        position: relative;
+        z-index: 1;
     }
-    
+
+    /* ---- Stat Cards ---- */
+    .stat-glow {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stat-glow:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ---- Model Cards ---- */
+    .model-card {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(2px);
+    }
+    .model-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--brand-orange);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .model-card .badge-best {
+        background: var(--brand-orange);
+        color: #000;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* ---- Step Circles ---- */
+    .step-circle {
+        width: 64px;
+        height: 64px;
+        background: var(--brand-orange);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin: 0 auto 1rem;
+        transition: transform 0.3s ease;
+        box-shadow: 0 8px 20px rgba(247, 148, 29, 0.25);
+    }
+    .step-item:hover .step-circle {
+        transform: scale(1.08) rotate(-2deg);
+    }
+    .step-connector {
+        height: 3px;
+        background: linear-gradient(90deg, var(--brand-orange), var(--brand-accent));
+        width: 60%;
+        margin: 0 auto;
+    }
     @media (max-width: 768px) {
-        .partnership-hero {
-            min-height: 50vh;
-            padding: 140px 0 60px;
-            background-position: center;
+        .step-connector {
+            width: 20%;
         }
     }
 
+    /* ---- Condition Icons ---- */
+    .condition-card {
+        border-left: 4px solid var(--brand-orange);
+        transition: background 0.2s;
+    }
+    .condition-card:hover {
+        background: rgba(247, 148, 29, 0.05);
+    }
+
+    /* ---- Form Enhancement ---- */
+    .partner-form-wrapper {
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 24px 60px rgba(2, 10, 27, 0.08);
+        padding: 2rem;
+    }
+    @media (min-width: 768px) {
+        .partner-form-wrapper {
+            padding: 3rem;
+        }
+    }
+
+    /* ---- Responsive tweaks ---- */
+    @media (max-width: 576px) {
+        .partner-hero {
+            min-height: 50vh;
+        }
+        .step-circle {
+            width: 52px;
+            height: 52px;
+            font-size: 1.25rem;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Hero -->
-<section class="partnership-hero text-typewriter d-flex align-items-center text-white">
-    <div class="container py-5" data-aos="fade-up">
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="partner-hero text-white">
+    <div class="container py-5">
         <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="display-3 fw-bold mb-4 ">Join Hands With PrimeTech Foundation</h2>
-                <p class="lead mb-4 text-brand-orange">Together, we can create lasting impact and drive positive change in our communities.</p>
-                <a href="#partnership-form" class="btn btn-orange btn-lg rounded-pill px-5">Become a Partner Today</a>
+            <div class="col-lg-8" data-aos="fade-up">
+                <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">#ImpactTogether</span>
+                <h1 class="display-3 fw-bold mb-4">
+                    Amplify Your <br class="d-none d-sm-block">
+                    <span class="text-brand-orange">Social Impact</span>
+                </h1>
+                <p class="lead mb-4 text-white-50">
+                    Align your brand with Africa's tech revolution. Empower thousands of 
+                    youths with digital skills while achieving your CSR and business 
+                    development goals.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#partner-form" class="btn btn-orange btn-lg rounded-pill px-5">
+                        Become a Partner <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#partner-models" class="btn btn-outline-orange btn-lg rounded-pill px-4">
+                        Explore Models
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Quick Stats -->
+        <div class="row g-3 mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-6 col-md-3">
+                <div class="stat-glow p-3 rounded-4 text-center">
+                    <div class="fs-1 fw-bold text-brand-orange">500+</div>
+                    <p class="small text-white-50 mb-0">Youth Trained Annually</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-glow p-3 rounded-4 text-center">
+                    <div class="fs-1 fw-bold text-brand-orange">85%</div>
+                    <p class="small text-white-50 mb-0">Graduate Employability</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-glow p-3 rounded-4 text-center">
+                    <div class="fs-1 fw-bold text-brand-orange">25+</div>
+                    <p class="small text-white-50 mb-0">Active Partnerships</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-glow p-3 rounded-4 text-center">
+                    <div class="fs-1 fw-bold text-brand-orange">4</div>
+                    <p class="small text-white-50 mb-0">Countries Reached</p>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Benefits -->
+<!-- ============================================================
+     WHY PARTNER (BENEFITS)
+     ============================================================ -->
 <section class="py-5 bg-white">
     <div class="container">
-        <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">Why Partner With Us?</h2>
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Why Join Us</span>
+            <h2 class="display-5 fw-bold text-brand-dark">A Partnership That <br class="d-sm-none">Moves the Needle</h2>
+            <p class="fs-5 text-muted">We design collaborations that deliver measurable value for both parties.</p>
+        </div>
         <div class="row g-4">
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-center p-4">
-                    <i class="fas fa-handshake fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Strategic Alignment</h3>
-                    <p class="small text-muted">Align your brand with meaningful social impact and CSR goals.</p>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-4 bg-light rounded-4 h-100 text-center">
+                    <i class="fas fa-bullseye fa-3x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">Strategic CSR</h4>
+                    <p class="small text-muted">Fulfill your ESG goals by directly impacting education and digital inclusion.</p>
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-                <div class="text-center p-4">
-                    <i class="fas fa-chart-line fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Brand Visibility</h3>
-                    <p class="small text-muted">Gain exposure through our programs, events, and digital platforms.</p>
-                </div>
-            </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-                <div class="text-center p-4">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-4 bg-light rounded-4 h-100 text-center">
                     <i class="fas fa-users fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Community Engagement</h3>
-                    <p class="small text-muted">Connect with communities and stakeholders who share your values.</p>
+                    <h4 class="h5 fw-bold">Talent Pipeline</h4>
+                    <p class="small text-muted">Access a pool of job-ready, tech-savvy graduates for your organization.</p>
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
-                <div class="text-center p-4">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="p-4 bg-light rounded-4 h-100 text-center">
+                    <i class="fas fa-chart-line fa-3x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">Brand Visibility</h4>
+                    <p class="small text-muted">Feature across our digital platforms, events, and media coverage.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="p-4 bg-light rounded-4 h-100 text-center">
                     <i class="fas fa-lightbulb fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Innovation</h3>
-                    <p class="small text-muted">Collaborate on innovative solutions to pressing social challenges.</p>
+                    <h4 class="h5 fw-bold">Innovation Access</h4>
+                    <p class="small text-muted">Co-create solutions and gain early insights into emerging tech trends.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Conditions -->
-<section class="py-5 bg-brand-dark text-white">
-    <div class="container" data-aos="fade-up">
-        <h2 class="text-center text-brand-orange display-5 mb-5">Partnership Conditions</h2>
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <ol class="fs-5">
-                    <li>Partners must align with PrimeTech Foundation's mission and values.</li>
-                    <li>Financial commitments must be fulfilled as agreed in the partnership terms.</li>
-                    <li>Partners are expected to maintain ethical business practices.</li>
-                    <li>Brand usage guidelines must be followed when referencing the partnership.</li>
-                    <li>Partnerships are subject to annual review for renewal.</li>
-                    <li>Both parties must agree to transparent communication and reporting.</li>
-                </ol>
-                <p class="mt-3">By submitting the partnership form, you acknowledge that you have read and agree to these conditions.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- Partnership Form -->
-<section id="partnership-form" class="py-5 bg-white">
-    <div class="container" data-aos="fade-up">
-        <h2 class="text-center display-5 fw-bold text-brand-dark mb-5">Partnership Application</h2>
-        <form class="bg-light p-4 rounded-3 mx-auto" style="max-width:920px;">
-            <!-- Personal Info -->
-            <fieldset class="mb-4">
-                <legend class="h5 fw-bold pb-2 border-bottom">Personal Information</legend>
-                <div class="row g-3">
-                    <div class="col-12"><input class="form-control" placeholder="Full Name*" required></div>
-                    <div class="col-md-6"><input type="email" class="form-control" placeholder="Email*" required></div>
-                    <div class="col-md-6"><input type="tel" class="form-control" placeholder="Phone*" required></div>
-                    <div class="col-12"><input class="form-control" placeholder="Position or Title"></div>
-                </div>
-            </fieldset>
-            <!-- Company Info -->
-            <fieldset class="mb-4">
-                <legend class="h5 fw-bold pb-2 border-bottom">Company Information (if applicable)</legend>
-                <div class="row g-3">
-                    <div class="col-12"><input class="form-control" placeholder="Company/Organization Name"></div>
-                    <div class="col-md-6">
-                        <select class="form-select"><option>Select Industry</option><option>Technology</option><option>Education</option></select>
-                    </div>
-                    <div class="col-md-6"><input  class="form-control" placeholder="Website"></div>
-                </div>
-            </fieldset>
-            <!-- Partnership Details -->
-            <fieldset class="mb-4">
-                <legend class="h5 fw-bold pb-2 border-bottom">Partnership Details</legend>
-                <div class="row g-3">
-                    <div class="col-12">
-                        <select class="form-select" name="partnership_type" required>
-                            <option>Select Partnership Type</option>
-                            <option value="financial_support">Financial Support</option>
-                            <option value="in_kind_donations">In-Kind Donations</option>
-                            <option value="volunteer_program">Volunteer Program</option>
-                            <option value="corporate_sponsorship">Corporate Sponsorship</option>
-                        </select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label fw-semibold" for="interested_in">Areas of Interest</label>
-                        <div class="d-flex flex-wrap gap-3">
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="education" id="education"> <label class="form-check-label" for="education">Education</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="technology" id="technology"> <label class="form-check-label" for="technology">Technology Access</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="youth" id="youth"> <label class="form-check-label" for="youth">Youth Empowerment</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="community" id="community"> <label class="form-check-label" for="community">Community Development</label></div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <textarea class="form-control" rows="4" placeholder="Tell us about your partnership proposal*" required></textarea>
-                    </div>
-                </div>
-            </fieldset>
-            <div class="form-check mb-3">
-                <a href="#partnership-conditions" class="text-decoration-none">Read partnership conditions</a>
-                <input class="form-check-input" type="checkbox" required id="agreeTerms">
-                <label class="form-check-label small" for="agreeTerms">I have read and agree to the partnership conditions.</label>
-            </div>
-            <button type="submit" class="btn btn-orange rounded-pill px-5 w-100">Submit Application</button>
-        </form>
-    </div>
-</section>
-
-<!-- Partnership Types -->
-<section class="py-5 bg-brand-dark text-white">
+<!-- ============================================================
+     PARTNERSHIP MODELS
+     ============================================================ -->
+<section id="partner-models" class="py-5 bg-brand-dark text-white">
     <div class="container">
-        <h2 class="text-center text-brand-orange display-5 mb-5" data-aos="fade-up">Our Partnership Models</h2>
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Choose Your Model</span>
+            <h2 class="display-5 fw-bold text-brand-orange">Ways to <span class="text-white">Collaborate</span></h2>
+            <p class="text-white-50">Flexible engagement options designed to match your capacity and goals.</p>
+        </div>
         <div class="row g-4">
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 rounded-3 border border-secondary h-100">
-                    <h3 class="h5 fw-bold">Corporate Sponsorship</h3>
-                    <p class="small text-white-50">Align your brand with our initiatives through financial support and shared visibility.</p>
+            <!-- Model 1 -->
+            <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="100">
+                <div class="model-card p-4 rounded-4 h-100">
+                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">⭐ Best for CSR</span>
+                    <i class="fas fa-hand-holding-usd fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">Corporate Sponsorship</h4>
+                    <p class="small text-white-50">Financial support for our core programs, events, or scholarships.</p>
+                    <ul class="list-unstyled small mt-3">
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Logo placement on all materials</li>
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Speaking opportunities</li>
+                        <li><i class="fas fa-check-circle text-brand-orange me-2"></i>Impact reporting</li>
+                    </ul>
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 rounded-3 border border-secondary h-100">
-                    <h3 class="h5 fw-bold">In-Kind Partnerships</h3>
-                    <p class="small text-white-50">Contribute products, services, or expertise that directly support our programs.</p>
+            <!-- Model 2 -->
+            <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="200">
+                <div class="model-card p-4 rounded-4 h-100">
+                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">💡 Best for Tech Firms</span>
+                    <i class="fas fa-laptop-code fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">In-Kind &amp; Tech</h4>
+                    <p class="small text-white-50">Donate software, hardware, cloud credits, or pro-bono expertise.</p>
+                    <ul class="list-unstyled small mt-3">
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Product exposure to 500+ learners</li>
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>User feedback &amp; testing</li>
+                        <li><i class="fas fa-check-circle text-brand-orange me-2"></i>Co-marketing opportunities</li>
+                    </ul>
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 rounded-3 border border-secondary h-100">
-                    <h3 class="h5 fw-bold">Strategic Alliances</h3>
-                    <p class="small text-white-50">Long-term collaborations that combine resources for maximum impact.</p>
+            <!-- Model 3 -->
+            <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="300">
+                <div class="model-card p-4 rounded-4 h-100">
+                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">🤝 Best for Institutions</span>
+                    <i class="fas fa-university fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">Strategic Alliance</h4>
+                    <p class="small text-white-50">Long-term collaboration with universities, government, or NGOs.</p>
+                    <ul class="list-unstyled small mt-3">
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Joint research &amp; curriculum</li>
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Staff exchange &amp; training</li>
+                        <li><i class="fas fa-check-circle text-brand-orange me-2"></i>Co-branded initiatives</li>
+                    </ul>
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
-                <div class="p-4 rounded-3 border border-secondary h-100">
-                    <h3 class="h5 fw-bold">Employee Engagement</h3>
-                    <p class="small text-white-50">Opportunities for your team to volunteer, mentor, or participate in our activities.</p>
+            <!-- Model 4 -->
+            <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="400">
+                <div class="model-card p-4 rounded-4 h-100">
+                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">🧑‍🏫 Best for Teams</span>
+                    <i class="fas fa-user-plus fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h5 fw-bold">Employee Engagement</h4>
+                    <p class="small text-white-50">Your team volunteers, mentors, or participates in our programs.</p>
+                    <ul class="list-unstyled small mt-3">
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Team-building experiences</li>
+                        <li class="mb-1"><i class="fas fa-check-circle text-brand-orange me-2"></i>Mentorship roles</li>
+                        <li><i class="fas fa-check-circle text-brand-orange me-2"></i>Employee satisfaction boost</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- ============================================================
+     HOW TO PARTNER (STEPS)
+     ============================================================ -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Simple Process</span>
+            <h2 class="display-5 fw-bold text-brand-dark">Your Onboarding <span class="text-brand-orange">Journey</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6 step-item text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-circle">1</div>
+                <h5 class="fw-bold">Reach Out</h5>
+                <p class="small text-muted">Fill the form or contact us directly.</p>
+            </div>
+            <div class="col-md-3 col-6 step-item text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-circle">2</div>
+                <h5 class="fw-bold">Discovery Call</h5>
+                <p class="small text-muted">We align on goals and expectations.</p>
+            </div>
+            <div class="col-md-3 col-6 step-item text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-circle">3</div>
+                <h5 class="fw-bold">Sign Agreement</h5>
+                <p class="small text-muted">Finalize terms and MOU.</p>
+            </div>
+            <div class="col-md-3 col-6 step-item text-center" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-circle">4</div>
+                <h5 class="fw-bold">Launch &amp; Grow</h5>
+                <p class="small text-muted">Start impacting lives together.</p>
+            </div>
+        </div>
+        <!-- Visual connector (optional) -->
+        <div class="step-connector d-none d-md-block my-3"></div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PARTNER CONDITIONS (Modern Grid)
+     ============================================================ -->
+<section class="py-5 bg-light">
+    <div class="container" data-aos="fade-up">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-brand-dark">Partnership <span class="text-brand-orange">Guidelines</span></h2>
+            <p class="text-muted">Transparent principles that ensure mutual trust and success.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-handshake text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Mission Alignment</h5>
+                        <p class="small text-muted mb-0">Partner must support PrimeTech's vision of tech empowerment and digital inclusion.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-gavel text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Ethical Standards</h5>
+                        <p class="small text-muted mb-0">Partners must uphold ethical business practices and transparency.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-check-double text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Commitment Fulfillment</h5>
+                        <p class="small text-muted mb-0">Financial or in-kind contributions must be delivered as agreed.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-trademark text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Brand Usage</h5>
+                        <p class="small text-muted mb-0">Use of PrimeTech's brand must follow our brand guidelines.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-sync-alt text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Annual Review</h5>
+                        <p class="small text-muted mb-0">Partnerships are reviewed yearly to ensure continued impact.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="condition-card p-3 bg-white rounded-3 d-flex align-items-start gap-3">
+                    <i class="fas fa-phone-alt text-brand-orange fs-4 mt-1"></i>
+                    <div>
+                        <h5 class="h6 fw-bold mb-1">Open Communication</h5>
+                        <p class="small text-muted mb-0">Regular reporting and transparent communication are required.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="text-muted small text-center mt-4">
+            <i class="fas fa-info-circle me-1"></i> By applying, you confirm you've read and agree to these conditions.
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================
+     PARTNERSHIP APPLICATION FORM
+     ============================================================ -->
+<section id="partner-form" class="py-5 bg-white">
+    <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="partner-form-wrapper">
+                    <div class="text-center mb-4">
+                        <h2 class="display-6 fw-bold text-brand-dark">Start Your Partnership</h2>
+                        <p class="text-muted">Fill in the details below, and our partnerships team will get back to you within 48 hours.</p>
+                    </div>
+                    <form method="post" action="{% url 'partnership' %}">
+                        {% csrf_token %}
+                        <!-- Row 1 -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" name="full_name" class="form-control form-control-lg" placeholder="e.g. Jane Muthoni" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Job Title</label>
+                                <input type="text" name="title" class="form-control form-control-lg" placeholder="e.g. CSR Manager">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control form-control-lg" placeholder="jane@company.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" name="phone" class="form-control form-control-lg" placeholder="+254 712 345 678" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Organization / Company Name</label>
+                                <input type="text" name="organization" class="form-control form-control-lg" placeholder="e.g. TechCorp Ltd">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Website</label>
+                                <input type="url" name="website" class="form-control form-control-lg" placeholder="https://yourcompany.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Partnership Model <span class="text-danger">*</span></label>
+                                <select name="partnership_type" class="form-select form-select-lg" required>
+                                    <option value="">Select a model...</option>
+                                    <option value="corporate_sponsorship">Corporate Sponsorship</option>
+                                    <option value="in_kind">In-Kind / Tech Donation</option>
+                                    <option value="strategic_alliance">Strategic Alliance</option>
+                                    <option value="employee_engagement">Employee Engagement</option>
+                                    <option value="other">Other (please specify below)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Your Partnership Proposal <span class="text-danger">*</span></label>
+                                <textarea name="message" rows="5" class="form-control" placeholder="Tell us about your goals, how you'd like to collaborate, and any specific ideas..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="partnerTerms" name="agree_terms" required>
+                                    <label class="form-check-label small" for="partnerTerms">
+                                        I confirm that I have read and agree to the <a href="#partner-conditions" class="text-brand-orange">partnership guidelines</a>.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-orange btn-lg rounded-pill px-5">
+                                Submit Partnership Request <i class="fas fa-paper-plane ms-2"></i>
+                            </button>
+                            <p class="small text-muted mt-3">
+                                <i class="fas fa-lock me-1"></i> Your information is secure and will not be shared.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     DIRECT CONTACT CTA
+     ============================================================ -->
+<section class="py-5 bg-brand-dark text-white">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="display-6 fw-bold mb-3">Prefer a Direct Conversation?</h2>
+        <p class="text-white-50 mb-4">
+            Reach out to our Partnerships Director for a confidential discussion.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="mailto:partners@primetechfoundation.org" class="btn btn-outline-orange rounded-pill px-4">
+                <i class="fas fa-envelope me-2"></i> partners@primetechfoundation.org
+            </a>
+            <a href="tel:+254794206054" class="btn btn-outline-orange rounded-pill px-4">
+                <i class="fas fa-phone me-2"></i> +254 794 206054
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PARTNER LOGOS (Placeholder)
+     ============================================================ -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <p class="text-uppercase small text-muted fw-bold tracking-wider">Trusted by forward-thinking organizations</p>
+        </div>
+        <div class="row g-4 justify-content-center align-items-center" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-4 col-md-2 text-center">
+                <div class="bg-white p-3 rounded-3 shadow-sm">
+                    <i class="fas fa-building fa-2x text-brand-orange"></i>
+                    <p class="small mb-0 text-muted">Company A</p>
+                </div>
+            </div>
+            <div class="col-4 col-md-2 text-center">
+                <div class="bg-white p-3 rounded-3 shadow-sm">
+                    <i class="fas fa-university fa-2x text-brand-orange"></i>
+                    <p class="small mb-0 text-muted">University B</p>
+                </div>
+            </div>
+            <div class="col-4 col-md-2 text-center">
+                <div class="bg-white p-3 rounded-3 shadow-sm">
+                    <i class="fas fa-code fa-2x text-brand-orange"></i>
+                    <p class="small mb-0 text-muted">Tech Corp</p>
+                </div>
+            </div>
+            <div class="col-4 col-md-2 text-center">
+                <div class="bg-white p-3 rounded-3 shadow-sm">
+                    <i class="fas fa-globe-africa fa-2x text-brand-orange"></i>
+                    <p class="small mb-0 text-muted">NGO Global</p>
+                </div>
+            </div>
+            <div class="col-4 col-md-2 text-center">
+                <div class="bg-white p-3 rounded-3 shadow-sm">
+                    <i class="fas fa-graduation-cap fa-2x text-brand-orange"></i>
+                    <p class="small mb-0 text-muted">Edu Foundation</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-muted small mt-4">* Placeholder logos — we will feature your brand here!</p>
+    </div>
+</section>
+
 {% endblock %}

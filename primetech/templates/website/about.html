@@ -6,8 +6,9 @@
 {% block extra_css %}
 <style>
     .story-bg {
-        background: linear-gradient(90deg, #0ea5e9, 0%, rgba(15, 23, 42, 0.9) 20%, rgba(0, 162, 255, 0.82) 60%, transparent 100%),
+        background: linear-gradient(115deg, rgba(2, 6, 23, 0.92) 0%, rgba(0, 162, 255, 0.18) 80%, transparent 100%),
                     url('{% static "img/about us.jpg" %}') right center / cover no-repeat;
+        min-height: 80vh;
     }
     .team-member img {
         width: 120px;
@@ -16,106 +17,314 @@
         border-radius: 30%;
         border-bottom: 5px solid var(--brand-orange);
     }
+    .pillar-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+    .pillar-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(247, 148, 29, 0.12);
+        border-radius: 50%;
+        font-size: 1.75rem;
+        color: var(--brand-orange);
+    }
+    .structure-card {
+        background: rgba(255,255,255,0.06);
+        backdrop-filter: blur(2px);
+        border: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (max-width: 576px) {
+        .story-bg {
+            min-height: 60vh;
+            background-position: 70% center;
+        }
+        .team-member img {
+            width: 100px;
+            height: 100px;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Our Story -->
-<section class="story-bg text-white py-5" data-aos="fade-right">
+
+<!-- ========== HERO / OUR STORY ========== -->
+<section class="story-bg text-white d-flex align-items-center" data-aos="fade-right">
     <div class="container py-5">
         <div class="row">
-            <div class="col-lg-6">
-                <h1 class="display-3 fw-bold text-brand-orange mb-4 typewriter">Our Story</h1>
+            <div class="col-lg-7">
+                <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">Our Story</span>
+                <h1 class="display-3 fw-bold text-brand-orange mb-4">Bridging Education <br>to Industry</h1>
                 <p class="lead">
-                    Millions of youths in slum areas face unemployment due to a lack of technical skills and opportunities.
-                    PrimeTech Foundation aims to bridge this gap by equipping them with digital skills, thereby increasing their
-                    chances of securing remote jobs, freelancing opportunities, or starting their own tech-based ventures.
+                    PrimeTech Foundation was established to bridge the gap between 
+                    education, technology, innovation, and employment opportunities.
                 </p>
                 <p>
-                    Through our programs, we empower young people to unlock their potential, build sustainable careers, and
-                    contribute to the growth of their communities. Our commitment is to create lasting impact by fostering
-                    innovation, mentorship, and access to technology for all.
+                    We recognise that many educational systems continue to emphasise 
+                    theoretical knowledge while industries increasingly demand practical, 
+                    technology‑driven competencies. Our mission is to equip individuals 
+                    with relevant skills in STEM, AI, entrepreneurship, digital 
+                    transformation, and professional development.
                 </p>
-                <a href="#" class="btn btn-orange rounded-pill px-4" target="_blank">Read More</a>
+                <p>
+                    Through training programmes, mentorship initiatives, technology projects, 
+                    partnerships, community outreach, research, and innovation hubs, 
+                    we create sustainable social and economic impact across Africa.
+                </p>
+                <a href="{% url 'partnership' %}" class="btn btn-orange rounded-pill px-4 mt-2">
+                    Partner With Us <i class="fas fa-arrow-right ms-2"></i>
+                </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Mission & Vision -->
-<section class="py-5 bg-light">
+<!-- ========== MISSION & VISION ========== -->
+<section class="py-5 bg-brand-dark">
     <div class="container">
         <div class="row g-4">
             <div class="col-md-6" data-aos="fade-up">
-                <div class="bg-brand-dark text-white p-4 rounded-3 text-center h-100">
-                    <h2 class="h3 text-brand-orange mb-3">Our Mission</h2>
-                    <p>To empower youths in slum areas with digital skills, fostering self-employment and reducing unemployment.</p>
+                <div class="bg-white p-5 rounded-4 text-center h-100">
+                    <div class="icon-circle mb-3">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="h4 fw-bold text-brand-dark">Our Mission</h3>
+                    <p class="text-muted">
+                        To bridge the gap between education and industry by equipping 
+                        individuals with practical technological skills, fostering innovation, 
+                        promoting digital inclusion, and preparing communities for the 
+                        opportunities and challenges of the <strong>Fourth Industrial Revolution</strong>.
+                    </p>
                 </div>
             </div>
             <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-brand-dark text-white p-4 rounded-3 text-center h-100">
-                    <h2 class="h3 text-brand-orange mb-3">Our Vision</h2>
-                    <p>A world where every youth has access to digital education and opportunities for economic growth.</p>
+                <div class="bg-white p-5 rounded-4 text-center h-100">
+                    <div class="icon-circle mb-3">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="h4 fw-bold text-brand-dark">Our Vision</h3>
+                    <p class="text-muted">
+                        To become Africa's leading catalyst for technological empowerment, 
+                        innovation, and workforce readiness by creating opportunities that 
+                        enable individuals and communities to thrive in a <strong>digital world</strong>.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Objectives -->
-<section class="py-5 bg-brand-dark text-white">
-    <div class="container" data-aos="fade-up">
-        <h2 class="text-center text-brand-orange display-5 mb-5">Our Objectives</h2>
-        <div class="row g-3">
-            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
-                <div class="bg-light text-dark p-3 rounded-3">1. Provide digital skills training to 500+ youths annually.</div>
+<!-- ========== OPERATIONAL PILLARS ========== -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold text-brand-dark">Our Operational Pillars</h2>
+            <p class="fs-5 text-muted">Driving sustainable impact across Africa</p>
+        </div>
+        <div class="row g-4">
+            <!-- Pillar 1 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="pillar-card bg-light p-4 rounded-4 h-100 border-top border-4 border-brand-orange">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="badge bg-orange rounded-circle p-3 fs-5">1</span>
+                        <h4 class="h6 fw-bold mb-0">Training &amp; Capacity Building</h4>
+                    </div>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>AI &amp; Web Development</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Data Science &amp; Cybersecurity</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Digital Marketing &amp; Design</li>
+                        <li><i class="fas fa-check text-brand-orange me-2"></i>Entrepreneurship &amp; Leadership</li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
-                <div class="bg-light text-dark p-3 rounded-3">2. Facilitate mentorship and career guidance.</div>
+            <!-- Pillar 2 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="pillar-card bg-light p-4 rounded-4 h-100 border-top border-4 border-brand-accent">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="badge bg-orange rounded-circle p-3 fs-5">2</span>
+                        <h4 class="h6 fw-bold mb-0">Innovation &amp; Technology</h4>
+                    </div>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Hackathons &amp; Innovation Challenges</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Product &amp; Software Development</li>
+                        <li><i class="fas fa-check text-brand-orange me-2"></i>Tech Solutions for Social Impact</li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
-                <div class="bg-light text-dark p-3 rounded-3">3. Partner with companies to offer internship and job placement opportunities.</div>
+            <!-- Pillar 3 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="pillar-card bg-light p-4 rounded-4 h-100 border-top border-4 border-brand-orange">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="badge bg-orange rounded-circle p-3 fs-5">3</span>
+                        <h4 class="h6 fw-bold mb-0">Community Outreach</h4>
+                    </div>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Digital Literacy Campaigns</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Youth &amp; Women in Tech</li>
+                        <li><i class="fas fa-check text-brand-orange me-2"></i>Community Innovation Hubs</li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
-                <div class="bg-light text-dark p-3 rounded-3">4. Support graduates in launching digital startups.</div>
+            <!-- Pillar 4 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="pillar-card bg-light p-4 rounded-4 h-100 border-top border-4 border-brand-accent">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="badge bg-orange rounded-circle p-3 fs-5">4</span>
+                        <h4 class="h6 fw-bold mb-0">Research &amp; Knowledge</h4>
+                    </div>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Emerging Technologies Research</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>AI Adoption &amp; Digital Transformation Studies</li>
+                        <li><i class="fas fa-check text-brand-orange me-2"></i>Workforce Readiness &amp; Policy Recommendations</li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
-                <div class="bg-light text-dark p-3 rounded-3">5. Promote digital inclusion and technology-driven solutions in underprivileged communities.</div>
+            <!-- Pillar 5 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="pillar-card bg-light p-4 rounded-4 h-100 border-top border-4 border-brand-orange">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="badge bg-orange rounded-circle p-3 fs-5">5</span>
+                        <h4 class="h6 fw-bold mb-0">Partnerships &amp; Collaboration</h4>
+                    </div>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>Schools, Universities &amp; Government</li>
+                        <li class="mb-2"><i class="fas fa-check text-brand-orange me-2"></i>NGOs, Development Agencies &amp; Private Sector</li>
+                        <li><i class="fas fa-check text-brand-orange me-2"></i>Technology Companies &amp; International Partners</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Team -->
+<!-- ========== ORGANISATIONAL STRUCTURE ========== -->
+<section class="py-5 bg-brand-dark text-white">
+    <div class="container">
+        <h2 class="text-center text-brand-orange display-5 mb-5" data-aos="fade-up">
+            Our Leadership Structure
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="structure-card p-4 rounded-4 h-100">
+                    <i class="fas fa-building fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h6 fw-bold">Board of Directors</h4>
+                    <p class="small text-white-50">
+                        Strategic leadership, policy formulation, financial oversight, 
+                        and governance.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="structure-card p-4 rounded-4 h-100">
+                    <i class="fas fa-user-tie fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h6 fw-bold">Executive Director</h4>
+                    <p class="small text-white-50">
+                        Daily operations, strategic leadership, program coordination, 
+                        and partnership development.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="structure-card p-4 rounded-4 h-100">
+                    <i class="fas fa-users-cog fa-2x text-brand-orange mb-3"></i>
+                    <h4 class="h6 fw-bold">Program Management Team</h4>
+                    <p class="small text-white-50">
+                        Education &amp; Training, Innovation &amp; Research, Community Outreach, 
+                        ICT &amp; Digital Transformation, Finance &amp; Administration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== STRATEGIC OBJECTIVES ========== -->
+<section class="py-5 bg-white">
+    <div class="container" data-aos="fade-up">
+        <h2 class="text-center display-5 fw-bold text-brand-dark mb-5">Our Strategic Objectives</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Provide practical technological skills training in STEM, AI, and digital transformation</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Foster innovation through hackathons, challenges, and product development</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Promote digital inclusion through community outreach and awareness campaigns</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Conduct research on emerging technologies and workforce readiness</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Build strategic partnerships with industry, academia, and government</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Develop career pathways through mentorship and job placement</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Establish innovation hubs and AI centres across East Africa</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-3 mb-3">
+                        <i class="fas fa-check-circle text-brand-orange mt-1 fs-5"></i>
+                        <span>Create sustainable social and economic impact through technology</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TEAM ========== -->
 <section class="py-5 bg-light">
     <div class="container">
         <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">Our Team</h2>
         <div class="row g-4">
-            <div class="col-md-3 text-center team-member" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="100">
                 <img src="{% static 'images/ronald.jpg' %}" alt="Ronald Wandili" class="mb-3">
                 <h4 class="fw-bold">Ronald Wandili</h4>
-                <p class="text-brand-orange">Founder & CEO</p>
+                <p class="text-brand-orange">Founder &amp; CEO</p>
             </div>
-            <div class="col-md-3 text-center team-member" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="200">
                 <img src="{% static 'images/sharon.jpg' %}" alt="Sharon Jepkemoi" class="mb-3">
                 <h4 class="fw-bold">Sharon Jepkemoi</h4>
-                <p class="text-brand-orange">Co-founder & Instructor</p>
+                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
             </div>
-            <div class="col-md-3 text-center team-member" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="300">
                 <img src="{% static 'images/ian.jpg' %}" alt="Ian Githinji" class="mb-3">
                 <h4 class="fw-bold">Ian Githinji</h4>
-                <p class="text-brand-orange">Co-founder & Instructor</p>
+                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
             </div>
-            <div class="col-md-3 text-center team-member" data-aos="fade-up" data-aos-delay="400">
+            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="400">
                 <img src="{% static 'images/seth.jpg' %}" alt="Seth Omondi" class="mb-3">
                 <h4 class="fw-bold">Seth Omondi</h4>
-                <p class="text-brand-orange">Co-founder & Instructor</p>
+                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Contact CTA -->
+<!-- ========== CONTACT CTA ========== -->
 <section class="py-5 bg-white text-center">
     <div class="container" data-aos="zoom-in">
         <h2 class="display-6 fw-bold text-brand-dark mb-3">Contact Us</h2>
@@ -123,4 +332,5 @@
         <a href="{% url 'contact' %}" class="btn btn-orange rounded-pill px-4">Contact Us</a>
     </div>
 </section>
+
 {% endblock %}

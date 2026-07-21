@@ -1,433 +1,425 @@
 {% extends 'website/base.html' %}
 {% load static %}
+
 {% block title %}PrimeTech Foundation – Empower Through Tech{% endblock %}
 
 {% block content %}
-<!-- Hero Carousel -->
-<section class="hero-section">
-  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
-    
-    <!-- Indicators -->
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+
+<!-- ========== HERO ========== -->
+<section class="hero fade-up">
+  <div class="hero-tag">Down Africa</div>
+  <h1>Bridging Education<br />to <span>Industry.</span></h1>
+  <p>
+    Empowering Africa's next generation with practical tech skills, 
+    innovation support, and career pathways for the Fourth Industrial Revolution.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Target Users</span>
+      <span class="val">Youth Across Africa</span>
     </div>
-
-    <!-- Slides Wrapper -->
-    <div class="carousel-inner">
-      
-      <!-- Slide 1 -->
-      <div class="carousel-item active">
-        <div class="hero-slide d-flex align-items-center"
-             style="background: linear-gradient(90deg, #0f172a 0%, rgba(15, 23, 42, 0.8) 50%, rgba(0, 162, 255, 0.82) 100%), url('{% static "img/img 1.png" %}') center/cover no-repeat;">
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-7 text-white" data-aos="fade-up">
-                <h2 class="display-2 fw-bold mb-3">PrimeTech Foundation</h2>
-                <p class="fs-4 text-brand-orange fw-semibold mb-3">Empowering Youth Through Technology</p>
-                <p class="lead mb-4">Join our free courses and build a career in tech with hands-on projects</p>
-                <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-4">
-                  Start Your Journey <i class="fas fa-arrow-right ms-2"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="carousel-item">
-        <div class="hero-slide d-flex align-items-center justify-content-end"
-             style="background: linear-gradient(270deg, #0f172a 0%, rgba(15, 23, 42, 0.8) 50%, rgba(0, 162, 255, 0.82) 100%), url('{% static "img/img 2.png" %}') center/cover no-repeat;">
-          <div class="container">
-            <div class="row justify-content-end">
-              <div class="col-lg-6 text-white text-lg-end" data-aos="fade-left">
-                <h2 class="display-2 fw-bold mb-3">Learn. Build. Grow.</h2>
-                <p class="lead mb-4">Hands-on training with industry experts and real-world projects</p>
-                <a href="{% url 'about' %}" class="btn btn-orange btn-lg rounded-pill px-4">
-                  Discover More <i class="fas fa-arrow-right ms-2"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 3 -->
-      <div class="carousel-item">
-        <div class="hero-slide d-flex align-items-center justify-content-center text-center"
-             style="background: radial-gradient(circle, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 60%, rgba(0, 162, 255, 0.82) 100%), url('{% static "img/img 1.png" %}') center/cover no-repeat;">
-          <div class="container">
-            <div class="col-lg-8 mx-auto text-white" data-aos="zoom-in">
-              <h2 class="display-2 fw-bold mb-3">Your Tech Journey Starts Here</h2>
-              <p class="lead mb-4">No experience needed. Start from scratch and build in-demand skills</p>
-              <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-4">
-                Enroll Now <i class="fas fa-rocket ms-2"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div class="hero-meta-item">
+      <span class="label">Age Range</span>
+      <span class="val">12 – 26 years</span>
     </div>
-
-    <!-- Controls -->
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
-
+    <div class="hero-meta-item">
+      <span class="label">Tutor Interaction</span>
+      <span class="val">Learning Management System</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Model</span>
+      <span class="val">Free Tier</span>
+    </div>
   </div>
 </section>
 
-
-<!-- Who are we-->
-<section class="py-5 bg-brand-dark">
-    <div class="container text-start">
-        <div class="mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold text-white">Who Are We</h2>
-            <p  class= "fs-5 text-brand-orange"> We are dedicated to empowering Africa's next generation to shape their own futures. In just 16 weeks, our learners learn valuable programming languages,<br>
-                 including Python and Blockchain, equipping them with the skills needed to tackle real-world challenges. <br>
-                By the end of the program, learners gain the technical expertise needed to meet industry demands and take on leadership roles in driving change. </p>
+<!-- ========== WHO ARE WE (MISSION‑ALIGNED) ========== -->
+<section class="py-5 bg-brand-gray">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">Who We Are</span>
+        <h2 class="display-5 fw-bold text-brand-dark mb-4">
+          We're Building Africa's<br>Tech <span class="text-brand-orange">Workforce</span>
+        </h2>
+        <p class="fs-5 text-muted">
+          PrimeTech Foundation is a nonprofit bridging the gap between 
+          <strong>education, technology, innovation, and employment</strong> 
+          opportunities. We equip learners, youth, entrepreneurs, and 
+          communities with practical digital skills for the modern workforce.
+        </p>
+        <div class="row g-3 mt-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-brand-orange"></i>
+              <span>STEM &amp; AI Education</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-brand-orange"></i>
+              <span>Digital Literacy</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-brand-orange"></i>
+              <span>Innovation Support</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-brand-orange"></i>
+              <span>Career Development</span>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="bg-brand-dark text-white p-5 rounded-4">
+          <blockquote class="mb-0">
+            <i class="fas fa-quote-left text-brand-orange fs-2 mb-3"></i>
+            <p class="fs-5">
+              "To become Africa's leading catalyst for technological empowerment, 
+              innovation, and workforce readiness."
+            </p>
+            <footer class="text-brand-orange mt-3">— Our Vision</footer>
+          </blockquote>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-
-<!-- Why Choose Us -->
-<section class="py-5 bg-brand-dark ">
-    <div class="container text-center">
-        <div class="mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold text-white">Why Choose Us</h2>
-            <p class="fs-5 text-brand-orange">Here is what sets PrimeTech Foundation apart.</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="fas fa-lightbulb fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Innovative Solutions</h3>
-                    <p class="small text-white-50">We provide creative and modern tech-based solutions that make lasting impact.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="fas fa-handshake fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Strong Partnerships</h3>
-                    <p class="small text-white-50">We collaborate with organizations and individuals to achieve mutual goals.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="bx bx-group fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Community Focused</h3>
-                    <p class="small text-white-50">We are deeply rooted in community development and empowerment.</p>
-                </div>
-            </div>
-        </div>
-        <div class="row g-4 mt-2">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="bx bx-rocket fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Youth Empowerment</h3>
-                    <p class="small text-white-50">Our programs uplift and empower young people with digital skills.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="fas fa-lock fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Integrity & Transparency</h3>
-                    <p class="small text-white-50">We uphold high ethical standards in every aspect of our operations.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="bg-brand-dark text-white p-4 rounded-3 border border-secondary">
-                    <i class="fas fa-clock fa-3x text-brand-orange mb-3"></i>
-                    <h3 class="h5 fw-bold">Self Paced Learning</h3>
-                    <p class="small text-white-50">With our flexible approach, you can study at your own pace from our LMS.</p>
-                </div>
-            </div>
-        </div>
+<!-- ========== OUR APPROACH (5 PILLARS) ========== -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold text-brand-dark">Our Operational Approach</h2>
+      <p class="fs-5 text-muted">Five pillars driving sustainable impact across Africa</p>
     </div>
+    <div class="row g-4">
+      <!-- Pillar 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
+          <div class="icon-wrapper mb-3">
+            <i class="fas fa-graduation-cap fa-2x text-brand-orange"></i>
+          </div>
+          <h3 class="h5 fw-bold">Training &amp; Capacity Building</h3>
+          <p class="text-muted small">
+            AI, Web Development, Data Science, Cybersecurity, Digital Marketing, 
+            and Entrepreneurship training delivered through workshops, online 
+            platforms, and community centres.
+          </p>
+        </div>
+      </div>
+      <!-- Pillar 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-accent">
+          <div class="icon-wrapper mb-3">
+            <i class="fas fa-lightbulb fa-2x text-brand-orange"></i>
+          </div>
+          <h3 class="h5 fw-bold">Innovation &amp; Technology</h3>
+          <p class="text-muted small">
+            Hackathons, innovation challenges, product development, and 
+            tech solutions addressing challenges in education, agriculture, 
+            healthcare, and environmental conservation.
+          </p>
+        </div>
+      </div>
+      <!-- Pillar 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
+          <div class="icon-wrapper mb-3">
+            <i class="fas fa-users fa-2x text-brand-orange"></i>
+          </div>
+          <h3 class="h5 fw-bold">Community Outreach</h3>
+          <p class="text-muted small">
+            Digital literacy campaigns, youth empowerment, Women in Tech, 
+            community innovation hubs, and technology awareness workshops 
+            ensuring no community is left behind.
+          </p>
+        </div>
+      </div>
+      <!-- Pillar 4 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-accent">
+          <div class="icon-wrapper mb-3">
+            <i class="fas fa-flask fa-2x text-brand-orange"></i>
+          </div>
+          <h3 class="h5 fw-bold">Research &amp; Knowledge</h3>
+          <p class="text-muted small">
+            Emerging technologies research, AI adoption studies, digital 
+            transformation insights, workforce readiness analysis, and 
+            evidence‑based policy recommendations.
+          </p>
+        </div>
+      </div>
+      <!-- Pillar 5 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
+          <div class="icon-wrapper mb-3">
+            <i class="fas fa-handshake fa-2x text-brand-orange"></i>
+          </div>
+          <h3 class="h5 fw-bold">Partnerships &amp; Collaboration</h3>
+          <p class="text-muted small">
+            Schools, universities, government institutions, NGOs, development 
+            agencies, private sector, and tech companies working together 
+            for sustainable impact.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-{% comment %}
-<!-- Services -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold text-brand-dark">Our Services</h2>
-            <p class="fs-5 text-muted">We offer innovative digital services to empower schools, businesses, and communities.</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">Graphic Design & Branding</h4>
-                    <p class="small text-muted">Professional designs for logos, posters, business cards, and more.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">Digital Training for Teachers</h4>
-                    <p class="small text-muted">Empowering educators with essential ICT skills and digital literacy.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">CV & Cover Letter Writing</h4>
-                    <p class="small text-muted">Polished CVs and cover letters tailored to your career goals.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">Mass Certificate Processing</h4>
-                    <p class="small text-muted">Batch generation for workshops, conferences, schools, and seminars.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">Web & System Development</h4>
-                    <p class="small text-muted">Custom websites and software systems tailored to your needs.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 bg-white rounded-3 border-start border-4 border-orange">
-                    <h4 class="fw-bold text-brand-dark">SME & Local Business Training</h4>
-                    <p class="small text-muted">Helping small businesses adopt digital tools and technology.</p>
-                </div>
-            </div>
-        </div>
-        <div class="text-center mt-4" data-aos="zoom-in">
-            <a href="#" class="btn btn-orange rounded-pill px-4" onclick="redirectToWhatsApp()">
-                Request a Service on WhatsApp
-            </a>
-        </div>
+<!-- ========== CORE VALUES (replaces "Why Choose Us") ========== -->
+<section class="py-5 bg-brand-dark text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold text-brand-orange mb-5" data-aos="fade-up">
+      Our Core Values
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+        <i class="fas fa-lightbulb fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Innovation</h4>
+        <p class="small text-white-50">Creative problem‑solving and transformative solutions</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+        <i class="fas fa-shield-alt fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Integrity</h4>
+        <p class="small text-white-50">Transparency, accountability, and ethical conduct</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+        <i class="fas fa-star fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Excellence</h4>
+        <p class="small text-white-50">High‑quality programs creating meaningful impact</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+        <i class="fas fa-universal-access fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Inclusivity</h4>
+        <p class="small text-white-50">Equal opportunities regardless of background</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="500">
+        <i class="fas fa-handshake fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Collaboration</h4>
+        <p class="small text-white-50">Stronger outcomes through partnerships</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="600">
+        <i class="fas fa-seedling fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Sustainability</h4>
+        <p class="small text-white-50">Long‑term social and economic benefits</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="700">
+        <i class="fas fa-rocket fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Empowerment</h4>
+        <p class="small text-white-50">Knowledge, skills, and opportunities to transform lives</p>
+      </div>
     </div>
+  </div>
 </section>
-{% endcomment %}
 
-<!-- Statistics session -->
+<!-- ========== STATISTICS (backend driven) ========== -->
 {% if statistics %}
-<section class="py-5 bg-brand-dark text-white ">
-    <div class="container align-items-center">
-        <div class="row g-4 text-center">
-            {% for stat in statistics %}
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
-                <div class="p-3 text-center">
-                    {% if stat.icon %}
-                    <i class="{{ stat.icon }} fa-3x text-brand-orange mb-3"></i>
-                    {% endif %}
-                    <div class="fs-1 fw-bold counter" data-target="{{ stat.value }}">0</div>
-                    <p class="text-uppercase small text-white-50">{{ stat.title }}</p>
-                </div>
-            </div>
-            {% endfor %}
+<section class="py-5 bg-brand-dark text-white border-top border-orange">
+  <div class="container align-items-center">
+    <div class="row g-4 text-center">
+      {% for stat in statistics %}
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+        <div class="p-3 text-center">
+          {% if stat.icon %}
+          <i class="{{ stat.icon }} fa-3x text-brand-accent mb-3"></i>
+          {% endif %}
+          <div class="fs-1 fw-bold counter" data-target="{{ stat.value }}">0</div>
+          <p class="text-uppercase small text-white-50">{{ stat.title }}</p>
         </div>
+      </div>
+      {% endfor %}
     </div>
+  </div>
 </section>
 {% endif %}
 
-<!-- Activities -->
+<!-- ========== RECENT ACTIVITIES ========== -->
 <section class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">Our Recent Activities</h2>
-        <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="bg-white p-4 rounded-3 activity-item">
-                    <h3 class="h5 fw-bold">Digital Skills Classes</h3>
-                    <p class="text-muted">Empowered 30+ youth with digital skills in our recent classes.</p>
-                    <span class="text-brand-orange fw-semibold">March 2025</span>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-white p-4 rounded-3 activity-item">
-                    <h3 class="h5 fw-bold">Educational Training</h3>
-                    <p class="text-muted">Offered training to 100+ youth.</p>
-                    <span class="text-brand-orange fw-semibold">May 2025</span>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="bg-white p-4 rounded-3 activity-item">
-                    <h3 class="h5 fw-bold">Career Mentorship Program</h3>
-                    <p class="text-muted">Mentored 50+ high school students with industry career guidance.</p>
-                    <span class="text-brand-orange fw-semibold">March 2025</span>
-                </div>
-            </div>
+  <div class="container">
+    <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">
+      Our Recent Activities
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-white p-4 rounded-3 activity-item">
+          <h3 class="h5 fw-bold">Digital Skills Classes</h3>
+          <p class="text-muted">Empowered 30+ youth with digital skills in our recent classes.</p>
+          <span class="text-brand-orange fw-semibold">March 2025</span>
         </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-white p-4 rounded-3 activity-item">
+          <h3 class="h5 fw-bold">Educational Training</h3>
+          <p class="text-muted">Offered training to 100+ youth.</p>
+          <span class="text-brand-orange fw-semibold">May 2025</span>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="bg-white p-4 rounded-3 activity-item">
+          <h3 class="h5 fw-bold">Career Mentorship Program</h3>
+          <p class="text-muted">Mentored 50+ high school students with industry career guidance.</p>
+          <span class="text-brand-orange fw-semibold">March 2025</span>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-
-<!-- Popular Courses (latest 3 courses from database) -->
+<!-- ========== POPULAR COURSES ========== -->
 <section class="py-5 bg-brand-dark footer-bg2">
-    <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold text-white">Some Courses We Offer</h2>
-            <p class="fs-5 text-brand-orange">Hands‑on programs to launch your tech career</p>
-        </div>
-        <div class="row g-4">
-            {% for course in latest_courses %}
-            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{% if forloop.first %}100{% elif forloop.counter == 2 %}200{% else %}300{% endif %}">
-                <div class="bg-white rounded-3 overflow-hidden h-100">
-                    {% if course.image %}
-                    <img src="{{ course.image.url }}" alt="{{ course.title }}" class="w-100" style="height:180px;object-fit:cover;">
-                    {% else %}
-                    <img src="{% static 'img/img 3.png' %}" alt="{{ course.title }}" class="w-100" style="height:180px;object-fit:cover;">
-                    {% endif %}
-                    <div class="p-3">
-                        <h4 class="fw-bold text-brand-dark">{{ course.title }}</h4>
-                        <p class="small text-muted">{{ course.description|truncatechars:150 }}</p>
-                        <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100">View Course</a>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="100">
-                <p class="text-white-50">No courses are available right now. Check back soon.</p>
-            </div>
-            {% endfor %}
-        </div>
-        <div class="text-center mt-5" data-aos="fade-up">
-            <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">View All Courses</a>
-        </div>
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold text-white">Some Courses We Offer</h2>
+      <p class="fs-5 text-brand-orange">Hands‑on programs to launch your tech career</p>
     </div>
+    <div class="row g-4">
+      {% for course in latest_courses %}
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{% if forloop.first %}100{% elif forloop.counter == 2 %}200{% else %}300{% endif %}">
+        <div class="bg-white rounded-5 overflow-hidden h-100">
+          {% if course.image %}
+          <img src="{{ course.image.url }}" alt="{{ course.title }}" class="w-100" style="height:120px; object-fit:cover;">
+          {% else %}
+          <img src="{% static 'img/img 3.png' %}" alt="{{ course.title }}" class="w-100" style="height:120px; object-fit:cover;">
+          {% endif %}
+          <div class="p-3">
+            <h4 class="fw-bold text-brand-dark">{{ course.title }}</h4>
+            <p class="small text-muted">{{ course.description|truncatechars:150 }}</p>
+            <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100">View Course</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="100">
+        <p class="text-white-50">No courses are available right now. Check back soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">View All Courses</a>
+    </div>
+  </div>
 </section>
 
-<!-- ========== NEW: How It Works ========== -->
+<!-- ========== HOW IT WORKS ========== -->
 <section class="py-5 bg-light">
-    <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold text-brand-accent">How It Works</h2>
-            <p class="fs-5 text-muted brand-accent">Your journey to a tech career in four simple steps</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-center">
-                    <div class=" text-white bg-brand-orange rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
-                         style="width:80px; height:80px ;">
-                        <i class="fas fa-search fa-2x"></i>
-                    </div>
-                    <h5 class="fw-bold">1. Browse Courses</h5>
-                    <p class="text-muted small">Explore our free digital skills programs.</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="text-center">
-                    <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
-                         style="width:80px; height:80px;">
-                        <i class="fas fa-file-alt fa-2x"></i>
-                    </div>
-                    <h5 class="fw-bold">2. Apply Online</h5>
-                    <p class="text-muted small">Fill a quick form – no experience needed.</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
-                <div class="text-center">
-                    <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
-                         style="width:80px; height:80px;">
-                        <i class="fas fa-user-check fa-2x"></i>
-                    </div>
-                    <h5 class="fw-bold">3. Get Enrolled</h5>
-                    <p class="text-muted small">Receive confirmation and start learning.</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
-                <div class="text-center">
-                    <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
-                         style="width:80px; height:80px;">
-                        <i class="fas fa-laptop-code fa-2x"></i>
-                    </div>
-                    <h5 class="fw-bold">4. Start Learning</h5>
-                    <p class="text-muted small">Join live classes and build projects.</p>
-                </div>
-            </div>
-        </div>
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold text-brand-accent">How It Works</h2>
+      <p class="fs-5 text-muted brand-accent">Your journey to a tech career in four simple steps</p>
     </div>
+    <div class="row g-4">
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="text-center">
+          <div class="text-white bg-brand-orange rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:80px; height:80px;">
+            <i class="fas fa-search text-brand-orange fa-2x"></i>
+          </div>
+          <h5 class="fw-bold">1. Browse Courses</h5>
+          <p class="text-muted small">Explore our free digital skills programs.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-center">
+          <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:80px; height:80px;">
+            <i class="fas fa-file-alt text-brand-orange fa-2x"></i>
+          </div>
+          <h5 class="fw-bold">2. Apply Online</h5>
+          <p class="text-muted small">Fill a quick form – no experience needed.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="text-center">
+          <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:80px; height:80px;">
+            <i class="fas fa-user-check text-brand-orange fa-2x"></i>
+          </div>
+          <h5 class="fw-bold">3. Get Enrolled</h5>
+          <p class="text-muted small">Receive confirmation and start learning.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="text-center">
+          <div class="bg-brand-orange text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:80px; height:80px;">
+            <i class="fas fa-laptop-code text-brand-orange fa-2x"></i>
+          </div>
+          <h5 class="fw-bold">4. Start Learning</h5>
+          <p class="text-muted small">Join live classes and build projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Call to Action -->
+<!-- ========== MAIN CTA ========== -->
 <section class="py-5 bg-light text-center">
-    <div class="container" data-aos="zoom-in">
-        <h2 class="display-6 fw-bold text-brand-dark mb-3">Ready to Start Your Journey?</h2>
-        <p class="fs-5 text-muted mb-4">Join us today and become part of the change. We believe in your potential!</p>
-        <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">Apply Now and Change Your Future</a>
-    </div>
+  <div class="container" data-aos="zoom-in">
+    <h2 class="display-6 fw-bold text-brand-dark mb-3">Ready to Start Your Journey?</h2>
+    <p class="fs-5 text-muted mb-4">Join us today and become part of the change. We believe in your potential!</p>
+    <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">Apply Now and Change Your Future</a>
+  </div>
 </section>
 
-<!-- Testimonials -->
+<!-- ========== TESTIMONIALS ========== -->
 <section class="py-5 bg-brand-dark border-top border-orange">
-    <div class="container">
-        <h2 class="text-center text-brand-orange mb-5 display-6 fw-bold">
-            What Our Students Say
-        </h2>
-
-        <div class="testimonials-slider-wrapper position-relative mx-auto" style="max-width:700px;">
-            <div class="testimonials-track d-flex overflow-hidden" id="testimonialsTrack">
-                {% for testimonial in testimonials %}
-                <div class="testimonial-slide flex-shrink-0 w-100 px-2">
-                    <div class="bg-white rounded-3 p-4">
-                        <i class="fas fa-quote-left text-brand-orange fs-3 mb-2"></i>
-                        <p class="text-muted">{{ testimonial.content }}</p>
-                        <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top border-light">
-                            {% if testimonial.photo %}
-                            <img src="{{ testimonial.photo.url }}"
-                            alt="{{ testimonial.name }}"
-                            class="rounded-circle border border-2 border-orange"
-                            width="50" height="50"
-                            style="object-fit:cover;" />
-                            {% endif %}
-                            <div>
-                                <h4 class="h6 fw-bold mb-0 text-brand-dark">{{ testimonial.name }}</h4>
-                                <span class="small text-brand-orange">{{ testimonial.role }}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% empty %}
-                <div class="testimonial-slide flex-shrink-0 w-100 px-2">
-                    <div class="bg-white rounded-3 p-4 text-center text-muted">
-                        <p>Testimonials coming soon!</p>
-                    </div>
-                </div>
-                {% endfor %}
+  <div class="container">
+    <h2 class="text-center text-brand-orange mb-5 display-6 fw-bold">What Our Students Say</h2>
+    <div class="testimonials-slider-wrapper position-relative mx-auto" style="max-width:700px;">
+      <div class="testimonials-track d-flex overflow-hidden" id="testimonialsTrack">
+        {% for testimonial in testimonials %}
+        <div class="testimonial-slide flex-shrink-0 w-100 px-2">
+          <div class="bg-white rounded-3 p-4">
+            <i class="fas fa-quote-left text-brand-orange fs-3 mb-2"></i>
+            <p class="text-muted">{{ testimonial.content }}</p>
+            <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top border-light">
+              {% if testimonial.photo %}
+              <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" class="rounded-circle border border-2 border-orange" width="50" height="50" style="object-fit:cover;">
+              {% endif %}
+              <div>
+                <h4 class="h6 fw-bold mb-0 text-brand-dark">{{ testimonial.name }}</h4>
+                <span class="small text-brand-orange">{{ testimonial.role }}</span>
+              </div>
             </div>
-                <button class="testimonial-arrow left position-absolute top-50 start-0 translate-middle-y
-                btn btn-orange rounded-circle d-flex align-items-center justify-content-center"
-                style="width:44px;height:44px;z-index:2;" aria-label="Previous"
-                >
-                  <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="testimonial-arrow right position-absolute top-50 end-0 translate-middle-y
-                btn btn-orange rounded-circle d-flex align-items-center justify-content-center"
-                style="width:44px;height:44px;z-index:2;" aria-label="Next"
-                >
-                  <i class="fas fa-chevron-right"></i>
-                </button>
+          </div>
         </div>
+        {% empty %}
+        <div class="testimonial-slide flex-shrink-0 w-100 px-2">
+          <div class="bg-white rounded-3 p-4 text-center text-muted">
+            <p>Testimonials coming soon!</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="testimonial-arrow left position-absolute top-50 start-0 translate-middle-y btn btn-orange rounded-circle d-flex align-items-center justify-content-center" style="width:44px; height:44px; z-index:2;" aria-label="Previous">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="testimonial-arrow right position-absolute top-50 end-0 translate-middle-y btn btn-orange rounded-circle d-flex align-items-center justify-content-center" style="width:44px; height:44px; z-index:2;" aria-label="Next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
     </div>
+  </div>
 </section>
 
-<!-- ========== NEW: Newsletter Signup ========== -->
+<!-- ========== NEWSLETTER SIGNUP ========== -->
 <section class="py-5 bg-white">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6 text-center" data-aos="fade-up">
-                <h2 class="display-6 fw-bold text-brand-dark mb-3">Stay in Touch</h2>
-                <p class="text-muted mb-4">Subscribe to our newsletter for new courses, events, and impact stories.</p>
-                <form class="d-flex flex-column flex-sm-row gap-2" method="post" action="{% url 'newsletter_signup' %}">
-                    {% csrf_token %}
-                    <input type="email" name="email" class="form-control form-control-lg rounded-pill" 
-                           placeholder="your@email.com" required>
-                    <button type="submit" class="btn btn-orange rounded-pill px-4">Subscribe</button>
-                </form>
-                <p class="small text-muted mt-2">We respect your privacy. Unsubscribe anytime.</p>
-            </div>
-        </div>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center" data-aos="fade-up">
+        <h2 class="display-6 fw-bold text-brand-dark mb-3">Stay in Touch</h2>
+        <p class="text-muted mb-4">Subscribe to our newsletter for new courses, events, and impact stories.</p>
+        <form class="d-flex flex-column flex-sm-row gap-2" method="post" action="{% url 'newsletter_signup' %}">
+          {% csrf_token %}
+          <input type="email" name="email" class="form-control form-control-lg rounded-pill" placeholder="your@email.com" required>
+          <button type="submit" class="btn btn-orange rounded-pill px-4">Subscribe</button>
+        </form>
+        <p class="small text-muted mt-2">We respect your privacy. Unsubscribe anytime.</p>
+      </div>
     </div>
+  </div>
 </section>
 
 {% endblock %}

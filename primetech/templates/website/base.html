@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 CSS 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" /> -->
@@ -36,11 +37,11 @@
 
 <style>
     .footer-bg {
-        background: radial-gradient(circle at 30% 40%, rgba(0, 162, 255, 0.82) 10%, transparent 50%),
+        background: radial-gradient(circle at 30% 40%, rgba(0, 162, 255, 0.25) 10%, transparent 50%),
                     var(--brand-dark);
     }
     .footer-bg2 {
-        background: radial-gradient(circle at 70% 60%, rgba(0, 162, 255, 0.82) 10%, transparent 50%),
+        background: radial-gradient(circle at 70% 60%, rgba(0, 162, 255, 0.25) 10%, transparent 50%),
                     var(--brand-dark);
     }
 </style>
@@ -110,10 +111,11 @@
 </main>
 
 <!-- ========== FOOTER ========== -->
-<footer class="bg-brand-dark text-white pt-5 pb-4">
+<footer class="bg-brand-dark text-white pt-5 pb-4 footer-bg2">
     <div class="container py-5">
         <div class="row gy-5 gx-4">
-            <div class="col-md-6 col-lg-3">
+            
+            <div class="col-md-6 col-lg-4">
                 <h3 class="footer-title">About PrimeTech</h3>
                 <p class="text-white-50 mb-4">
                     {% block footer_about %}
@@ -127,7 +129,8 @@
                     <li>Project-based learning for employability</li>
                 </ul>
             </div>
-            <div class="col-md-6 col-lg-3">
+
+            <div class="col-md-6 col-lg-4">
                 <h3 class="footer-title">Platform Highlights</h3>
                 <ul class="footer-link-list list-unstyled">
                     <li><span class="footer-link-text">Hands-on courses</span></li>
@@ -136,21 +139,13 @@
                     <li><span class="footer-link-text">Industry partnerships</span></li>
                 </ul>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <h3 class="footer-title">Quick Links</h3>
-                <ul class="list-unstyled footer-links-grid">
-                    <li><a href="{% url 'about' %}" class="footer-link">About Us</a></li>
-                    <li><a href="{% url 'courses' %}" class="footer-link">Courses</a></li>
-                    <li><a href="{% url 'partnership' %}" class="footer-link">Partnerships</a></li>
-                    <li><a href="{% url 'contact' %}" class="footer-link">Reach Out</a></li>
-                </ul>
-            </div>
-            <div class="col-md-6 col-lg-3">
+
+            <div class="col-md-6 col-lg-4">
                 <h3 class="footer-title">Stay Connected</h3>
                 <p class="text-white-50 mb-3">Subscribe for news on new courses, events, and impact stories.</p>
                 <form method="post" action="{% url 'newsletter_signup' %}" class="footer-newsletter-form">
                     {% csrf_token %}
-                    <div class="input-group mb-3">
+                    <div class="input-group mb-3 gap-4">
                         <input type="email" name="email" class="form-control form-control-sm rounded-pill" placeholder="Email address" required>
                         <button class="btn btn-orange rounded-pill px-3" type="submit">Join</button>
                     </div>
@@ -165,6 +160,7 @@
                     <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
+
             </div>
         </div>
         <div class="footer-bottom border-top border-white-10 mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
@@ -183,7 +179,6 @@
 
 <!-- Bootstrap 5 JS -->
 <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-
 
 <!-- AOS JS -->
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>

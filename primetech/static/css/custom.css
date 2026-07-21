@@ -20,7 +20,7 @@ body {
                 radial-gradient(circle at bottom right, rgba(247, 148, 29, 0.10), transparent 26%),
                 var(--brand-light);
     color: var(--brand-navy);
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'montserrat', sans-serif;
     overflow-x: hidden;
 }
 
@@ -61,59 +61,113 @@ main {
 }
 
 h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
-    font-family: 'Merriweather', serif;
+    font-family: 'montserrat',  sans-serif;
     font-weight: 700;
 }
 
 /*========== Hero section ======== */
-
 
 /* Ensure carousel sits below the fixed navbar */
 .hero-section {
   margin-top: 40px; 
 }
 
-/* Make all hero slides uniformly tall and responsive */
-.hero-slide {
-  min-height: 80vh;           /* desktop height */
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero-slide::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 22%),
-              radial-gradient(circle at 85% 25%, rgba(247, 148, 29, 0.14), transparent 18%),
-              linear-gradient(180deg, rgba(2, 6, 23, 0.65), rgba(2, 6, 23, 0.88));
-  pointer-events: none;
-  z-index: 1;
-}
-.hero-slide > .container {
-  position: relative;
-  z-index: 2;
-}
-
-/* Mobile adjustment */
-@media (max-width: 768px) {
-  .hero-slide {
-    min-height: 60vh;
+/* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--brand-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
   }
-  
-  .hero-section {
-    margin-top: 60px;         
-  }
-}
 
-/* Smooth fade transition */
-.carousel-fade .carousel-item {
-  transition: opacity 0.8s ease-in-out;
-}
-.carousel-fade .carousel-item.active {
-  opacity: 1;
-}
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 162, 255, 0.281) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: 'PRIMETECH';
+    position: absolute;
+    right: 5vw;
+    bottom: -60px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(160px, 22vw, 340px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -8px;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--brand-orange);
+    margin-bottom: 28px;
+    padding: 6px 14px;
+    border: 1px solid rgba(0, 162, 255, 0.82);
+    border-radius: 100px;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.0;
+    max-width: 700px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 span { color: var(--brand-orange); }
+
+  .hero p {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta-item .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .hero-meta-item .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+  }
 
 /* ========== NAVBAR OVERRIDES ========== */
 .brand-logo {
@@ -132,7 +186,7 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 }
 .nav-link:hover,
 .nav-link.active {
-    color: var(--brand-orange) !important;
+    color: var(--brand-accent) !important;
 }
 
 /* ========== BUTTONS ========== */
@@ -144,7 +198,7 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
     
 }
 .btn-prime:hover {
-    background-color: var(--brand-orange);
+    background-color: var(--brand-accent);
     transform: scale(1.05);
     color: #fff;
 }

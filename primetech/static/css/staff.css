@@ -20,14 +20,14 @@
 
 body {
     background: var(--brand-light);
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'montserrat', sans-serif;
     color: var(--brand-text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Merriweather', serif;
+    font-family: 'montserrat', serif;
     font-weight: 700;
     line-height: 1.25;
 }
