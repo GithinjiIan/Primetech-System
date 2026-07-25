@@ -41,6 +41,7 @@
 .content-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 8px; background: #e0f2fe; color: #0369a1; flex: 0 0 auto; }
 .content-title { font-weight: 800; color: var(--brand-dark); }
 .content-meta { color: #64748b; font-size: .82rem; }
+.staff-pdf-reader { display: block; width: 100%; height: min(72vh, 900px); min-height: 520px; border: 0; background: #f8fafc; }
 ..module-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
 .module-header { background: var(--brand-navy); color: #fff; padding: 0; display: flex; flex-direction: column; }
 .module-toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; color: inherit; background: transparent; border: 0; text-align: left; padding: 1rem; }
@@ -75,6 +76,7 @@
 @media (max-width: 992px) {
   .course-shell { grid-template-columns: 1fr; }
   .course-list { display: none; }
+  .staff-pdf-reader { height: 68vh; min-height: 420px; }
 }
 </style>
 {% endblock %}

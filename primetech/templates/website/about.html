@@ -10,12 +10,42 @@
                     url('{% static "img/about us.jpg" %}') right center / cover no-repeat;
         min-height: 80vh;
     }
-    .team-member img {
+    .team-member-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        border: 1px solid rgba(2, 6, 23, 0.08);
+        border-radius: 1.5rem;
+        padding: 2rem 1.25rem;
+        box-shadow: 0 10px 35px rgba(2, 6, 23, 0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        height: 100%;
+    }
+    .team-member-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(2, 6, 23, 0.12);
+        border-color: rgba(247, 148, 29, 0.35);
+    }
+    .team-member-card img,
+    .team-avatar-placeholder {
         width: 120px;
         height: 120px;
         object-fit: cover;
-        border-radius: 30%;
-        border-bottom: 5px solid var(--brand-orange);
+        border-radius: 50%;
+        border: 4px solid #ffffff;
+        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.12);
+        margin-bottom: 1rem;
+    }
+    .team-avatar-placeholder {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(247, 148, 29, 0.16), rgba(0, 162, 255, 0.16));
+        color: var(--brand-orange);
+        font-size: 2rem;
+    }
+    .team-role {
+        color: var(--brand-orange);
+        font-weight: 600;
+        letter-spacing: 0.02em;
     }
     .pillar-card {
         transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -46,7 +76,7 @@
             min-height: 60vh;
             background-position: 70% center;
         }
-        .team-member img {
+        .team-member-card img {
             width: 100px;
             height: 100px;
         }
@@ -61,7 +91,7 @@
     <div class="container py-5">
         <div class="row">
             <div class="col-lg-7">
-                <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">Our Story</span>
+                
                 <h1 class="display-3 fw-bold text-brand-orange mb-4">Bridging Education <br>to Industry</h1>
                 <p class="lead">
                     PrimeTech Foundation was established to bridge the gap between 
@@ -299,28 +329,30 @@
 <section class="py-5 bg-light">
     <div class="container">
         <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">Our Team</h2>
-        <div class="row g-4">
-            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="100">
-                <img src="{% static 'images/ronald.jpg' %}" alt="Ronald Wandili" class="mb-3">
-                <h4 class="fw-bold">Ronald Wandili</h4>
-                <p class="text-brand-orange">Founder &amp; CEO</p>
+        {% if executives %}
+            <div class="row g-4 justify-content-center">
+                {% for executive in executives %}
+                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
+                        <div class="team-member-card text-center h-100">
+                            {% if executive.image %}
+                                <img src="{{ executive.image.url }}" alt="{{ executive.name }}">
+                            {% else %}
+                                <div class="team-avatar-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            {% endif %}
+                            <h4 class="fw-bold text-brand-dark mb-2">{{ executive.name }}</h4>
+                            <p class="team-role mb-2">{{ executive.position }}</p>
+                            {% if executive.bio %}
+                                <p class="small text-muted mb-0">{{ executive.bio }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
             </div>
-            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="200">
-                <img src="{% static 'images/sharon.jpg' %}" alt="Sharon Jepkemoi" class="mb-3">
-                <h4 class="fw-bold">Sharon Jepkemoi</h4>
-                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
-            </div>
-            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="300">
-                <img src="{% static 'images/ian.jpg' %}" alt="Ian Githinji" class="mb-3">
-                <h4 class="fw-bold">Ian Githinji</h4>
-                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
-            </div>
-            <div class="col-md-3 col-6 text-center team-member" data-aos="fade-up" data-aos-delay="400">
-                <img src="{% static 'images/seth.jpg' %}" alt="Seth Omondi" class="mb-3">
-                <h4 class="fw-bold">Seth Omondi</h4>
-                <p class="text-brand-orange">Co‑founder &amp; Instructor</p>
-            </div>
-        </div>
+        {% else %}
+            <p class="text-center text-muted">Team profiles will be added soon.</p>
+        {% endif %}
     </div>
 </section>
 

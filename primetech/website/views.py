@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 import json
-from .models import Course, CourseCategory, Testimonial, Statistic, CourseApplication, NewsletterSubscriber
-from .forms import CourseApplicationForm, NewsletterSignupForm
+from django.http import JsonResponse
+from .models import Course, CourseCategory, Testimonial, Statistic, CourseApplication, NewsletterSubscriber, Executive, RecentActivity
+from .forms import CourseApplicationForm, NewsletterSignupForm, PartnershipApplicationForm
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 
@@ -38,25 +39,55 @@ def newsletter_signup(request):
 def home_view(request):
     statistics = Statistic.objects.all()
     testimonials = Testimonial.objects.filter(is_active=True)
-    latest_courses = Course.objects.filter(is_active=True).order_by('-created_at')[:3]
+    featured_courses = Course.objects.filter(is_active=True).select_related('category').order_by('-created_at')
+    course_categories = CourseCategory.objects.all()
+    recent_activities = RecentActivity.objects.filter(is_active=True)[:3]
     context = {
         'statistics': statistics,
         'testimonials': testimonials,
-        'latest_courses': latest_courses,
+        'latest_courses': featured_courses[:6],
+        'featured_courses': featured_courses,
+        'course_categories': course_categories,
+        'recent_activities': recent_activities,
     }
     return render(request, 'website/home.html', context)
 
 def about(request):
     """Render the about page."""
-    return render(request, 'website/about.html')
+    executives = Executive.objects.all()
+    context = {
+        'executives': executives,
+    }
+    return render(request, 'website/about.html', context)
 
 def contact(request):
     """Render the contact page."""
     return render(request, 'website/contact.html')
 
+
 def partnership(request):
-    """Render the courses page."""
-    return render(request, 'website/partnership.html')
+    """Render and process partnership enquiries."""
+    if request.method == 'POST':
+        form = PartnershipApplicationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return JsonResponse({'success': True, 'message': 'Thank you for your partnership enquiry. We have received your request and our team will get back to you shortly.'})
+
+            messages.success(
+                request,
+                'Thank you for your partnership enquiry. We have received your request and our team will get back to you shortly.'
+            )
+            return redirect('partnership')
+
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            return JsonResponse({'success': False, 'errors': form.errors}, status=400)
+
+        messages.error(request, 'Please correct the highlighted fields below and try again.')
+    else:
+        form = PartnershipApplicationForm()
+
+    return render(request, 'website/partnership.html', {'form': form})
 
 """COURSES PAGE VIEWS"""
 def _build_courses_context(category_slug=None, application_form=None, selected_course_id=None, selected_course_title=None):
@@ -99,7 +130,6 @@ def _build_courses_context(category_slug=None, application_form=None, selected_c
 
 
 #  views for the courses page
-
 def courses(request):
     """Display courses filtered by optional category query parameter."""
     category_slug = request.GET.get('category', None)

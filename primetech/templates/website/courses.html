@@ -27,7 +27,7 @@ Our Courses PrimeTech Foundation
           Unlock your potential with industry-relevant tech courses. Gain the
           skills you need to excel in the ever-evolving digital world. Our
           expert-led programs combine hands-on learning with real-world
-          applications, setting you up for you
+          applications, setting you up for success.
         </p>
         <a
           href="#course-application"
@@ -211,91 +211,29 @@ Our Courses PrimeTech Foundation
 
       <!-- Personal Information -->
       <fieldset class="mb-4">
-        <legend
-          class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light"
-        >
+        <legend class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light">
           Personal Information
         </legend>
         <div class="row g-3">
           <div class="col-12">
-            <label for="applicantName" class="form-label fw-semibold"
-              >Full Name*</label
-            >
-            <input
-              type="text"
-              id="applicantName"
-              name="full_name"
-              class="form-control"
-              required
-              value="{{ application_form.full_name.value|default:'' }}"
-            />
+            <label for="applicantName" class="form-label fw-semibold">Full Name*</label>
+            <input type="text" id="applicantName" name="full_name" class="form-control" required value="{{ application_form.full_name.value|default:'' }}" />
           </div>
           <div class="col-md-6">
-            <label for="applicantEmail" class="form-label fw-semibold"
-              >Email*</label
-            >
-            <input
-              type="email"
-              id="applicantEmail"
-              name="email"
-              class="form-control"
-              required
-              value="{{ application_form.email.value|default:'' }}"
-            />
+            <label for="applicantEmail" class="form-label fw-semibold">Email Address*</label>
+            <input type="email" id="applicantEmail" name="email" class="form-control" required value="{{ application_form.email.value|default:'' }}" />
           </div>
           <div class="col-md-6">
-            <label for="applicantPhone" class="form-label fw-semibold"
-              >Phone*</label
-            >
-            <input
-              type="tel"
-              id="applicantPhone"
-              name="phone_number"
-              class="form-control"
-              required
-              value="{{ application_form.phone_number.value|default:'' }}"
-            />
+            <label for="applicantPhone" class="form-label fw-semibold">Phone Number*</label>
+            <input type="tel" id="applicantPhone" name="phone_number" class="form-control" required value="{{ application_form.phone_number.value|default:'' }}" />
           </div>
           <div class="col-md-6">
-            <label for="applicantNationality" class="form-label fw-semibold"
-              >Nationality</label
-            >
-            <input
-              type="text"
-              id="applicantNationality"
-              name="nationality"
-              class="form-control"
-              placeholder="Your nationality"
-              value="{{ application_form.nationality.value|default:'' }}"
-            />
+            <label for="applicantNationality" class="form-label fw-semibold">Nationality</label>
+            <input type="text" id="applicantNationality" name="nationality" class="form-control" placeholder="Your nationality" value="{{ application_form.nationality.value|default:'' }}" />
           </div>
           <div class="col-md-6">
-            <label for="employmentStatus" class="form-label fw-semibold"
-              >Employment Status*</label
-            >
-            <select
-              id="employmentStatus"
-              name="employment_status"
-              class="form-select"
-              required
-            >
-              <option value="" {% if application_form.employment_status.value == '' %}selected{% endif %}>Select status</option>
-              <option value="employed" {% if application_form.employment_status.value == 'employed' %}selected{% endif %}>Employed</option>
-              <option value="self_employed" {% if application_form.employment_status.value == 'self_employed' %}selected{% endif %}>Self-employed</option>
-              <option value="student" {% if application_form.employment_status.value == 'student' %}selected{% endif %}>Student</option>
-              <option value="unemployed" {% if application_form.employment_status.value == 'unemployed' %}selected{% endif %}>Unemployed</option>
-              <option value="other" {% if application_form.employment_status.value == 'other' %}selected{% endif %}>Other</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label for="applicantGender" class="form-label fw-semibold"
-              >Gender</label
-            >
-            <select
-              id="applicantGender"
-              name="gender"
-              class="form-select"
-            >
+            <label for="applicantGender" class="form-label fw-semibold">Gender</label>
+            <select id="applicantGender" name="gender" class="form-select">
               <option value="" {% if application_form.gender.value == '' %}selected{% endif %}>Prefer not to say</option>
               <option value="male" {% if application_form.gender.value == 'male' %}selected{% endif %}>Male</option>
               <option value="female" {% if application_form.gender.value == 'female' %}selected{% endif %}>Female</option>
@@ -330,67 +268,29 @@ Our Courses PrimeTech Foundation
         </div>
       </fieldset>
 
+      
       <!-- Education -->
       <fieldset class="mb-4">
-        <legend
-          class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light"
-        >
-          Education & Experience
+        <legend class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light">
+          Your Motivation
         </legend>
         <div class="row g-3">
-          <div class="col-md-6">
-            <label for="educationLevel" class="form-label fw-semibold">
-              Highest Education Level*
-            </label>
-            <select
-              id="educationLevel"
-              name="education_level"
-              class="form-select"
-              required
-            >
-              <option value="" {% if application_form.education_level.value == '' %}selected{% endif %}>Select Level</option>
-              <option value="high-school" {% if application_form.education_level.value == 'high-school' %}selected{% endif %}>High School</option>
-              <option value="diploma" {% if application_form.education_level.value == 'diploma' %}selected{% endif %}>Diploma</option>
-              <option value="bachelor" {% if application_form.education_level.value == 'bachelor' %}selected{% endif %}>Bachelor's Degree</option>
-              <option value="master" {% if application_form.education_level.value == 'master' %}selected{% endif %}>Master's Degree</option>
-              <option value="phd" {% if application_form.education_level.value == 'phd' %}selected{% endif %}>PhD</option>
-              <option value="other" {% if application_form.education_level.value == 'other' %}selected{% endif %}>Other</option>
-            </select>
-          </div>
-
           <div class="col-12">
-            <label for="motivation" class="form-label fw-semibold">
-              Why are you interested in this course?
-            </label>
-            <textarea
-              id="motivation"
-              name="motivation"
-              rows="4"
-              class="form-control"
-              required
-            >{{ application_form.motivation.value|default:'' }}</textarea>
+            <label for="motivation" class="form-label fw-semibold">Why are you interested in this course?</label>
+            <textarea id="motivation" name="motivation" rows="4" class="form-control" required>{{ application_form.motivation.value|default:'' }}</textarea>
           </div>
         </div>
       </fieldset>
 
       <!-- Terms -->
-      <div class="form-check mb-4">
-        <input
-          class="form-check-input"
-          type="checkbox"
-          name="agreeTerms"
-          id="agreeTerms"
-          required
-        />
-        <label class="form-check-label small" for="agreeTerms">
-          I agree to the
-          <a href="#" class="text-brand-orange">Terms and Conditions</a> and
-          understand that my data will be processed in accordance with PrimeTech
-          Foundation's <a href="#" class="text-brand-orange">Privacy Policy</a>.
+      <div class="form-check mb-4 p-3 rounded-3 bg-white border border-light">
+        <input class="form-check-input mt-1" type="checkbox" name="agreeTerms" id="agreeTerms" required />
+        <label class="form-check-label small text-muted" for="agreeTerms">
+          I confirm that the information provided is accurate and I consent to PrimeTech Foundation collecting, processing, and storing my personal data for the purpose of course enrollment and communication in line with the Data Protection Act, 2019.
         </label>
       </div>
 
-      <button type="submit" class="btn btn-orange rounded-pill px-5 py-2 w-100">
+      <button type="submit" class="btn btn-orange rounded-pill px-5 py-2 w-100 fw-semibold">
         Submit Application
       </button>
     </form>
@@ -494,6 +394,7 @@ Our Courses PrimeTech Foundation
 {% endblock %} 
 
 {% block extra_js %}
+<script id="courses-data" type="application/json">{{ courses_json|json_script:"courses-data" }}</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -507,7 +408,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const detailsSection = document.getElementById('courseDetailsSection');
     const form = document.getElementById('courseApplicationForm');
 
-    const coursesData = {{ courses_json|safe }};
+    const coursesDataElement = document.getElementById('courses-data');
+    const coursesData = coursesDataElement ? JSON.parse(coursesDataElement.textContent) : {};
     const feedbackEl = document.getElementById('applicationFeedback');
     const submitButton = form ? form.querySelector('button[type="submit"]') : null;
 
@@ -546,28 +448,74 @@ document.addEventListener('DOMContentLoaded', function () {
 
             detailsSection.scrollIntoView({ behavior: 'smooth' });
             detailTitle.textContent = course.title;
-            detailContent.innerHTML = `
-                <div class="mb-3">
-                    <h3 class="h5 fw-bold text-brand-dark">${course.title}</h3>
-                    <p class="text-muted">${course.description}</p>
-                </div>
-                <div class="mb-3">
-                    <h4 class="h6 fw-bold"><i class="fas fa-info-circle text-brand-orange me-2"></i>Course Details</h4>
-                    <p class="mb-1"><strong>Duration:</strong> ${course.duration}</p>
-                    <p class="mb-1"><strong>Course Hours:</strong> ${course.schedule}</p>
-                    <p class="mb-1"><strong>Instructor:</strong> ${course.instructor}</p>
-                    <p class="mb-1"><strong>Cost:</strong> ${course.price}</p>
-                </div>
-                <div class="mb-3">
-                    <h4 class="h6 fw-bold"><i class="fas fa-clipboard-check text-brand-orange me-2"></i>Requirements</h4>
-                    <ul>${course.requirements.map(r => `<li>${r}</li>`).join('')}</ul>
-                </div>
-                <div class="mb-3">
-                    <h4 class="h6 fw-bold"><i class="fas fa-star text-brand-orange me-2"></i>Learning Outcomes</h4>
-                    <ul>${course.outcomes.map(o => `<li>${o}</li>`).join('')}</ul>
-                </div>
-                <a href="#course-application" class="btn btn-orange rounded-pill px-4">Apply Now</a>
-            `;
+
+            detailContent.replaceChildren();
+            const createDetailBlock = function (title, iconClass, body) {
+                const block = document.createElement('div');
+                block.className = 'mb-3';
+                const heading = document.createElement('h4');
+                heading.className = 'h6 fw-bold';
+                heading.innerHTML = `<i class="${iconClass} text-brand-orange me-2"></i>${title}`;
+                block.appendChild(heading);
+                if (body) {
+                    block.appendChild(body);
+                }
+                return block;
+            };
+
+            const summaryBlock = document.createElement('div');
+            summaryBlock.className = 'mb-3';
+            const summaryTitle = document.createElement('h3');
+            summaryTitle.className = 'h5 fw-bold text-brand-dark';
+            summaryTitle.textContent = course.title;
+            const summaryText = document.createElement('p');
+            summaryText.className = 'text-muted';
+            summaryText.textContent = course.description;
+            summaryBlock.appendChild(summaryTitle);
+            summaryBlock.appendChild(summaryText);
+            detailContent.appendChild(summaryBlock);
+
+            const detailsList = document.createElement('div');
+            detailsList.className = 'mb-3';
+            const detailsText = document.createElement('p');
+            detailsText.className = 'mb-1';
+            detailsText.innerHTML = `<strong>Duration:</strong> ${course.duration}`;
+            const hoursText = document.createElement('p');
+            hoursText.className = 'mb-1';
+            hoursText.innerHTML = `<strong>Course Hours:</strong> ${course.schedule}`;
+            const instructorText = document.createElement('p');
+            instructorText.className = 'mb-1';
+            instructorText.innerHTML = `<strong>Instructor:</strong> ${course.instructor}`;
+            const costText = document.createElement('p');
+            costText.className = 'mb-1';
+            costText.innerHTML = `<strong>Cost:</strong> ${course.price}`;
+            detailsList.appendChild(detailsText);
+            detailsList.appendChild(hoursText);
+            detailsList.appendChild(instructorText);
+            detailsList.appendChild(costText);
+            detailContent.appendChild(createDetailBlock('Course Details', 'fas fa-info-circle', detailsList));
+
+            const requirementsList = document.createElement('ul');
+            (course.requirements || []).forEach(function (item) {
+                const requirementItem = document.createElement('li');
+                requirementItem.textContent = item;
+                requirementsList.appendChild(requirementItem);
+            });
+            detailContent.appendChild(createDetailBlock('Requirements', 'fas fa-clipboard-check', requirementsList));
+
+            const outcomesList = document.createElement('ul');
+            (course.outcomes || []).forEach(function (item) {
+                const outcomeItem = document.createElement('li');
+                outcomeItem.textContent = item;
+                outcomesList.appendChild(outcomeItem);
+            });
+            detailContent.appendChild(createDetailBlock('Learning Outcomes', 'fas fa-star', outcomesList));
+
+            const applyLink = document.createElement('a');
+            applyLink.href = '#course-application';
+            applyLink.className = 'btn btn-orange rounded-pill px-4';
+            applyLink.textContent = 'Apply Now';
+            detailContent.appendChild(applyLink);
         });
     });
 

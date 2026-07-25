@@ -7,8 +7,7 @@
 
 <!-- ========== HERO ========== -->
 <section class="hero fade-up">
-  <div class="hero-tag">Down Africa</div>
-  <h1>Bridging Education<br />to <span>Industry.</span></h1>
+  <h1>Bridging Africa's Tech <span>Industry.</span></h1>
   <p>
     Empowering Africa's next generation with practical tech skills, 
     innovation support, and career pathways for the Fourth Industrial Revolution.
@@ -33,8 +32,9 @@
   </div>
 </section>
 
+
 <!-- ========== WHO ARE WE (MISSION‑ALIGNED) ========== -->
-<section class="py-5 bg-brand-gray">
+<section class="home-section py-5 bg-brand-gray">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6" data-aos="fade-right">
@@ -91,137 +91,214 @@
   </div>
 </section>
 
-<!-- ========== OUR APPROACH (5 PILLARS) ========== -->
-<section class="py-5 bg-white">
+<!-- ========== POPULAR COURSES ========== -->
+<section class="home-section py-5 bg-brand-dark footer-bg2">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <h2 class="display-5 fw-bold text-brand-dark">Our Operational Approach</h2>
-      <p class="fs-5 text-muted">Five pillars driving sustainable impact across Africa</p>
+      <h2 class="display-5 fw-bold text-white">In Demand courses</h2>
+      <p class="fs-5 text-brand-orange">Hands‑on programs to launch your tech career</p>
     </div>
-    <div class="row g-4">
-      <!-- Pillar 1 -->
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
-          <div class="icon-wrapper mb-3">
-            <i class="fas fa-graduation-cap fa-2x text-brand-orange"></i>
-          </div>
-          <h3 class="h5 fw-bold">Training &amp; Capacity Building</h3>
-          <p class="text-muted small">
-            AI, Web Development, Data Science, Cybersecurity, Digital Marketing, 
-            and Entrepreneurship training delivered through workshops, online 
-            platforms, and community centres.
-          </p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="homeCourseFilters">
+      <button class="btn btn-orange rounded-pill px-4 active" type="button" data-home-course-filter="all" aria-pressed="true">All Courses</button>
+      {% for category in course_categories %}
+      <button class="btn btn-outline-orange rounded-pill px-4" type="button" data-home-course-filter="{{ category.slug|default:'general' }}" aria-pressed="false">{{ category.name }}</button>
+      {% endfor %}
+    </div>
+
+    {% if featured_courses %}
+    <div class="position-relative">
+      <div class="d-flex justify-content-end gap-2 mb-3" id="homeCourseSliderControls" style="display:none;">
+        <button class="btn btn-light rounded-circle p-2" type="button" id="homeCoursePrev" aria-label="Previous courses">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="btn btn-light rounded-circle p-2" type="button" id="homeCourseNext" aria-label="Next courses">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="home-course-slider">
+        <div class="home-course-track" id="homeCourseTrack">
+          {% for course in featured_courses %}
+          <article class="home-course-card bg-white rounded-4 overflow-hidden h-100 shadow-sm border border-light" data-aos="zoom-in" data-aos-delay="{% if forloop.first %}100{% elif forloop.counter == 2 %}200{% else %}300{% endif %}" data-home-course-category="{{ course.category.slug|default:'general' }}">
+            {% if course.image %}
+            <img src="{{ course.image.url }}" alt="{{ course.title }}" class="w-100" style="height:190px; object-fit:cover;">
+            {% else %}
+            <img src="{% static 'img/img 3.png' %}" alt="{{ course.title }}" class="w-100" style="height:190px; object-fit:cover;">
+            {% endif %}
+            <div class="p-3 d-flex flex-column h-100">
+              <div class="mb-2">
+                <span class="badge bg-orange rounded-pill px-3 py-2">{{ course.category.name|default:'General' }}</span>
+              </div>
+              <h4 class="fw-bold text-brand-dark mb-2">{{ course.title }}</h4>
+              <p class="small text-muted flex-grow-1 mb-3">{{ course.description|truncatechars:120 }}</p>
+              <div class="d-flex flex-wrap gap-3 small text-brand-orange mb-3">
+                <span class="d-flex align-items-center"><i class="fas fa-clock me-1"></i>{{ course.duration }}</span>
+                <span class="d-flex align-items-center"><i class="fas fa-user-graduate me-1"></i>{{ course.get_level_display }}</span>
+              </div>
+              <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100 mt-auto">View Course</a>
+            </div>
+          </article>
+          {% endfor %}
         </div>
       </div>
-      <!-- Pillar 2 -->
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-accent">
-          <div class="icon-wrapper mb-3">
-            <i class="fas fa-lightbulb fa-2x text-brand-orange"></i>
-          </div>
-          <h3 class="h5 fw-bold">Innovation &amp; Technology</h3>
-          <p class="text-muted small">
-            Hackathons, innovation challenges, product development, and 
-            tech solutions addressing challenges in education, agriculture, 
-            healthcare, and environmental conservation.
-          </p>
-        </div>
-      </div>
-      <!-- Pillar 3 -->
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
-          <div class="icon-wrapper mb-3">
-            <i class="fas fa-users fa-2x text-brand-orange"></i>
-          </div>
-          <h3 class="h5 fw-bold">Community Outreach</h3>
-          <p class="text-muted small">
-            Digital literacy campaigns, youth empowerment, Women in Tech, 
-            community innovation hubs, and technology awareness workshops 
-            ensuring no community is left behind.
-          </p>
-        </div>
-      </div>
-      <!-- Pillar 4 -->
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
-        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-accent">
-          <div class="icon-wrapper mb-3">
-            <i class="fas fa-flask fa-2x text-brand-orange"></i>
-          </div>
-          <h3 class="h5 fw-bold">Research &amp; Knowledge</h3>
-          <p class="text-muted small">
-            Emerging technologies research, AI adoption studies, digital 
-            transformation insights, workforce readiness analysis, and 
-            evidence‑based policy recommendations.
-          </p>
-        </div>
-      </div>
-      <!-- Pillar 5 -->
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
-        <div class="p-4 bg-light rounded-4 h-100 border-top border-4 border-brand-orange">
-          <div class="icon-wrapper mb-3">
-            <i class="fas fa-handshake fa-2x text-brand-orange"></i>
-          </div>
-          <h3 class="h5 fw-bold">Partnerships &amp; Collaboration</h3>
-          <p class="text-muted small">
-            Schools, universities, government institutions, NGOs, development 
-            agencies, private sector, and tech companies working together 
-            for sustainable impact.
-          </p>
-        </div>
-      </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="100">
+      <p class="text-white-50">No courses are available right now. Check back soon.</p>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">View All Courses</a>
     </div>
   </div>
 </section>
 
-<!-- ========== CORE VALUES (replaces "Why Choose Us") ========== -->
-<section class="py-5 bg-brand-dark text-white">
-  <div class="container text-center">
-    <h2 class="display-5 fw-bold text-brand-orange mb-5" data-aos="fade-up">
-      Our Core Values
-    </h2>
-    <div class="row g-4">
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
-        <i class="fas fa-lightbulb fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Innovation</h4>
-        <p class="small text-white-50">Creative problem‑solving and transformative solutions</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
-        <i class="fas fa-shield-alt fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Integrity</h4>
-        <p class="small text-white-50">Transparency, accountability, and ethical conduct</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
-        <i class="fas fa-star fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Excellence</h4>
-        <p class="small text-white-50">High‑quality programs creating meaningful impact</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
-        <i class="fas fa-universal-access fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Inclusivity</h4>
-        <p class="small text-white-50">Equal opportunities regardless of background</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="500">
-        <i class="fas fa-handshake fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Collaboration</h4>
-        <p class="small text-white-50">Stronger outcomes through partnerships</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="600">
-        <i class="fas fa-seedling fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Sustainability</h4>
-        <p class="small text-white-50">Long‑term social and economic benefits</p>
-      </div>
-      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="700">
-        <i class="fas fa-rocket fa-3x text-brand-orange mb-3"></i>
-        <h4 class="h6 fw-bold">Empowerment</h4>
-        <p class="small text-white-50">Knowledge, skills, and opportunities to transform lives</p>
-      </div>
-    </div>
-  </div>
-</section>
+<style>
+.home-course-slider {
+  overflow: hidden;
+  padding-bottom: 0.25rem;
+}
+.home-course-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  padding: 0.25rem 0 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.home-course-track::-webkit-scrollbar {
+  display: none;
+}
+.home-course-card {
+  flex: 0 0 calc(33.333% - 0.67rem);
+  min-width: 260px;
+  scroll-snap-align: start;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.home-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.14) !important;
+}
+@media (max-width: 991px) {
+  .home-course-card {
+    flex-basis: calc(50% - 0.5rem);
+  }
+}
+@media (max-width: 576px) {
+  .home-course-card {
+    flex-basis: calc(100% - 0.25rem);
+    min-width: 85%;
+  }
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const filterButtons = document.querySelectorAll('[data-home-course-filter]');
+    const cards = Array.from(document.querySelectorAll('.home-course-card'));
+    const track = document.getElementById('homeCourseTrack');
+    const prevBtn = document.getElementById('homeCoursePrev');
+    const nextBtn = document.getElementById('homeCourseNext');
+    const controls = document.getElementById('homeCourseSliderControls');
+
+    if (!track || !cards.length) return;
+
+    let autoSlideTimer = null;
+    let currentCategory = 'all';
+
+    const getVisibleCards = function () {
+      return cards.filter(function (card) {
+        return card.style.display !== 'none';
+      });
+    };
+
+    const updateControls = function (visibleCount) {
+      if (controls) {
+        controls.style.display = visibleCount > 3 ? 'flex' : 'none';
+      }
+    };
+
+    const applyFilter = function (category) {
+      currentCategory = category;
+      let visibleCount = 0;
+      cards.forEach(function (card) {
+        const matches = category === 'all' || card.getAttribute('data-home-course-category') === category;
+        card.style.display = matches ? '' : 'none';
+        if (matches) visibleCount += 1;
+      });
+
+      updateControls(visibleCount);
+      track.scrollLeft = 0;
+    };
+
+    const startAutoplay = function () {
+      if (autoSlideTimer) clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(function () {
+        const visibleCards = getVisibleCards();
+        if (!visibleCards.length) return;
+
+        const cardWidth = Math.max(280, window.innerWidth < 576 ? 320 : 280);
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+        if (track.scrollLeft >= maxScroll - 10) {
+          track.scrollTo({left: 0, behavior: 'smooth'});
+        } else {
+          track.scrollBy({left: cardWidth, behavior: 'smooth'});
+        }
+      }, 3500);
+    };
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        filterButtons.forEach(function (item) {
+          item.classList.remove('active');
+          item.classList.remove('btn-orange');
+          item.classList.add('btn-outline-orange');
+        });
+
+        this.classList.add('active');
+        this.classList.remove('btn-outline-orange');
+        this.classList.add('btn-orange');
+        applyFilter(this.getAttribute('data-home-course-filter'));
+        startAutoplay();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        track.scrollBy({left: -320, behavior: 'smooth'});
+        startAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        track.scrollBy({left: 320, behavior: 'smooth'});
+        startAutoplay();
+      });
+    }
+
+    track.addEventListener('mouseenter', function () {
+      if (autoSlideTimer) clearInterval(autoSlideTimer);
+    });
+
+    track.addEventListener('mouseleave', function () {
+      startAutoplay();
+    });
+
+    applyFilter('all');
+    startAutoplay();
+  });
+</script>
+
+
 
 <!-- ========== STATISTICS (backend driven) ========== -->
 {% if statistics %}
-<section class="py-5 bg-brand-dark text-white border-top border-orange">
+<section class="home-section py-5 bg-brand-dark text-white border-top border-orange">
   <div class="container align-items-center">
     <div class="row g-4 text-center">
       {% for stat in statistics %}
@@ -241,74 +318,33 @@
 {% endif %}
 
 <!-- ========== RECENT ACTIVITIES ========== -->
-<section class="py-5 bg-light">
+{% if recent_activities %}
+<section class="home-section py-5 bg-light">
   <div class="container">
     <h2 class="text-center display-5 fw-bold text-brand-dark mb-5" data-aos="fade-up">
       Our Recent Activities
     </h2>
     <div class="row g-4">
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="bg-white p-4 rounded-3 activity-item">
-          <h3 class="h5 fw-bold">Digital Skills Classes</h3>
-          <p class="text-muted">Empowered 30+ youth with digital skills in our recent classes.</p>
-          <span class="text-brand-orange fw-semibold">March 2025</span>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="bg-white p-4 rounded-3 activity-item">
-          <h3 class="h5 fw-bold">Educational Training</h3>
-          <p class="text-muted">Offered training to 100+ youth.</p>
-          <span class="text-brand-orange fw-semibold">May 2025</span>
-        </div>
-      </div>
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="bg-white p-4 rounded-3 activity-item">
-          <h3 class="h5 fw-bold">Career Mentorship Program</h3>
-          <p class="text-muted">Mentored 50+ high school students with industry career guidance.</p>
-          <span class="text-brand-orange fw-semibold">March 2025</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== POPULAR COURSES ========== -->
-<section class="py-5 bg-brand-dark footer-bg2">
-  <div class="container">
-    <div class="text-center mb-5" data-aos="fade-up">
-      <h2 class="display-5 fw-bold text-white">Some Courses We Offer</h2>
-      <p class="fs-5 text-brand-orange">Hands‑on programs to launch your tech career</p>
-    </div>
-    <div class="row g-4">
-      {% for course in latest_courses %}
-      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{% if forloop.first %}100{% elif forloop.counter == 2 %}200{% else %}300{% endif %}">
-        <div class="bg-white rounded-5 overflow-hidden h-100">
-          {% if course.image %}
-          <img src="{{ course.image.url }}" alt="{{ course.title }}" class="w-100" style="height:120px; object-fit:cover;">
-          {% else %}
-          <img src="{% static 'img/img 3.png' %}" alt="{{ course.title }}" class="w-100" style="height:120px; object-fit:cover;">
+      {% for activity in recent_activities %}
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="{% if forloop.first %}100{% elif forloop.counter == 2 %}200{% else %}300{% endif %}">
+        <div class="bg-white p-4 rounded-4 activity-item h-100 border-top border-4 border-brand-orange shadow-sm">
+          <h3 class="h5 fw-bold text-brand-dark">{{ activity.title }}</h3>
+          <p class="text-muted mb-3">{{ activity.description }}</p>
+          {% if activity.activity_date %}
+            <span class="text-brand-orange fw-semibold">{{ activity.activity_date|date:"F Y" }}</span>
           {% endif %}
-          <div class="p-3">
-            <h4 class="fw-bold text-brand-dark">{{ course.title }}</h4>
-            <p class="small text-muted">{{ course.description|truncatechars:150 }}</p>
-            <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100">View Course</a>
-          </div>
         </div>
-      </div>
-      {% empty %}
-      <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="100">
-        <p class="text-white-50">No courses are available right now. Check back soon.</p>
       </div>
       {% endfor %}
     </div>
-    <div class="text-center mt-5" data-aos="fade-up">
-      <a href="{% url 'courses' %}" class="btn btn-orange btn-lg rounded-pill px-5">View All Courses</a>
-    </div>
   </div>
 </section>
+{% endif %}
+
+
 
 <!-- ========== HOW IT WORKS ========== -->
-<section class="py-5 bg-light">
+<section class="home-section py-5 bg-light">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
       <h2 class="display-5 fw-bold text-brand-accent">How It Works</h2>
@@ -356,7 +392,7 @@
 </section>
 
 <!-- ========== MAIN CTA ========== -->
-<section class="py-5 bg-light text-center">
+<section class="home-section py-5 bg-light text-center">
   <div class="container" data-aos="zoom-in">
     <h2 class="display-6 fw-bold text-brand-dark mb-3">Ready to Start Your Journey?</h2>
     <p class="fs-5 text-muted mb-4">Join us today and become part of the change. We believe in your potential!</p>
@@ -364,8 +400,56 @@
   </div>
 </section>
 
+<!-- ========== CORE VALUES (replaces "Why Choose Us") ========== -->
+<section class="home-section py-5 bg-brand-dark text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold text-brand-orange mb-5" data-aos="fade-up">
+      Our Core Values
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+        <i class="fas fa-lightbulb fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Innovation</h4>
+        <p class="small text-white-50">Creative problem‑solving and transformative solutions</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+        <i class="fas fa-shield-alt fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Integrity</h4>
+        <p class="small text-white-50">Transparency, accountability, and ethical conduct</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+        <i class="fas fa-star fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Excellence</h4>
+        <p class="small text-white-50">High‑quality programs creating meaningful impact</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+        <i class="fas fa-universal-access fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Inclusivity</h4>
+        <p class="small text-white-50">Equal opportunities regardless of background</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="500">
+        <i class="fas fa-handshake fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Collaboration</h4>
+        <p class="small text-white-50">Stronger outcomes through partnerships</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="600">
+        <i class="fas fa-seedling fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Sustainability</h4>
+        <p class="small text-white-50">Long‑term social and economic benefits</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="700">
+        <i class="fas fa-rocket fa-3x text-brand-orange mb-3"></i>
+        <h4 class="h6 fw-bold">Empowerment</h4>
+        <p class="small text-white-50">Knowledge, skills, and opportunities to transform lives</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 <!-- ========== TESTIMONIALS ========== -->
-<section class="py-5 bg-brand-dark border-top border-orange">
+<section class="home-section py-5 bg-brand-dark border-top border-orange">
   <div class="container">
     <h2 class="text-center text-brand-orange mb-5 display-6 fw-bold">What Our Students Say</h2>
     <div class="testimonials-slider-wrapper position-relative mx-auto" style="max-width:700px;">
@@ -405,7 +489,7 @@
 </section>
 
 <!-- ========== NEWSLETTER SIGNUP ========== -->
-<section class="py-5 bg-white">
+<section class="home-section py-5 bg-white">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-6 text-center" data-aos="fade-up">

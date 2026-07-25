@@ -63,7 +63,7 @@ class CourseMaterialFormTests(TestCase):
         self.assertIn('file', form.errors)
         self.assertEqual(form.errors['file'], ['Please upload a file for this material type.'])
 
-    def test_pdf_material_rejects_unsupported_file_types(self):
+    def test_pdf_material_rejects_non_pdf_uploads(self):
         uploaded = SimpleUploadedFile('notes.txt', b'Hello world', content_type='text/plain')
         form = CourseMaterialForm(
             data={
@@ -77,7 +77,7 @@ class CourseMaterialFormTests(TestCase):
         )
         self.assertFalse(form.is_valid())
         self.assertIn('file', form.errors)
-        self.assertEqual(form.errors['file'], ['Upload a PDF, Word, PowerPoint, Excel, or ZIP document only.'])
+        self.assertEqual(form.errors['file'], ['Upload a PDF document for PDF materials.'])
 
     def test_pdf_material_accepts_supported_file_types(self):
         uploaded = SimpleUploadedFile('slides.pdf', b'%PDF-1.4 sample', content_type='application/pdf')

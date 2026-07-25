@@ -3,6 +3,16 @@ from django.db import models
 from django.conf import settings
 from django.utils.text import slugify
 
+class Executive(models.Model):
+    name = models.CharField(max_length=200)
+    position = models.CharField(max_length = 50, blank = True)
+    bio = models.TextField( help_text='Exec bio', blank = True )
+    image = models.ImageField(upload_to='profiles', help_text='profile image')
+    
+    def __str__(self):
+        return f"{self.name}: {self.position}"
+
+    
 
 class CourseCategory(models.Model):
     """Category for grouping courses (Technology, Business, Creative, etc.)"""
@@ -114,6 +124,22 @@ class Statistic(models.Model):
 
     def __str__(self):
         return f"{self.title}: {self.value}"
+
+
+class RecentActivity(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    activity_date = models.DateField(blank=True, null=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = [models.F('activity_date').desc(nulls_last=True), '-created_at']
+        verbose_name = 'Recent Activity'
+        verbose_name_plural = 'Recent Activities'
+
+    def __str__(self):
+        return self.title
 
 
 # ─── LMS Models ─────────────────────────────────────────────────

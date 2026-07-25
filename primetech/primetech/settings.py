@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from decouple import config
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -12,7 +13,12 @@ SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 # ── Site URL (used in email links) ──────────────────────────────
-SITE_URL = config('SITE_URL', default='')
+SITE_URL = config('SITE_URL', default='http://127.0.0.1:8000' if DEBUG else None)
+if not SITE_URL:
+    if DEBUG:
+        SITE_URL = 'http://127.0.0.1:8000'
+    else:
+        raise ImproperlyConfigured('SITE_URL must be configured in non-debug environments.')
 
 # Application definition
 
@@ -188,23 +194,28 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='')
 
 # ----------------------Gmail SMTP settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_TIMEOUT = 60
 
 # ── Celery configuration ────────────────────────────────────────
-CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='')
-CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='')
+CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='redis://127.0.0.1:6379/0')
+CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default=CELERY_BROKER_URL)
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
 
-# Run Celery tasks synchronously in development (no broker needed)
-CELERY_TASK_ALWAYS_EAGER = config('CELERY_TASK_ALWAYS_EAGER', default=True, cast=bool)
+# Run Celery tasks asynchronously in development when Redis is available.
+CELERY_TASK_ALWAYS_EAGER = config('CELERY_TASK_ALWAYS_EAGER', default=False, cast=bool)
+if not CELERY_TASK_ALWAYS_EAGER and not CELERY_BROKER_URL:
+    raise ImproperlyConfigured('CELERY_BROKER_URL must be configured when CELERY_TASK_ALWAYS_EAGER is disabled.')
 CELERY_TASK_EAGER_PROPAGATES = True
+CELERY_WORKER_POOL = config('CELERY_WORKER_POOL', default='solo')
+CELERY_WORKER_CONCURRENCY = config('CELERY_WORKER_CONCURRENCY', default=1, cast=int)
 
 from celery.schedules import crontab
 CELERY_BEAT_SCHEDULE = {

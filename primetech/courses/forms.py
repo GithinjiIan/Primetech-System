@@ -296,7 +296,10 @@ class CourseMaterialForm(forms.ModelForm):
         # methods run before the form-level clean(), so material_type may not
         # yet be present in self.cleaned_data.
         material_type = self.data.get('material_type')
-        if file and material_type in ('pdf', 'file'):
+        if file and material_type == 'pdf':
+            if not file.name.lower().endswith('.pdf'):
+                raise ValidationError('Upload a PDF document for PDF materials.')
+        elif file and material_type == 'file':
             valid_extensions = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.zip']
             filename = file.name.lower()
             if not any(filename.endswith(ext) for ext in valid_extensions):

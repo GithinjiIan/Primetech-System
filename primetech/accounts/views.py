@@ -170,5 +170,5 @@ def verify_email(request, uidb64, token):
         return redirect('accounts:login')
 
 
-# Dashboards are now handled in their respective apps (staff and students)
+
 

@@ -3,13 +3,16 @@ Staff views: course content management, sessions, assignments, grading, notifica
 """
 import json
 import logging
-from django.http import JsonResponse
+from django import forms
+from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db.models import Count, Prefetch, Q
 from django.views.decorators.http import require_POST
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from website.models import Course, Enrollment
 from accounts.decorators import staff_required
+from accounts.models import User
 from notifications.models import Notification
 from courses.models import CourseModule, CourseMaterial, CourseSyllabus, ClassSession, Assignment, Submission, Grade
 from courses.forms import (
@@ -18,6 +21,46 @@ from courses.forms import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+@staff_required
+@xframe_options_sameorigin
+def pdf_preview(request, material_id):
+    """Stream an instructor-owned PDF for the staff course-content preview."""
+    material = get_object_or_404(
+        CourseMaterial,
+        pk=material_id,
+        course__assigned_instructor=request.user,
+        material_type='pdf',
+    )
+    if not material.file:
+        raise Http404('PDF file not found.')
+
+    try:
+        material.file.open('rb')
+    except (FileNotFoundError, OSError):
+        raise Http404('PDF file not found.')
+
+    return FileResponse(
+        material.file,
+        content_type='application/pdf',
+        filename=material.file.name.rsplit('/', 1)[-1],
+    )
+
+
+class InstructorProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'phone_number', 'nationality', 'gender', 'bio', 'profile_picture']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'phone_number': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+254 700 000000'}),
+            'nationality': forms.TextInput(attrs={'class': 'form-control'}),
+            'gender': forms.Select(attrs={'class': 'form-select'}),
+            'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': 'Tell students a bit about your teaching background…'}),
+            'profile_picture': forms.ClearableFileInput(attrs={'class': 'form-control'}),
+        }
 
 
 # ── Dashboard ─────────────────────────────────────────────────────────────────
@@ -48,6 +91,25 @@ def staff_dashboard(request):
         'total_students': enrollments.values('student').distinct().count(),
         'pending_submissions_count': pending_submissions.count(),
         'recent_submissions': recent_submissions,
+    })
+
+
+@staff_required
+def instructor_profile(request):
+    """View and edit the instructor profile."""
+    if request.method == 'POST':
+        form = InstructorProfileForm(request.POST, request.FILES, instance=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Profile updated successfully!')
+            return redirect('staff:profile')
+    else:
+        form = InstructorProfileForm(instance=request.user)
+
+    assigned_courses = Course.objects.filter(assigned_instructor=request.user, is_active=True)
+    return render(request, 'staff/profile.html', {
+        'form': form,
+        'assigned_courses': assigned_courses,
     })
 
 

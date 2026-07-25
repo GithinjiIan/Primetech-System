@@ -12,6 +12,9 @@ from django.contrib.auth import get_user_model
 from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.urls import path
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.db import transaction
 
 from .models import CourseCategory, Course, Testimonial, Statistic, CourseApplication, Enrollment, NewsletterSubscriber
 from .models import PartnershipApplication
@@ -174,11 +177,17 @@ class EnrollmentAdmin(admin.ModelAdmin):
     list_filter = ('status', 'course')
     search_fields = ('student__email', 'student__first_name', 'course__title')
     raw_id_fields = ('student', 'application')
-    actions = ['bulk_csv_enroll']
+    change_list_template = 'admin/website/enrollment/change_list.html'
 
     def get_urls(self):
         urls = super().get_urls()
-        custom = [path('csv-import/', self.admin_site.admin_view(self.csv_import_view), name='enrollment-csv-import')]
+        custom = [
+            path(
+                'csv-import/',
+                self.admin_site.admin_view(self.csv_import_view),
+                name='website_enrollment_csv_import',
+            )
+        ]
         return custom + urls
 
     def csv_import_view(self, request):
@@ -190,8 +199,30 @@ class EnrollmentAdmin(admin.ModelAdmin):
 
         if request.method == 'POST' and request.FILES.get('csv_file'):
             csv_file = request.FILES['csv_file']
-            decoded = csv_file.read().decode('utf-8')
+            try:
+                decoded = csv_file.read().decode('utf-8-sig')
+            except UnicodeDecodeError:
+                messages.error(request, 'The CSV must be UTF-8 encoded.')
+                return render(request, 'admin/csv_import.html', {
+                    **self.admin_site.each_context(request),
+                    'title': 'Bulk CSV Learner Import',
+                    'opts': self.model._meta,
+                })
+
             reader = csv.DictReader(io.StringIO(decoded))
+            required_columns = {'full_name', 'email', 'course_id'}
+            fieldnames = set(reader.fieldnames or [])
+            missing_columns = required_columns - fieldnames
+            if missing_columns:
+                messages.error(
+                    request,
+                    f"Missing required CSV column(s): {', '.join(sorted(missing_columns))}.",
+                )
+                return render(request, 'admin/csv_import.html', {
+                    **self.admin_site.each_context(request),
+                    'title': 'Bulk CSV Learner Import',
+                    'opts': self.model._meta,
+                })
 
             created_count = 0
             enrolled_count = 0
@@ -203,6 +234,8 @@ class EnrollmentAdmin(admin.ModelAdmin):
                     email = row.get('email', '').strip().lower()
                     phone = row.get('phone_number', '').strip()
                     course_id = row.get('course_id', '').strip()
+                    nationality = row.get('nationality', '').strip()
+                    gender = row.get('gender', '').strip().lower()
 
 
                     if not full_name or not email or not course_id:
@@ -210,38 +243,71 @@ class EnrollmentAdmin(admin.ModelAdmin):
                         continue
 
                     try:
-                        from website.models import Course as CourseModel
-                        course = CourseModel.objects.get(pk=course_id)
-                    except (CourseModel.DoesNotExist, ValueError):
-                        errors.append(f"Row {i}: course_id '{course_id}' not found.")
+                        validate_email(email)
+                    except ValidationError:
+                        errors.append(f"Row {i}: '{email}' is not a valid email address.")
                         continue
 
-                    name_parts = full_name.split()
-                    temp_password = _generate_temp_password()
+                    if gender and gender not in {'male', 'female'}:
+                        errors.append(f"Row {i}: gender must be 'male' or 'female'.")
+                        continue
 
-                    user, created = User.objects.get_or_create(
-                        email=email,
-                        defaults={
-                            'first_name': name_parts[0],
-                            'last_name': ' '.join(name_parts[1:]) or '-',
-                            'role': 'student',
-                            'phone_number': phone,
-                            'must_change_password': True,
-                            'is_active': True,
-                        }
-                    )
-                    if created:
-                        user.set_password(temp_password)
-                        user.save()
-                        created_count += 1
-                        send_welcome_email.delay(user.id, temp_password)
+                    try:
+                        from website.models import Course as CourseModel
+                        course = CourseModel.objects.get(pk=course_id, is_active=True)
+                    except (CourseModel.DoesNotExist, ValueError):
+                        errors.append(f"Row {i}: active course_id '{course_id}' not found.")
+                        continue
 
-                    _, enr_created = Enrollment.objects.get_or_create(
-                        student=user,
-                        course=course,
-                    )
-                    if enr_created:
-                        enrolled_count += 1
+                    with transaction.atomic():
+                        name_parts = full_name.split(maxsplit=1)
+                        temp_password = _generate_temp_password()
+                        user, created = User.objects.get_or_create(
+                            email=email,
+                            defaults={
+                                'first_name': name_parts[0],
+                                'last_name': name_parts[1] if len(name_parts) > 1 else '-',
+                                'role': 'student',
+                                'phone_number': phone,
+                                'nationality': nationality,
+                                'gender': gender,
+                                'must_change_password': True,
+                                'is_active': True,
+                            }
+                        )
+
+                        if not created and user.role != 'student':
+                            errors.append(f"Row {i}: '{email}' belongs to a non-student account.")
+                            continue
+
+                        if created:
+                            user.set_password(temp_password)
+                            user.save()
+                            created_count += 1
+                            transaction.on_commit(
+                                lambda user_id=user.id, password=temp_password: send_welcome_email.delay(user_id, password)
+                            )
+                        else:
+                            updates = {
+                                'first_name': name_parts[0],
+                                'last_name': name_parts[1] if len(name_parts) > 1 else '-',
+                            }
+                            if phone:
+                                updates['phone_number'] = phone
+                            if nationality:
+                                updates['nationality'] = nationality
+                            if gender:
+                                updates['gender'] = gender
+                            for field, value in updates.items():
+                                setattr(user, field, value)
+                            user.save(update_fields=list(updates))
+
+                        _, enr_created = Enrollment.objects.get_or_create(
+                            student=user,
+                            course=course,
+                        )
+                        if enr_created:
+                            enrolled_count += 1
 
                 except Exception as e:
                     errors.append(f"Row {i}: unexpected error — {e}")

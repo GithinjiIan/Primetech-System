@@ -28,6 +28,44 @@ document.addEventListener('DOMContentLoaded', function () {
         : `https://web.whatsapp.com/send?phone=${phone}&text=${text}`;
         window.open(url, '_blank');
     };
+
+    // Mobile navigation drawer for website pages
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    const mobileNavPanel = document.getElementById('primaryNavigation');
+
+    function openMobileNav() {
+        if (!mobileNavPanel || !mobileNavOverlay) return;
+        mobileNavPanel.classList.add('active');
+        mobileNavOverlay.classList.add('active');
+        mobileNavToggle?.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+        if (!mobileNavPanel || !mobileNavOverlay) return;
+        mobileNavPanel.classList.remove('active');
+        mobileNavOverlay.classList.remove('active');
+        mobileNavToggle?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    mobileNavToggle?.addEventListener('click', openMobileNav);
+    mobileNavClose?.addEventListener('click', closeMobileNav);
+    mobileNavOverlay?.addEventListener('click', closeMobileNav);
+
+    mobileNavPanel?.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMobileNav();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth >= 992) closeMobileNav();
+    });
 });
 
 

@@ -2,7 +2,7 @@
 Website forms — course application form for prospective students.
 """
 from django import forms
-from .models import CourseApplication
+from .models import CourseApplication, PartnershipApplication
 
 
 class NewsletterSignupForm(forms.Form):
@@ -75,5 +75,42 @@ class CourseApplicationForm(forms.ModelForm):
                 'class': 'form-control',
                 'rows': 3,
                 'placeholder': 'Why are you interested in this course?',
+            }),
+        }
+
+
+class PartnershipApplicationForm(forms.ModelForm):
+    """Form for prospective partners to enquire about collaboration."""
+
+    class Meta:
+        model = PartnershipApplication
+        fields = ['full_name', 'email', 'phone_number', 'organization_name', 'partnership_type', 'interested_in', 'about_proposal']
+        widgets = {
+            'full_name': forms.TextInput(attrs={
+                'class': 'form-control form-control-lg',
+                'placeholder': 'e.g. Jane Muthoni',
+            }),
+            'email': forms.EmailInput(attrs={
+                'class': 'form-control form-control-lg',
+                'placeholder': 'jane@company.com',
+            }),
+            'phone_number': forms.TextInput(attrs={
+                'class': 'form-control form-control-lg',
+                'placeholder': '+254 712 345 678',
+            }),
+            'organization_name': forms.TextInput(attrs={
+                'class': 'form-control form-control-lg',
+                'placeholder': 'e.g. TechCorp Ltd',
+            }),
+            'partnership_type': forms.Select(attrs={
+                'class': 'form-select form-select-lg',
+            }),
+            'interested_in': forms.Select(attrs={
+                'class': 'form-select form-select-lg',
+            }),
+            'about_proposal': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Tell us about your idea for collaboration...',
             }),
         }

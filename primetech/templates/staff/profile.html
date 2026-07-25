@@ -1,0 +1,119 @@
+{% extends "staff/base.html" %}
+{% load static %}
+
+{% block title %}Instructor Profile{% endblock %}
+{% block page_heading %}Instructor Profile{% endblock %}
+
+{% block content %}
+{% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+<div class="container-fluid p-0">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+        <div class="mb-3">
+          {% if request.user.profile_picture %}
+            <img src="{{ request.user.profile_picture.url }}" alt="Profile" class="rounded-circle shadow-sm" style="width:128px; height:128px; object-fit:cover; border:4px solid white;">
+          {% else %}
+            <div class="rounded-circle bg-brand-orange text-white d-flex align-items-center justify-content-center mx-auto shadow-sm" style="width:128px; height:128px; font-size:3rem; border:4px solid white;">
+              {{ request.user.first_name|slice:":1"|upper }}{{ request.user.last_name|slice:":1"|upper }}
+            </div>
+          {% endif %}
+        </div>
+        <h4 class="fw-bold mb-1">{{ request.user.get_full_name|default:'Instructor' }}</h4>
+        <p class="text-muted mb-3">{{ request.user.email }}</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap mb-3">
+          {% if request.user.email_verified %}
+            <span class="badge bg-success bg-opacity-10 text-success"><i class="fas fa-check-circle me-1"></i> Verified</span>
+          {% else %}
+            <span class="badge bg-warning bg-opacity-10 text-warning"><i class="fas fa-exclamation-circle me-1"></i> Pending verification</span>
+          {% endif %}
+          <span class="badge bg-primary bg-opacity-10 text-primary"><i class="fas fa-chalkboard-user me-1"></i> Instructor</span>
+        </div>
+        <hr>
+        <div class="text-start small">
+          <div class="mb-2"><span class="text-muted fw-bold d-inline-block" style="width:90px;">Phone:</span> {{ request.user.phone_number|default:'Not provided' }}</div>
+          <div class="mb-2"><span class="text-muted fw-bold d-inline-block" style="width:90px;">Nationality:</span> {{ request.user.nationality|default:'Not provided' }}</div>
+          <div class="mb-2"><span class="text-muted fw-bold d-inline-block" style="width:90px;">Joined:</span> {{ request.user.date_joined|date:'M Y' }}</div>
+          <div class="mb-2"><span class="text-muted fw-bold d-inline-block" style="width:90px;">Courses:</span> {{ assigned_courses.count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-bottom p-4 fw-bold">
+          <i class="fas fa-user-edit text-brand-orange me-2"></i> Edit Profile Details
+        </div>
+        <div class="card-body p-4">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger rounded-3 mb-3">
+              {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">First Name</label>
+                {{ form.first_name }}
+                {% if form.first_name.errors %}<div class="text-danger small mt-1">{{ form.first_name.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Last Name</label>
+                {{ form.last_name }}
+                {% if form.last_name.errors %}<div class="text-danger small mt-1">{{ form.last_name.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Phone Number</label>
+                {{ form.phone_number }}
+                {% if form.phone_number.errors %}<div class="text-danger small mt-1">{{ form.phone_number.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nationality</label>
+                {{ form.nationality }}
+                {% if form.nationality.errors %}<div class="text-danger small mt-1">{{ form.nationality.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Gender</label>
+                {{ form.gender }}
+                {% if form.gender.errors %}<div class="text-danger small mt-1">{{ form.gender.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Profile Picture</label>
+                {{ form.profile_picture }}
+                {% if form.profile_picture.errors %}<div class="text-danger small mt-1">{{ form.profile_picture.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">About You</label>
+                {{ form.bio }}
+                {% if form.bio.errors %}<div class="text-danger small mt-1">{{ form.bio.errors|join:", " }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-top text-end">
+              <button type="submit" class="btn btn-brand px-4 fw-bold"><i class="fas fa-save me-2"></i> Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 mt-4">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="fw-bold mb-1"><i class="fas fa-shield-alt text-secondary me-2"></i> Account Security</h6>
+            <p class="text-muted small mb-0">Keep your login credentials secure.</p>
+          </div>
+          <a href="{% url 'accounts:force_password_change' %}" class="btn btn-outline-secondary btn-sm">Change Password</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

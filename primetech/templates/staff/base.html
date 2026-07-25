@@ -9,7 +9,6 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
@@ -149,7 +148,7 @@
                             </span>
                         </li>
                         <li><hr class="dropdown-divider my-1"></li>
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'staff:profile' %}"><i class="fas fa-user me-2"></i> My Profile</a></li>
                         <li><hr class="dropdown-divider my-1"></li>
                         <li>
                             <form method="post" action="{% url 'accounts:logout' %}">

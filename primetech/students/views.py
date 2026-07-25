@@ -6,7 +6,9 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django import forms as django_forms
 from django.core.paginator import Paginator
+from django.http import FileResponse, Http404
 from django.utils import timezone
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 
 from website.models import Enrollment, Course
 from accounts.decorators import student_required
@@ -358,6 +360,34 @@ def material_detail(request, course_id, material_id):
         'current_page': current_page,
         'embed_url': embed_url,
     })
+
+
+@student_required
+@xframe_options_sameorigin
+def pdf_reader(request, course_id, material_id):
+    """Stream a published PDF for an enrolled student inside the same-site reader."""
+    course = get_object_or_404(Course, pk=course_id, is_active=True)
+    get_object_or_404(Enrollment, student=request.user, course=course, status='active')
+    material = get_object_or_404(
+        CourseMaterial,
+        pk=material_id,
+        course=course,
+        material_type='pdf',
+        is_published=True,
+    )
+    if not material.file:
+        raise Http404('PDF file not found.')
+
+    try:
+        material.file.open('rb')
+    except (FileNotFoundError, OSError):
+        raise Http404('PDF file not found.')
+
+    return FileResponse(
+        material.file,
+        content_type='application/pdf',
+        filename=material.file.name.rsplit('/', 1)[-1],
+    )
 
 
 # ── Class Sessions ────────────────────────────────────────────────

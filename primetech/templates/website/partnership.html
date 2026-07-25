@@ -114,6 +114,33 @@
         box-shadow: 0 24px 60px rgba(2, 10, 27, 0.08);
         padding: 2rem;
     }
+    .partner-form-wrapper .form-control,
+    .partner-form-wrapper .form-select,
+    .partner-form-wrapper textarea {
+        border-radius: 14px;
+        border: 1px solid #e3e8ef;
+        padding: 0.8rem 0.95rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .partner-form-wrapper .form-control:focus,
+    .partner-form-wrapper .form-select:focus,
+    .partner-form-wrapper textarea:focus {
+        border-color: var(--brand-orange);
+        box-shadow: 0 0 0 0.2rem rgba(247, 148, 29, 0.15);
+    }
+    .partner-form-wrapper .form-error {
+        color: #dc3545;
+        font-size: 0.8rem;
+        margin-top: 0.35rem;
+    }
+    .partner-form-wrapper .form-feedback {
+        border-left: 4px solid var(--brand-orange);
+        background: #fff8ef;
+    }
+    .partner-submit-btn .spinner-border {
+        width: 1rem;
+        height: 1rem;
+    }
     @media (min-width: 768px) {
         .partner-form-wrapper {
             padding: 3rem;
@@ -134,6 +161,109 @@
 </style>
 {% endblock %}
 
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('partnershipForm');
+    const feedback = document.getElementById('formFeedback');
+    const submitBtn = document.getElementById('partnershipSubmitBtn');
+    const btnText = submitBtn ? submitBtn.querySelector('.btn-text') : null;
+    const spinner = submitBtn ? submitBtn.querySelector('.spinner-border') : null;
+
+    if (!form) return;
+
+    const clearErrors = function () {
+        document.querySelectorAll('.form-error').forEach(function (el) {
+            el.textContent = '';
+        });
+        feedback.classList.add('d-none');
+        feedback.textContent = '';
+        feedback.className = 'alert form-feedback rounded-3 mb-4 d-none';
+    };
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            if (btnText) btnText.textContent = 'Submitting...';
+            if (spinner) spinner.classList.remove('d-none');
+        }
+
+        const formData = new FormData(form);
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+        })
+        .then(function (response) {
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok) {
+                if (contentType.includes('application/json')) {
+                    return response.json().then(function (data) {
+                        if (data && data.errors) {
+                            throw {validationError: true, errors: data.errors};
+                        }
+                        throw {serverError: true, message: data.message || 'We could not submit your request right now.'};
+                    });
+                }
+                throw {serverError: true, message: 'We could not submit your request right now.'};
+            }
+            return response.json().then(function (data) {
+                if (data && data.success) {
+                    return data;
+                }
+                if (data && data.errors) {
+                    throw {validationError: true, errors: data.errors};
+                }
+                throw {serverError: true, message: data && data.message ? data.message : 'We could not submit your request right now.'};
+            }).catch(function () {
+                throw {serverError: true, message: 'We could not submit your request right now.'};
+            });
+        })
+        .then(function (data) {
+            if (data && data.success) {
+                feedback.className = 'alert alert-success rounded-3 mb-4';
+                feedback.textContent = data.message || 'Thanks! Your request has been received.';
+                feedback.classList.remove('d-none');
+                form.reset();
+            }
+        })
+        .catch(function (error) {
+            if (error && error.validationError) {
+                feedback.className = 'alert alert-danger rounded-3 mb-4';
+                feedback.textContent = 'Please correct the highlighted fields below and try again.';
+                feedback.classList.remove('d-none');
+
+                if (error.errors) {
+                    Object.entries(error.errors).forEach(function ([field, messages]) {
+                        const errorBox = document.getElementById('error-' + field);
+                        if (errorBox) {
+                            errorBox.textContent = Array.isArray(messages) ? messages.join(' ') : messages;
+                        }
+                    });
+                }
+            } else {
+                feedback.className = 'alert alert-danger rounded-3 mb-4';
+                feedback.textContent = 'We could not submit your request right now. Please try again or contact us directly.';
+                feedback.classList.remove('d-none');
+            }
+        })
+        .finally(function () {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                if (btnText) btnText.textContent = 'Submit Partnership Request';
+                if (spinner) spinner.classList.add('d-none');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+
 {% block content %}
 
 <!-- ============================================================
@@ -143,8 +273,8 @@
     <div class="container py-5">
         <div class="row">
             <div class="col-lg-8" data-aos="fade-up">
-                <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">#ImpactTogether</span>
-                <h1 class="display-3 fw-bold mb-4">
+                
+                <h1 class="display-3 fw-bold mb-4 py-4">
                     Amplify Your <br class="d-none d-sm-block">
                     <span class="text-brand-orange">Social Impact</span>
                 </h1>
@@ -163,6 +293,7 @@
                 </div>
             </div>
         </div>
+        {% comment %}
         <!-- Quick Stats -->
         <div class="row g-3 mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
             <div class="col-6 col-md-3">
@@ -190,6 +321,7 @@
                 </div>
             </div>
         </div>
+        {% endcomment %}
     </div>
 </section>
 
@@ -199,7 +331,7 @@
 <section class="py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
-            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Why Join Us</span>
+         
             <h2 class="display-5 fw-bold text-brand-dark">A Partnership That <br class="d-sm-none">Moves the Needle</h2>
             <p class="fs-5 text-muted">We design collaborations that deliver measurable value for both parties.</p>
         </div>
@@ -242,7 +374,7 @@
 <section id="partner-models" class="py-5 bg-brand-dark text-white">
     <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
-            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Choose Your Model</span>
+            
             <h2 class="display-5 fw-bold text-brand-orange">Ways to <span class="text-white">Collaborate</span></h2>
             <p class="text-white-50">Flexible engagement options designed to match your capacity and goals.</p>
         </div>
@@ -250,8 +382,6 @@
             <!-- Model 1 -->
             <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="100">
                 <div class="model-card p-4 rounded-4 h-100">
-                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">⭐ Best for CSR</span>
-                    <i class="fas fa-hand-holding-usd fa-2x text-brand-orange mb-3"></i>
                     <h4 class="h5 fw-bold">Corporate Sponsorship</h4>
                     <p class="small text-white-50">Financial support for our core programs, events, or scholarships.</p>
                     <ul class="list-unstyled small mt-3">
@@ -264,8 +394,7 @@
             <!-- Model 2 -->
             <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="200">
                 <div class="model-card p-4 rounded-4 h-100">
-                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">💡 Best for Tech Firms</span>
-                    <i class="fas fa-laptop-code fa-2x text-brand-orange mb-3"></i>
+                
                     <h4 class="h5 fw-bold">In-Kind &amp; Tech</h4>
                     <p class="small text-white-50">Donate software, hardware, cloud credits, or pro-bono expertise.</p>
                     <ul class="list-unstyled small mt-3">
@@ -278,8 +407,7 @@
             <!-- Model 3 -->
             <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="300">
                 <div class="model-card p-4 rounded-4 h-100">
-                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">🤝 Best for Institutions</span>
-                    <i class="fas fa-university fa-2x text-brand-orange mb-3"></i>
+                    
                     <h4 class="h5 fw-bold">Strategic Alliance</h4>
                     <p class="small text-white-50">Long-term collaboration with universities, government, or NGOs.</p>
                     <ul class="list-unstyled small mt-3">
@@ -292,8 +420,6 @@
             <!-- Model 4 -->
             <div class="col-md-6 col-lg-3" data-aos="flip-up" data-aos-delay="400">
                 <div class="model-card p-4 rounded-4 h-100">
-                    <span class="badge-best badge rounded-pill px-3 py-2 mb-3">🧑‍🏫 Best for Teams</span>
-                    <i class="fas fa-user-plus fa-2x text-brand-orange mb-3"></i>
                     <h4 class="h5 fw-bold">Employee Engagement</h4>
                     <p class="small text-white-50">Your team volunteers, mentors, or participates in our programs.</p>
                     <ul class="list-unstyled small mt-3">
@@ -313,7 +439,7 @@
 <section class="py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
-            <span class="badge bg-orange rounded-pill px-3 py-2 mb-2">Simple Process</span>
+            
             <h2 class="display-5 fw-bold text-brand-dark">Your Onboarding <span class="text-brand-orange">Journey</span></h2>
         </div>
         <div class="row g-4">
@@ -338,13 +464,13 @@
                 <p class="small text-muted">Start impacting lives together.</p>
             </div>
         </div>
-        <!-- Visual connector (optional) -->
+        <!-- Visual connector -->
         <div class="step-connector d-none d-md-block my-3"></div>
     </div>
 </section>
 
 <!-- ============================================================
-     PARTNER CONDITIONS (Modern Grid)
+     PARTNER CONDITIONS 
      ============================================================ -->
 <section class="py-5 bg-light">
     <div class="container" data-aos="fade-up">
@@ -423,64 +549,33 @@
             <div class="col-lg-10">
                 <div class="partner-form-wrapper">
                     <div class="text-center mb-4">
-                        <h2 class="display-6 fw-bold text-brand-dark">Start Your Partnership</h2>
+                        <h2 class="display-6 fw-bold text-brand-dark">Let's partner to bring a real change</h2>
                         <p class="text-muted">Fill in the details below, and our partnerships team will get back to you within 48 hours.</p>
                     </div>
-                    <form method="post" action="{% url 'partnership' %}">
+                    <form id="partnershipForm" method="post" action="{% url 'partnership' %}" novalidate>
                         {% csrf_token %}
-                        <!-- Row 1 -->
+
+                        <div id="formFeedback" class="alert form-feedback rounded-3 mb-4 d-none" role="alert"></div>
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger rounded-3 mb-4">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
                         <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
-                                <input type="text" name="full_name" class="form-control form-control-lg" placeholder="e.g. Jane Muthoni" required>
+                            {% for field in form %}
+                            <div class="col-md-6{% if field.name == 'about_proposal' %} col-12{% endif %}">
+                                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+                                {{ field }}
+                                <div class="form-error" id="error-{{ field.name }}">{% if field.errors %}{{ field.errors|join:", " }}{% endif %}</div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Job Title</label>
-                                <input type="text" name="title" class="form-control form-control-lg" placeholder="e.g. CSR Manager">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
-                                <input type="email" name="email" class="form-control form-control-lg" placeholder="jane@company.com" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
-                                <input type="tel" name="phone" class="form-control form-control-lg" placeholder="+254 712 345 678" required>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-semibold">Organization / Company Name</label>
-                                <input type="text" name="organization" class="form-control form-control-lg" placeholder="e.g. TechCorp Ltd">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-semibold">Website</label>
-                                <input type="url" name="website" class="form-control form-control-lg" placeholder="https://yourcompany.com">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-semibold">Partnership Model <span class="text-danger">*</span></label>
-                                <select name="partnership_type" class="form-select form-select-lg" required>
-                                    <option value="">Select a model...</option>
-                                    <option value="corporate_sponsorship">Corporate Sponsorship</option>
-                                    <option value="in_kind">In-Kind / Tech Donation</option>
-                                    <option value="strategic_alliance">Strategic Alliance</option>
-                                    <option value="employee_engagement">Employee Engagement</option>
-                                    <option value="other">Other (please specify below)</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-semibold">Your Partnership Proposal <span class="text-danger">*</span></label>
-                                <textarea name="message" rows="5" class="form-control" placeholder="Tell us about your goals, how you'd like to collaborate, and any specific ideas..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="partnerTerms" name="agree_terms" required>
-                                    <label class="form-check-label small" for="partnerTerms">
-                                        I confirm that I have read and agree to the <a href="#partner-conditions" class="text-brand-orange">partnership guidelines</a>.
-                                    </label>
-                                </div>
-                            </div>
+                            {% endfor %}
                         </div>
                         <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-orange btn-lg rounded-pill px-5">
-                                Submit Partnership Request <i class="fas fa-paper-plane ms-2"></i>
+                            <button id="partnershipSubmitBtn" type="submit" class="partner-submit-btn btn btn-orange btn-lg rounded-pill px-5">
+                                <span class="btn-text">Submit Partnership Request</span>
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
                             </button>
                             <p class="small text-muted mt-3">
                                 <i class="fas fa-lock me-1"></i> Your information is secure and will not be shared.
@@ -513,6 +608,7 @@
     </div>
 </section>
 
+ {% comment "" %}
 <!-- ============================================================
      PARTNER LOGOS (Placeholder)
      ============================================================ -->
@@ -556,5 +652,6 @@
         <p class="text-center text-muted small mt-4">* Placeholder logos — we will feature your brand here!</p>
     </div>
 </section>
+{% endcomment %}
 
 {% endblock %}

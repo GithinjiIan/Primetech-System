@@ -51,12 +51,13 @@ body, .staff-main, .main-content {
 }
 
 main {
-    padding-top: 2rem;
+    /* Keep page content clear of the fixed header on every page. */
+    padding-top: 76px;
 }
 
 @media (max-width: 992px) {
     main {
-        padding-top: 2rem;
+        padding-top: 68px;
     }
 }
 
@@ -74,13 +75,13 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 
 /* ─── HERO ─────────────────────────────────────────── */
   .hero {
-    min-height: 100vh;
+    min-height: calc(100svh - 76px);
     background: var(--brand-dark);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 80px 8vw;
+    padding: clamp(4.5rem, 9vw, 7.5rem) 8vw;
     position: relative;
     overflow: hidden;
   }
@@ -177,6 +178,8 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 }
 .navbar {
     transition: box-shadow var(--transition-speed);
+    z-index: 1030;
+    min-height: 76px;
 }
 .nav-link {
     font-weight: 600;
@@ -187,6 +190,200 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 .nav-link:hover,
 .nav-link.active {
     color: var(--brand-accent) !important;
+}
+
+.navbar-toggler {
+    display: none !important;
+}
+
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.68);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    display: block;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1040;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mobile-nav-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(86vw, 320px);
+    height: 100vh;
+    background: linear-gradient(180deg, var(--brand-accent) 0%, var(--brand-navy) 100%);
+    color: #fff;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    z-index: 1050;
+    overflow-y: auto;
+    padding: 1.25rem 1rem 2rem;
+    box-shadow: 0 20px 60px rgba(2, 6, 23, 0.35);
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.mobile-nav-panel.active {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mobile-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 1rem;
+}
+
+.mobile-nav-close {
+    border: 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+}
+
+.mobile-nav-panel .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+}
+
+.mobile-nav-panel .nav-item {
+    width: 100%;
+}
+
+.mobile-nav-panel .nav-link {
+    color: #fff !important;
+    padding: 0.8rem 0.9rem !important;
+    border-radius: 0.75rem;
+    width: 100%;
+    display: block;
+}
+
+.mobile-nav-panel .nav-link:hover,
+.mobile-nav-panel .nav-link.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff !important;
+}
+
+.mobile-nav-panel .btn-prime {
+    width: 100%;
+    margin-top: 0.5rem;
+    justify-content: center;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-toggler {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 992px) {
+    .mobile-nav-overlay,
+    .mobile-nav-close {
+        display: none !important;
+    }
+
+    /* The primary navigation is a normal, visible row on desktop. */
+    .mobile-nav-panel {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        margin-left: auto;
+        padding: 0;
+        overflow: visible;
+        color: inherit;
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .mobile-nav-header {
+        display: none;
+    }
+
+    .mobile-nav-panel .navbar-nav {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .mobile-nav-panel .nav-item {
+        width: auto;
+    }
+
+    .mobile-nav-panel .nav-link {
+        display: inline-block;
+        width: auto;
+        padding: 0.55rem 0.8rem !important;
+        color: #333 !important;
+    }
+
+    .mobile-nav-panel .nav-link:hover,
+    .mobile-nav-panel .nav-link.active {
+        background: transparent;
+        color: var(--brand-accent) !important;
+    }
+
+    .mobile-nav-panel .btn-prime {
+        width: auto;
+        margin-top: 0;
+    }
+}
+
+/* ========== HOME PAGE SPACING ========== */
+.home-section {
+    padding-block: clamp(4rem, 7vw, 6.5rem) !important;
+}
+
+.home-section .container {
+    max-width: 1200px;
+}
+
+@media (max-width: 767.98px) {
+    .home-section {
+        padding-block: 3.5rem !important;
+    }
+
+    .hero {
+        min-height: calc(100svh - 68px);
+        padding: 4.5rem 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.75rem, 13vw, 4.5rem);
+    }
+
+    .hero p {
+        margin-bottom: 2.25rem;
+    }
+
+    .hero-meta {
+        gap: 1.25rem 2rem;
+    }
 }
 
 /* ========== BUTTONS ========== */

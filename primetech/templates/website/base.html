@@ -10,8 +10,7 @@
     <!-- Google Fonts: Merriweather & Open Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 CSS 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" /> -->
@@ -55,53 +54,67 @@
                     <img src="{% static 'img/logo new.png' %}" alt="PrimeTech Foundation Logo"
                     class="brand-logo" />
                 </a>
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
-                data-bs-target="#primaryNavigation" aria-controls="primaryNavigation"
-                aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fas fa-bars fs-4"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="primaryNavigation">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
-                        href="{% url 'home' %}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
-                        href="{% url 'about' %}">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'courses' %}active{% endif %}"
-                        href="{% url 'courses' %}">Courses</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'partnership' %}active{% endif %}"
-                        href="{% url 'partnership' %}">Partnership</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
-                        href="{% url 'contact' %}">Reach Out</a>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        {% if user.is_authenticated %}
-                        <a class="btn btn-prime px-3 py-2 rounded-pill" href="{% if user.role == 'staff' %}{% url 'staff:dashboard' %}{% elif user.role == 'superadmin' %}{% url 'admin:index' %}{% else %}{% url 'students:dashboard' %}{% endif %}">
-                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
-                        </a>
-                        {% else %}
-                        <a class="btn btn-prime px-3 py-2 " href="{% url 'accounts:login' %}">Our LMS</a>
-                        {% endif %}
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-</header>
 
-<!-- NOtification -->
+                <button class="navbar-toggler border-0" id="mobileNavToggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars fs-4"></i>
+                </button>
+
+                <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+                <div class="mobile-nav-panel" id="primaryNavigation">
+                    <div class="mobile-nav-header">
+                        <span class="fw-bold">PrimeTech Menu</span>
+                        <button class="mobile-nav-close" id="mobileNavClose" type="button" aria-label="Close navigation">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                            href="{% url 'home' %}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'courses' %}active{% endif %}"
+                            href="{% url 'courses' %}">Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                            href="{% url 'about' %}">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'partnership' %}active{% endif %}"
+                            href="{% url 'partnership' %}">Partnership</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                            href="{% url 'contact' %}">Reach Out</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            {% if user.is_authenticated %}
+                            <a class="btn btn-prime px-3 py-2 rounded-pill" href="{% if user.role == 'staff' %}{% url 'staff:dashboard' %}{% elif user.role == 'superadmin' %}{% url 'admin:index' %}{% else %}{% url 'students:dashboard' %}{% endif %}">
+                                <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                            </a>
+                            {% else %}
+                            <a class="btn btn-prime px-3 py-2 " href="{% url 'accounts:login' %}">Our LMS</a>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+<!-- Notifications -->
 {% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-success text-center">{{ message }}</div>
-  {% endfor %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert {% if 'error' in message.tags %}alert-danger{% elif message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} text-center rounded-pill" role="alert">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
 {% endif %}
 
 <!-- ========== MAIN CONTENT ========== -->
@@ -154,25 +167,35 @@
                     <a href="mailto:info@primetechfoundation.org" class="footer-link d-block">info@primetechfoundation.org</a>
                     <a href="tel:+254794206054" class="footer-link d-block">+254 794 206054</a>
                 </div>
-                <div class="social-icons d-flex gap-3 mt-3">
-                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-
             </div>
         </div>
         <div class="footer-bottom border-top border-white-10 mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
             <p class="text-white-50 small mb-0">©2026 PrimeTech Foundation. All rights reserved.</p>
             <div class="footer-meta d-flex flex-wrap gap-3 small text-white-50">
-                <a href="#" class="footer-link">Privacy Policy</a>
-                <a href="#" class="footer-link">Terms of Use</a>
-                <a href="#" class="footer-link">Accessibility</a>
+                <a href="{% url 'privacy_policy' %}" class="footer-link">Privacy Policy</a>
+                <a href="{% url 'terms_of_use' %}" class="footer-link">Terms of Use</a>
+                <a href="{% url 'accessibility' %}" class="footer-link">Accessibility</a>
             </div>
         </div>
     </div>
 </footer>
+
+<!-- ========== COOKIES SCRIPT ========== -->
+{% if not request.COOKIES.cookie_consent %}
+<div id="cookie-banner" style="position:fixed; bottom:0; width:100%; background:#222; color:#fff; padding:15px; text-align:center; z-index:9999;">
+    <p style="display:inline; margin-right:15px;">We use cookies to improve your experience.</p>
+    <button onclick="acceptCookies()" style="background:#007bff; color:#fff; border:none; padding:5px 15px; cursor:pointer;">Accept</button>
+</div>
+
+<script>
+function acceptCookies() {
+    // Set a cookie named 'cookie_consent' that expires in 365 days
+    document.cookie = "cookie_consent=true; max-age=" + (60 * 60 * 24 * 365) + "; path=/; SameSite=Lax";
+    // Hide the banner instantly
+    document.getElementById('cookie-banner').style.display = 'none';
+}
+</script>
+{% endif %}
 
 <!-- Back to Top Button -->
 <button id="backToTop" title="Go to top" aria-label="Back to top">&#8679;</button>
