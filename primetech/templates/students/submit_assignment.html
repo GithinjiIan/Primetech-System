@@ -7,36 +7,36 @@
 {% block content %}
 {% if messages %}
   {% for msg in messages %}
-  <div class="alert alert-{{ msg.tags }} alert-dismissible fade show mx-3 mt-3" role="alert">
+  <div class="alert alert-{{ msg.tags }} alert-dismissible fade show mb-3" role="alert">
     {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
   </div>
   {% endfor %}
 {% endif %}
 
-<div class="container-fluid p-3 p-md-4 max-w-4xl mx-auto" style="max-width:1000px;">
+<div class="container-fluid px-1 px-sm-2 px-md-3 py-2 mx-auto" style="max-width:100%;">
   
-  <div class="mb-4">
+  <div class="mb-3">
     <a href="{% url 'students:submissions' %}" class="text-decoration-none text-muted small fw-semibold">
       <i class="fas fa-arrow-left me-1"></i> Back to Assignments
     </a>
   </div>
 
-  <div class="row g-4">
+  <div class="row g-3 g-md-4">
     <!-- Left: Instructions -->
     <div class="col-lg-7">
 
       <div class="card border-0 shadow-sm rounded-4 mb-4 h-100">
 
-        <div class="card-header bg-white border-bottom p-4">
+        <div class="card-header bg-white border-bottom p-3 p-sm-4">
           <span class="badge bg-secondary mb-2">{{ assignment.course.title }}</span>
-          <h3 class="fw-bold mb-1">{{ assignment.title }}</h3>
+          <h3 class="fw-bold mb-1 fs-4 fs-sm-3">{{ assignment.title }}</h3>
           <div class="d-flex gap-3 text-muted small mt-2">
             <div><i class="fas fa-clock me-1"></i> Due: {{ assignment.due_date|date:"M d, Y H:i" }}</div>
             <div><i class="fas fa-star me-1"></i> Points: {{ assignment.max_score }}</div>
           </div>
         </div>
 
-        <div class="card-body p-4 p-md-5">
+        <div class="card-body p-3 p-sm-4 p-md-5">
           <h6 class="text-uppercase fw-bold text-muted small mb-3">Instructions</h6>
           <div class="ck-content">
             {{ assignment.instructions|safe }}
@@ -74,10 +74,10 @@
 
       <!-- Form Box -->
       <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top:80px;">
-        <div class="card-header bg-white border-bottom p-4 fw-bold">
+        <div class="card-header bg-white border-bottom p-3 p-sm-4 fw-bold">
           <i class="fas fa-file-arrow-up text-brand-orange me-2"></i> Your Work
         </div>
-        <div class="card-body p-4">
+        <div class="card-body p-3 p-sm-4">
           
           {% if assignment.is_past_due and not assignment.allow_late_submission and not existing %}
             <div class="alert alert-danger">

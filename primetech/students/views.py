@@ -6,9 +6,10 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django import forms as django_forms
 from django.core.paginator import Paginator
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.utils import timezone
 from django.views.decorators.clickjacking import xframe_options_sameorigin
+from django.urls import reverse
 
 from website.models import Enrollment, Course
 from accounts.decorators import student_required
@@ -18,13 +19,119 @@ from courses.models import (
     Assignment, Submission, Grade, MaterialProgress,
 )
 from courses.forms import SubmissionForm
+from .models import Certificate
+from .cert_utils import generate_certificate_pdf
 import re
+
+
 
 User = get_user_model()
 
 # Materials shown per page on the course_materials view
 MATERIALS_PER_PAGE = 9
 
+""" ========================CERTIFICATE GENERATION VIEWS ========================"""
+def _get_or_create_certificate(enrollment):
+    """Helper to auto-create a certificate for a completed enrollment."""
+    cert, created = Certificate.objects.get_or_create(enrollment=enrollment)
+    return cert
+
+
+@student_required
+def my_certificates(request):
+    """List all certificates earned by the student."""
+    certificates = Certificate.objects.filter(
+        enrollment__student=request.user
+    ).select_related('enrollment__course').order_by('-issued_at')
+
+    return render(request, 'students/certificates.html', {
+        'certificates': certificates,
+    })
+
+
+@student_required
+def course_report(request, course_id):
+    """Detailed course report: progress, assignments, grades, certificate."""
+    course = get_object_or_404(Course, pk=course_id, is_active=True)
+    enrollment = get_object_or_404(
+        Enrollment, student=request.user, course=course
+    )
+
+    # Materials progress
+    total_materials = CourseMaterial.objects.filter(
+        course=course, is_published=True
+    ).count()
+    completed_materials = MaterialProgress.objects.filter(
+        student=request.user, material__course=course, completed=True
+    ).count()
+    progress_pct = int((completed_materials / total_materials) * 100) if total_materials else 0
+
+    # Assignments with submissions & grades
+    assignments = Assignment.objects.filter(
+        course=course, is_published=True
+    ).order_by('due_date')
+
+    assignment_rows = []
+    for assignment in assignments:
+        submission = Submission.objects.filter(
+            assignment=assignment, student=request.user
+        ).select_related('grade').first()
+        assignment_rows.append({
+            'assignment': assignment,
+            'submission': submission,
+            'grade': submission.grade if submission and hasattr(submission, 'grade') else None,
+        })
+
+    # Certificate
+    certificate = None
+    if enrollment.status == 'completed':
+        certificate = _get_or_create_certificate(enrollment)
+
+    return render(request, 'students/course_report.html', {
+        'course': course,
+        'enrollment': enrollment,
+        'total_materials': total_materials,
+        'completed_materials': completed_materials,
+        'progress_pct': progress_pct,
+        'assignment_rows': assignment_rows,
+        'certificate': certificate,
+        'is_completed': enrollment.status == 'completed',
+    })
+
+
+@student_required
+def download_certificate(request, certificate_id):
+    cert = get_object_or_404(Certificate, id=certificate_id, enrollment__student=request.user)
+    verify_url = request.build_absolute_uri(reverse('students:verify_certificate', args=[cert.id]))
+    
+    pdf_bytes = generate_certificate_pdf(
+        student_name=request.user.get_full_name(),
+        course_name=cert.enrollment.course.title,
+        completion_date=cert.issued_at.strftime('%B %d, %Y'),
+        certificate_id=cert.id,
+        verify_url=verify_url,
+    )
+    
+    response = HttpResponse(pdf_bytes, content_type='application/pdf')
+    response['Content-Disposition'] = f'attachment; filename="Certificate_{cert.enrollment.course.slug}.pdf"'
+    return response
+
+
+def verify_certificate(request, certificate_id):
+    """Public verification page (linked from QR code)."""
+    cert = get_object_or_404(Certificate, id=certificate_id)
+    enrollment = cert.enrollment
+
+    context = {
+        'valid': True,
+        'student_name': enrollment.student.get_full_name(),
+        'course_name': enrollment.course.title,
+        'issued_at': cert.issued_at,
+        'certificate_id': cert.id,
+    }
+    return render(request, 'students/verify_certificate.html', context)
+
+""" ========================COURSE MATERIALS VIEWS ========================"""
 
 def _published_modules(course):
     from django.db.models import Prefetch

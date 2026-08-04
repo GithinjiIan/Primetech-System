@@ -6,7 +6,7 @@
 {% block extra_css %}
 <style>
     .contact-hero {
-        background: radial-gradient(circle at 30% 40%, rgba(0, 162, 255, 0.82) 0%, transparent 50%),
+        background: radial-gradient(circle at 30% 40%, rgba(0, 162, 255, 0.54) 0%, transparent 50%),
                     var(--brand-dark);
     }
     .info-item i {
@@ -18,7 +18,7 @@
 
 {% block content %}
 <!-- Hero -->
-<section class="contact-hero py-5 mt-5 text-white text-center">
+<section class="contact-hero py-2 text-white text-center">
     <div class="container py-5" data-aos="fade-up">
         <h1 class="display-3 fw-bold text-brand-orange mb-3">Send us a Dm!</h1>
         <p class="lead text start">We would love to hear from you! Reach out with questions, <br> partnership inquiries, or to learn more about our programs.</p>
@@ -58,25 +58,87 @@
             <div class="col-lg-7" data-aos="fade-left">
                 <div class="bg-light p-4 rounded-3">
                     <h2 class="h3 fw-bold text-brand-dark mb-4">Send Us a Message</h2>
-                    <form>
+
+                    <!-- Django messages (success / error after page reload) -->
+                    {% if messages %}
+                    <div class="mb-3">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                            <i class="fas {% if message.tags == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" id="contactForm" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Live feedback area (JS-driven) -->
+                        <div id="contactFeedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
+
                         <div class="row g-3">
-                            <div class="col-12"><input class="form-control" placeholder="Full Name*" required></div>
-                            <div class="col-md-6"><input type="email" class="form-control" placeholder="Email*" required></div>
-                            <div class="col-md-6">
-                                <select class="form-select" required>
-                                    <option>Select Subject</option>
-                                    <option>General Inquiry</option>
-                                    <option>Partnership</option>
-                                    <option>Course Info</option>
-                                </select>
+
+                            <!-- Name -->
+                            <div class="col-12">
+                                <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">Full Name *</label>
+                                <input
+                                    type="text"
+                                    id="{{ form.name.id_for_label }}"
+                                    name="{{ form.name.html_name }}"
+                                    class="form-control{% if form.name.errors %} is-invalid{% endif %}"
+                                    placeholder=""
+                                    value="{{ form.name.value|default:'' }}"
+                                    required
+                                />
+                                {% if form.name.errors %}
+                                <div class="invalid-feedback">{{ form.name.errors.0 }}</div>
+                                {% endif %}
                             </div>
-                            <div class="col-12"><textarea class="form-control" rows="5" placeholder="Your Message*" required></textarea></div>
-                        </div>
-                        <div class="form-check my-3">
-                            <input class="form-check-input" type="checkbox" required id="privacyContact">
-                            <label class="form-check-label small" for="privacyContact">I agree to the privacy policy and terms of communication.</label>
-                        </div>
-                        <button type="submit" class="btn btn-orange rounded-pill px-5">Send Message</button>
+
+                            <!-- Email -->
+                            <div class="col-12">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">Email Address *</label>
+                                <input
+                                    type="email"
+                                    id="{{ form.email.id_for_label }}"
+                                    name="{{ form.email.html_name }}"
+                                    class="form-control{% if form.email.errors %} is-invalid{% endif %}"
+                                    placeholder="jane@example.com"
+                                    value="{{ form.email.value|default:'' }}"
+                                    required
+                                />
+                                {% if form.email.errors %}
+                                <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-12">
+                                <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">Message *</label>
+                                <textarea
+                                    id="{{ form.message.id_for_label }}"
+                                    name="{{ form.message.html_name }}"
+                                    rows="5"
+                                    class="form-control{% if form.message.errors %} is-invalid{% endif %}"
+                                    placeholder="Tell us how we can help…"
+                                    required
+                                >{{ form.message.value|default:'' }}</textarea>
+                                {% if form.message.errors %}
+                                <div class="invalid-feedback">{{ form.message.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                        </div><!-- /.row -->
+
+                        <button
+                            type="submit"
+                            id="contactSubmitBtn"
+                            class="btn btn-orange rounded-pill px-5 mt-4 w-100 fw-semibold"
+                        >
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
                     </form>
                 </div>
             </div>
@@ -127,4 +189,38 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const form    = document.getElementById('contactForm');
+    const btn     = document.getElementById('contactSubmitBtn');
+    const feedback = document.getElementById('contactFeedback');
+
+    if (!form || !btn) return;
+
+    form.addEventListener('submit', function () {
+        // Let the browser's native validation run first (novalidate is set,
+        // but we only block the spinner if form.checkValidity() fails).
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return; // don't show spinner for invalid form
+        }
+
+        // Show submitting state
+        btn.disabled = true;
+        btn.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Sending…
+        `;
+
+        // Hide any previous JS feedback
+        if (feedback) {
+            feedback.className = 'alert d-none mb-3';
+            feedback.textContent = '';
+        }
+    });
+})();
+</script>
 {% endblock %}

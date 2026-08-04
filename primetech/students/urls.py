@@ -16,4 +16,8 @@ urlpatterns = [
     path('enroll/', views.course_enroll, name='enroll'),
     path('notifications/', views.student_notifications, name='notifications'),
     path('notifications/<int:pk>/', views.student_notification_detail, name='notification_detail'),
+    path('certificates/', views.my_certificates, name='my_certificates'),
+    path('course/<int:course_id>/report/', views.course_report, name='course_report'),
+    path('certificate/<uuid:certificate_id>/download/', views.download_certificate, name='download_certificate'),
+    path('verify/<uuid:certificate_id>/', views.verify_certificate, name='verify_certificate'),
 ]

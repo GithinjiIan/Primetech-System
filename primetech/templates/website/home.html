@@ -7,46 +7,34 @@
 
 <!-- ========== HERO ========== -->
 <section class="hero fade-up">
-  <h1>Bridging Africa's Tech <span>Industry.</span></h1>
-  <p>
-    Empowering Africa's next generation with practical tech skills, 
-    innovation support, and career pathways for the Fourth Industrial Revolution.
-  </p>
-  <div class="hero-meta">
-    <div class="hero-meta-item">
-      <span class="label">Target Users</span>
-      <span class="val">Youth Across Africa</span>
+  <div class="hero-inner">
+    <h1>
+      Bridging Africa's Tech
+      <span class="hero-rotating-word" id="heroRotatingWord">Industry.</span>
+    </h1>
+    <p>
+     Master practical digital skills in AI, Web Development, 
+     and STEM through PrimeTech Foundation’s interactive learning platform
+    </p>
+    <div class="hero-cta gap-4 d-flex"> 
+      <a href="#courses" class="btn btn-primary btn-lg rounded-pill px-5 hero-cta-primary">Explore Programs</a>
+      <a href="/about" class="btn btn-outline-light btn-lg py-2 rounded-pill px-5">About Us</a>
     </div>
-    <div class="hero-meta-item">
-      <span class="label">Age Range</span>
-      <span class="val">12 – 26 years</span>
-    </div>
-    <div class="hero-meta-item">
-      <span class="label">Tutor Interaction</span>
-      <span class="val">Learning Management System</span>
-    </div>
-    <div class="hero-meta-item">
-      <span class="label">Model</span>
-      <span class="val">Free Tier</span>
-    </div>
+
   </div>
 </section>
 
 
 <!-- ========== WHO ARE WE (MISSION‑ALIGNED) ========== -->
-<section class="home-section py-5 bg-brand-gray">
+<section class="home-section py-2 bg-brand-gray">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6" data-aos="fade-right">
-        <span class="badge bg-orange rounded-pill px-3 py-2 mb-3">Who We Are</span>
         <h2 class="display-5 fw-bold text-brand-dark mb-4">
-          We're Building Africa's<br>Tech <span class="text-brand-orange">Workforce</span>
+          Empowering Africa's<br>Next Generation of <span class="text-brand-orange">Tech Innovators</span>
         </h2>
         <p class="fs-5 text-muted">
-          PrimeTech Foundation is a nonprofit bridging the gap between 
-          <strong>education, technology, innovation, and employment</strong> 
-          opportunities. We equip learners, youth, entrepreneurs, and 
-          communities with practical digital skills for the modern workforce.
+          We equip learners, youth, entrepreneurs, and communities with practical digital skills for the modern workforce.
         </p>
         <div class="row g-3 mt-4">
           <div class="col-6">
@@ -95,12 +83,13 @@
 <section class="home-section py-5 bg-brand-dark footer-bg2">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <h2 class="display-5 fw-bold text-white">In Demand courses</h2>
+      <h2 class="display-5 fw-bold text-white">Explore Top Courses</h2>
       <p class="fs-5 text-brand-orange">Hands‑on programs to launch your tech career</p>
     </div>
 
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="homeCourseFilters">
       <button class="btn btn-orange rounded-pill px-4 active" type="button" data-home-course-filter="all" aria-pressed="true">All Courses</button>
+
       {% for category in course_categories %}
       <button class="btn btn-outline-orange rounded-pill px-4" type="button" data-home-course-filter="{{ category.slug|default:'general' }}" aria-pressed="false">{{ category.name }}</button>
       {% endfor %}
@@ -109,10 +98,10 @@
     {% if featured_courses %}
     <div class="position-relative">
       <div class="d-flex justify-content-end gap-2 mb-3" id="homeCourseSliderControls" style="display:none;">
-        <button class="btn btn-light rounded-circle p-2" type="button" id="homeCoursePrev" aria-label="Previous courses">
+        <button class=" p-2 carousel-control-prev " type="button" id="homeCoursePrev" aria-label="Previous courses">
           <i class="fas fa-chevron-left"></i>
         </button>
-        <button class="btn btn-light rounded-circle p-2" type="button" id="homeCourseNext" aria-label="Next courses">
+        <button class=" p-2 carousel-control-next" type="button" id="homeCourseNext" aria-label="Next courses">
           <i class="fas fa-chevron-right"></i>
         </button>
       </div>
@@ -135,7 +124,8 @@
                 <span class="d-flex align-items-center"><i class="fas fa-clock me-1"></i>{{ course.duration }}</span>
                 <span class="d-flex align-items-center"><i class="fas fa-user-graduate me-1"></i>{{ course.get_level_display }}</span>
               </div>
-              <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100 mt-auto">View Course</a>
+              <a href="{% url 'courses' %}" class="btn btn-outline-orange rounded-pill w-100 mt-auto">See details</a>
+              
             </div>
           </article>
           {% endfor %}
@@ -177,6 +167,7 @@
   min-width: 260px;
   scroll-snap-align: start;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 12px !important;
 }
 .home-course-card:hover {
   transform: translateY(-4px);
@@ -506,4 +497,43 @@
   </div>
 </section>
 
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // ---------- Hero: rotating headline word ----------
+    const rotatingEl = document.getElementById('heroRotatingWord');
+    if (rotatingEl) {
+      const words = ['Industry.', 'Innovators.', 'Economy.', 'Future.'];
+      let wordIndex = 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && words.length > 1) {
+        setInterval(function () {
+          rotatingEl.classList.add('hero-rotating-word-fade');
+          setTimeout(function () {
+            wordIndex = (wordIndex + 1) % words.length;
+            rotatingEl.textContent = words[wordIndex];
+            rotatingEl.classList.remove('hero-rotating-word-fade');
+          }, 350); // matches the CSS opacity transition duration below
+        }, 2600);
+      }
+    }
+
+    // ---------- Hero: count up the quick-stats chips ----------
+    document.querySelectorAll('.hero-stat-count').forEach(function (el) {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      if (!target || Number.isNaN(target)) return;
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(progress * target).toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString();
+      }
+      requestAnimationFrame(tick);
+    });
+  });
+</script>
 {% endblock %}

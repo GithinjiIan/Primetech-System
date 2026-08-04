@@ -6,63 +6,331 @@
 
 {% block extra_css %}
 <style>
-:root {
-  --brand-dark: #020617;
-  --brand-navy: #0f172a;
-  --brand-accent: #0ea5e9;
-  --brand-orange: #f7941d;
-  --brand-light: #f8fafc;
-  --brand-gray: #cbd5e1;
-}
-.reader-shell { max-width: 1120px; margin: 0 auto; padding: 1rem; }
-.course-hero { background: var(--brand-navy); color: #fff; border-radius: 8px; padding: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-.course-hero h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: 0; margin: 0 0 .25rem; }
-.progress-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-.progress-track { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand-accent), var(--brand-orange)); }
-.section-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
-.section-head { padding: 1rem 1.1rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.section-head h2 { font-size: 1.05rem; font-weight: 800; margin: 0; color: var(--brand-dark); letter-spacing: 0; }
-.section-body { padding: 1rem 1.1rem; }
-.syllabus-grid { display: grid; gap: 1rem; }
-.syl-block { border-left: 4px solid var(--brand-accent); background: var(--brand-light); border-radius: 0 7px 7px 0; padding: .9rem 1rem; }
-.syl-block h3 { font-size: .82rem; font-weight: 800; text-transform: uppercase; color: var(--brand-navy); margin: 0 0 .45rem; letter-spacing: .04em; }
-.module-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
-.module-head { background: var(--brand-light); padding: 1rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; border-bottom: 1px solid #e2e8f0; }
-.module-head.locked { background: #f1f5f9; color: #64748b; }
-.module-head h3 { font-size: 1.05rem; font-weight: 800; margin: 0; letter-spacing: 0; }
-.module-notes { border-left: 4px solid var(--brand-orange); background: #fff7ed; padding: .85rem 1rem; border-radius: 0 7px 7px 0; margin-bottom: 1rem; }
-.lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .85rem; }
-.lesson-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: .9rem; text-decoration: none; color: inherit; display: flex; gap: .8rem; min-height: 126px; background: #fff; }
-.lesson-card:hover { border-color: var(--brand-accent); box-shadow: 0 8px 20px rgba(2, 6, 23, .08); }
-.lesson-card.locked { pointer-events: none; background: #f8fafc; color: #94a3b8; }
-.lesson-icon { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: #e0f2fe; color: #0369a1; flex: 0 0 auto; }
-.lesson-title { font-weight: 800; color: var(--brand-dark); margin-bottom: .25rem; }
-.lesson-card.locked .lesson-title { color: #64748b; }
-.badge-soft { border-radius: 999px; padding: .28rem .65rem; font-size: .74rem; font-weight: 800; }
-.badge-done { background: #dcfce7; color: #166534; }
-.badge-open { background: #e0f2fe; color: #075985; }
-.badge-lock { background: #e2e8f0; color: #475569; }
-.transition-icon { transition: transform .3s ease; }
-[aria-expanded="true"] .transition-icon { transform: rotate(180deg); }
-.ck-content { color: #334155; line-height: 1.75; }
-.ck-content img { max-width: 100%; height: auto; border-radius: 8px; }
-.ck-content figure { margin: 1rem 0; }
-.ck-content iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; }
-.empty-state { text-align: center; padding: 3rem 1rem; color: #64748b; }
+  .reader-shell {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+  }
+
+  .course-hero {
+    background: var(--brand-navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-sm-row: row;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 575.98px) {
+    .course-hero {
+      border-radius: 4px;
+      padding: 0.75rem 0.6rem;
+    }
+  }
+
+  @media (min-width: 576px) {
+    .course-hero {
+      flex-direction: row;
+      align-items: center;
+      padding: 1rem 1.25rem;
+    }
+  }
+
+  .course-hero h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    margin: 0 0 0.25rem;
+    word-break: break-word;
+  }
+
+  @media (min-width: 768px) {
+    .course-hero h1 {
+      font-size: 1.55rem;
+    }
+  }
+
+  .progress-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem 0.85rem;
+    margin: 0.75rem 0;
+  }
+
+  @media (max-width: 575.98px) {
+    .progress-panel {
+      border-radius: 4px;
+      padding: 0.65rem 0.5rem;
+    }
+  }
+
+  .progress-track {
+    height: 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-accent), var(--brand-orange));
+  }
+
+  .section-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  @media (max-width: 575.98px) {
+    .section-card {
+      border-radius: 4px;
+    }
+  }
+
+  .section-head {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 575.98px) {
+    .section-head {
+      padding: 0.6rem 0.5rem;
+    }
+  }
+
+  .section-head h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--brand-dark);
+    letter-spacing: 0;
+  }
+
+  .section-body {
+    padding: 0.75rem 0.85rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .section-body {
+      padding: 0.5rem 0.35rem;
+    }
+  }
+
+  .syllabus-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .syl-block {
+    border-left: 4px solid var(--brand-accent);
+    background: var(--brand-light);
+    border-radius: 0 7px 7px 0;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .syl-block h3 {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--brand-navy);
+    margin: 0 0 0.45rem;
+    letter-spacing: 0.04em;
+  }
+
+  .module-card {
+    background: #fff;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  @media (max-width: 575.98px) {
+    .module-card {
+      border-radius: 4px;
+    }
+  }
+
+  .module-head {
+    background: var(--brand-light);
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 575.98px) {
+    .module-head {
+      padding: 0.6rem 0.5rem;
+    }
+  }
+
+  .module-head.locked {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+
+  .module-head h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .module-notes {
+    border-left: 4px solid var(--brand-orange);
+    background: #fff7ed;
+    padding: 0.75rem 0.85rem;
+    border-radius: 0 7px 7px 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .lesson-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    gap: 0.65rem;
+    min-height: 110px;
+    background: #fff;
+  }
+
+  @media (max-width: 575.98px) {
+    .lesson-card {
+      border-radius: 4px;
+      padding: 0.6rem 0.5rem;
+    }
+  }
+
+  .lesson-card:hover {
+    border-color: var(--brand-accent);
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+  }
+
+  .lesson-card.locked {
+    pointer-events: none;
+    background: #f8fafc;
+    color: #94a3b8;
+  }
+
+  .lesson-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #e0f2fe;
+    color: #0369a1;
+    flex: 0 0 auto;
+  }
+
+  .lesson-title {
+    font-weight: 800;
+    color: var(--brand-dark);
+    margin-bottom: 0.25rem;
+    word-break: break-word;
+  }
+
+  .lesson-card.locked .lesson-title {
+    color: #64748b;
+  }
+
+  .badge-soft {
+    border-radius: 999px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .badge-done {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .badge-open {
+    background: #e0f2fe;
+    color: #075985;
+  }
+
+  .badge-lock {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .transition-icon {
+    transition: transform 0.3s ease;
+  }
+
+  [aria-expanded="true"] .transition-icon {
+    transform: rotate(180deg);
+  }
+
+  .ck-content {
+    color: #334155;
+    line-height: 1.75;
+  }
+
+  .ck-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .ck-content figure {
+    margin: 0.75rem 0;
+  }
+
+  .ck-content iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem 0.5rem;
+    color: #64748b;
+  }
 </style>
+
 {% endblock %}
 
 {% block content %}
 {% if messages %}
   {% for msg in messages %}
-  <div class="alert alert-{{ msg.tags }} alert-dismissible fade show mx-3 mt-3" role="alert">
+  <div class="alert alert-{{ msg.tags }} alert-dismissible fade show mb-3" role="alert">
     {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
   </div>
   {% endfor %}
 {% endif %}
 
-<div class="reader-shell container-fluid">
+<div class="reader-shell container-fluid px-0">
   <div class="course-hero">
     <div>
       <a href="{% url 'students:my_courses' %}" class="text-white text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> Back to courses</a>

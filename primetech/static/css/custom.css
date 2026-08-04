@@ -110,65 +110,78 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
     pointer-events: none;
   }
 
-  .hero-tag {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--brand-orange);
-    margin-bottom: 28px;
-    padding: 6px 14px;
-    border: 1px solid rgba(0, 162, 255, 0.82);
-    border-radius: 100px;
-    display: inline-block;
-  }
+ 
 
   .hero h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: clamp(48px, 7vw, 96px);
-    font-weight: 800;
+    font-weight: 700;
     color: #fff;
     line-height: 1.0;
-    max-width: 700px;
+    max-width: 900px;
     margin-bottom: 28px;
   }
 
   .hero h1 span { color: var(--brand-orange); }
 
   .hero p {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 300;
     color: rgba(255,255,255,0.6);
-    max-width: 520px;
+    max-width: 640px;
     margin-bottom: 48px;
   }
 
-  .hero-meta {
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
+ @media (max-width: 768px) {
+    .hero-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+}
 
-  .hero-meta-item {
+/* Staggered entrance for the hero — .fade-up existed on the section already
+   but had no matching rule anywhere, so the hero previously just appeared
+   instantly with no animation at all. */
+.hero-inner {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-  }
+    align-items: center;
+}
+.hero.fade-up .hero-inner > * {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+.hero.fade-up .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+.hero.fade-up .hero-inner > *:nth-child(2) { animation-delay: 0.4s; }
+.hero.fade-up .hero-inner > *:nth-child(3) { animation-delay: 0.7s; }
+.hero.fade-up .hero-inner > *:nth-child(4) { animation-delay: 1s; }
+@media (prefers-reduced-motion: reduce) {
+    .hero.fade-up .hero-inner > * {
+        opacity: 1;
+        animation: none;
+    }
+}
 
-  .hero-meta-item .label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.3);
-  }
+/* Rotating headline word — color already comes from the existing
+   `.hero h1 span` rule above, this just handles the cross-fade. */
+.hero-rotating-word {
+    display: inline-block;
+    transition: opacity 0.35s ease;
+}
+.hero-rotating-word.hero-rotating-word-fade {
+    opacity: 0;
+}
 
-  .hero-meta-item .val {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.85);
-  }
+
+
+.hero-cta-primary {
+    animation: btnPulse 2.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-cta-primary {
+        animation: none;
+    }
+}
 
 /* ========== NAVBAR OVERRIDES ========== */
 .brand-logo {
@@ -381,9 +394,7 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
         margin-bottom: 2.25rem;
     }
 
-    .hero-meta {
-        gap: 1.25rem 2rem;
-    }
+
 }
 
 /* ========== BUTTONS ========== */
@@ -400,7 +411,7 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
     color: #fff;
 }
 .btn-orange {
-    background-color: var(--brand-accent);
+    background-color: var(--brand-orange);
     color: #fff;
     font-weight: 600;
     border: none;
@@ -526,8 +537,8 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 
 /* ========== HERO SECTIONS ========== */
 .courses-hero {
-    background: linear-gradient(115deg, rgba(2, 6, 23, 0.95), rgba(0, 162, 255, 0.08)),
-                url('../img/img 5.png') center right / cover no-repeat;
+    background: linear-gradient(115deg, rgb(2, 6, 23), rgba(0, 162, 255, 0.712)),
+                url('../img/courseimage.jpg') center right / cover no-repeat;
     min-height: 75vh;
     padding: 180px 0 100px;
     position: relative;
@@ -550,6 +561,69 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
 .hero-subtitle {
     opacity: 0;
     animation: fadeInUp 1s ease 3.8s forwards;
+}
+
+/* ========== HERO SUPPORTING VISUAL ========== */
+.hero-visual {
+    width: 100%;
+    max-width: 380px;
+}
+.hero-visual-card {
+    background: rgba(255, 255, 255, 0);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 30px 60px rgba(2, 6, 23, 0.45);
+    min-height: 118px;
+    transition: opacity 0.4s ease;
+}
+.hero-visual-card.hero-visual-fade-out {
+    opacity: 0;
+}
+.hero-visual-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--brand-orange);
+    color: var(--brand-dark);
+    font-size: 1.1rem;
+}
+.min-w-0 {
+    min-width: 0;
+}
+
+/* ========== HERO SCROLL CUE ========== */
+.hero-scroll-cta {
+    opacity: 0.9;
+    transition: opacity var(--transition-speed);
+    color: var(--brand-orange);
+    align-items: center;
+}
+.hero-scroll-cta:hover,
+.hero-scroll-cta:focus-visible {
+    opacity: 1;
+}
+.hero-scroll-arrow {
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--brand-orange);
+    color: var(--brand-orange);
+    animation: heroArrowBounce 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-scroll-arrow {
+        animation: none;
+    }
+}
+@media (max-width: 767px) {
+    .hero-scroll-arrow {
+        margin-top: 20px;
+        margin-left: 0px;
+    }
+    .hero-heading-typewriter {
+        font-size: 3.5rem !important;
+        text-align: center !important;
+        margin: auto;
+    }
 }
 
 /* ========== COURSE LISTINGS ========== */
@@ -660,12 +734,21 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
         box-shadow: 0 0 0 10px rgba(247, 148, 29, 0);
     }
 }
+@keyframes heroArrowBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 768px) {
     .courses-hero  {
-        min-height: 50vh;
-        padding: 140px 0 60px;
+        min-height: auto;
+        padding: 130px 0 50px;
         background-position: center;
     }
     .hero-heading-typewriter {
@@ -677,15 +760,26 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
     .hero-subtitle {
         animation: fadeInUp 1s ease 0.5s forwards;
     }
+    .hero-visual {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    .hero-visual-card {
+        padding: 1.1rem !important;
+        min-height: 100px;
+    }
     .brand-logo {
         height: 40px;
     }
 }
 
 @media (max-width: 480px) {
+    .hero-visual {
+        max-width: 280px;
+    }
     .courses-hero {
-        min-height: 40vh;
-        padding: 100px 0 40px;
+        min-height: auto;
+        padding: 110px 0 40px;
     }
     #backToTop {
         width: 40px;
@@ -693,4 +787,51 @@ h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display
         bottom: 20px;
         right: 15px;
     }
+}
+
+/* ========== intl-tel-input brand styling ========== */
+.iti {
+    display: block !important;
+    width: 100%;
+}
+.iti__selected-flag {
+    background: rgba(2, 6, 23, 0.05) !important;
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+.iti--separate-dial-code .iti__selected-dial-code {
+    color: var(--brand-dark);
+    font-weight: 600;
+}
+.iti__country-list {
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.iti__country.iti__highlight {
+    background: var(--brand-orange) !important;
+    color: #fff;
+}
+
+/* ========== Modal polish ========== */
+.modal-content {
+    border: none;
+    overflow: hidden;
+}
+.modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    padding: 0.5rem;
+    opacity: 1;
+    transition: background 0.2s;
+}
+.modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+.modal-body {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+/* ========== Ensure "Enroll" button in details is visible ========== */
+.course-details-section .btn-orange {
+    margin-top: 0.5rem;
 }

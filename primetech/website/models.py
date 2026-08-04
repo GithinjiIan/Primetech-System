@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.conf import settings
 from django.utils.text import slugify
@@ -12,7 +11,13 @@ class Executive(models.Model):
     def __str__(self):
         return f"{self.name}: {self.position}"
 
+class contact(models.Model):
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    message = models.TextField()
     
+    def __str__(self):
+        return self.name
 
 class CourseCategory(models.Model):
     """Category for grouping courses (Technology, Business, Creative, etc.)"""
@@ -155,7 +160,7 @@ class CourseApplication(models.Model):
 
     full_name = models.CharField(max_length=200)
     email = models.EmailField()
-    phone_number = models.CharField(max_length=20)
+    phone_number = models.CharField(max_length=25)
     nationality = models.CharField(max_length=100, blank=True)
     EDUCATION_LEVEL_CHOICES = [
         ('high-school', 'High School'),
@@ -195,6 +200,11 @@ class CourseApplication(models.Model):
     motivation = models.TextField(
         blank=True,
         help_text="Why the applicant wants to take this course"
+    )
+    agreed_to_terms = models.BooleanField(
+        default=False,
+        help_text="Applicant consented to data collection/processing at submission time "
+                   "(Data Protection Act, 2019). Timestamp is created_at."
     )
 
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending', db_index=True)

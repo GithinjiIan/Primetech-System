@@ -6,7 +6,7 @@
 {% block extra_css %}
 <style>
     .story-bg {
-        background: linear-gradient(115deg, rgba(2, 6, 23, 0.92) 0%, rgba(0, 162, 255, 0.18) 80%, transparent 100%),
+        background: linear-gradient(115deg, rgba(0, 0, 0, 1) 0%, rgba(0, 162, 255, 0.6) 80%, transparent 100%),
                     url('{% static "img/about us.jpg" %}') right center / cover no-repeat;
         min-height: 80vh;
     }
@@ -122,7 +122,7 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-md-6" data-aos="fade-up">
-                <div class="bg-white p-5 rounded-4 text-center h-100">
+                <div class="bg-white p-5 rounded-5 text-center h-100">
                     <div class="icon-circle mb-3">
                         <i class="fas fa-bullseye"></i>
                     </div>
@@ -136,7 +136,7 @@
                 </div>
             </div>
             <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-white p-5 rounded-4 text-center h-100">
+                <div class="bg-white p-5 rounded-5 text-center h-100">
                     <div class="icon-circle mb-3">
                         <i class="fas fa-eye"></i>
                     </div>
@@ -332,7 +332,7 @@
         {% if executives %}
             <div class="row g-4 justify-content-center">
                 {% for executive in executives %}
-                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
+                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
                         <div class="team-member-card text-center h-100">
                             {% if executive.image %}
                                 <img src="{{ executive.image.url }}" alt="{{ executive.name }}">

@@ -17,8 +17,8 @@
     --radius-md: 12px;
     --radius-lg: 16px;
     --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-    --shadow-md: 0 4px 16px -2px rgb(0 0 0 / 0.10), 0 2px 6px -2px rgb(0 0 0 / 0.05);
-    --shadow-lg: 0 10px 30px -4px rgb(0 0 0 / 0.14), 0 4px 10px -4px rgb(0 0 0 / 0.06);
+    --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.007), 0 2px 6px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 30px -4px rgba(0, 0, 0, 0.11), 0 4px 10px -4px rgb(0 0 0 / 0.06);
     --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     --sidebar-link-color: rgba(255, 255, 255, 0.72);
     --sidebar-divider: rgba(255, 255, 255, 0.07);
@@ -124,6 +124,13 @@ h1, h2, h3, h4, h5, h6 {
     .main-content {
         margin-left: var(--sidebar-width);
         width: calc(100% - var(--sidebar-width));
+        padding-top: 0; /* reset mobile fixed-header offset */
+    }
+    /* Header reverts to sticky on desktop */
+    .header {
+        position: sticky;
+        top: 0;
+        width: auto;
     }
 
     .sidebar.collapsed {
@@ -271,13 +278,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* active state — accent pill */
 .sidebar .nav-link.active {
-    background: var(--accent);
-    color: #fff;
+    color: var(--brand-navy);
     font-weight: 700;
     box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
 }
 .sidebar .nav-link.active .nav-icon {
-    color: #fff;
+    color: var(--brand-navy);
 }
 
 /* active left indicator bar */
@@ -288,7 +294,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 20%;
     height: 60%;
     width: 3px;
-    background: var(--accent);
+    
     border-radius: 0 3px 3px 0;
 }
 
@@ -540,16 +546,72 @@ h1, h2, h3, h4, h5, h6 {
 /* ─────────────────────────────────────────────────────────
    MAIN CONTENT
    ───────────────────────────────────────────────────────── */
-.main-content {
-    min-width: 0; /* prevents overflow in flex */
-}
+
 
 .content {
-    padding: 1.75rem 2rem;
+    padding: 1.5rem;
     min-height: calc(100vh - var(--header-height) - 56px);
-    max-width: 1400px;
+    max-width: 100%;
     margin: 0 auto;
     width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 1400.98px) {
+    .content {
+        padding: 1.5rem;
+        min-height: calc(100vh - var(--header-height) - 56px);
+        max-width: 100%;
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 991.98px) {
+    /* Fixed header on mobile — content needs top offset */
+    .header {
+        padding: 0 0.75rem;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1040;
+        width: 100%;
+    }
+    /* Push content below fixed header */
+    .content {
+        padding-top: 0.25rem !important;
+    }
+    /* App-like edge-to-edge: 12px gutters like native mobile apps */
+    .content {
+        padding: 0.75rem 0.75rem 1rem;
+    }
+    /* Remove inner container padding on small screens — let .content handle it */
+    .content .container-fluid,
+    .content .reader-shell,
+    .content .lesson-shell {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    /* Cards and sections stretch edge-to-edge */
+    .content .card,
+    .content .section-card,
+    .content .module-card,
+    .content .lesson-card {
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    /* On phones: even tighter — 8px gutters */
+    .content {
+        padding: 0.5rem 0.5rem 1rem;
+        padding-top: 60px;
+    }
+    .content .card,
+    .content .section-card,
+    .content .module-card {
+        border-radius: 4px;
+    }
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -579,7 +641,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.01em;
 }
 
-.section-body { padding: 1.25rem 1.4rem; }
+.section-body { padding: 0.1rem 0.1rem; }
 
 /* ─── Hover Lift ───────────────────────────────────────── */
 .hover-lift {

@@ -108,6 +108,13 @@
                 <div class="nav-section-label">Account</div>
                 <ul class="nav flex-column">
                     <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'my_certificates' %}active{% endif %}"
+                           href="{% url 'students:my_certificates' %}">
+                            <span class="nav-icon"><i class="fas fa-certificate"></i></span>
+                            <span class="nav-label">My Certificates</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'student_profile' %}active{% endif %}"
                            href="{% url 'students:student_profile' %}">
                             <span class="nav-icon"><i class="fas fa-id-card"></i></span>
@@ -281,9 +288,7 @@
 
         <!-- Dynamic Page Content with Bootstrap Container -->
         <div class="content flex-grow-1">
-            <div class="container-fluid px-0">
-                {% block content %}{% endblock %}
-            </div>
+            {% block content %}{% endblock %}
         </div>
 
         <!-- Footer -->

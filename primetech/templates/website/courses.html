@@ -1,46 +1,89 @@
 <!-- templates/courses.html -->
-{% extends 'website/base.html' %} 
-{% load static %} 
+{% extends 'website/base.html' %}
+{% load static %}
+
 {% block title %}
-Our Courses PrimeTech Foundation
-{% endblock %} 
-{% block extra_css %} {% endblock %} 
+Our Courses – PrimeTech Foundation
+{% endblock %}
+
+{% block extra_css %}
+<!-- intl-tel-input CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.0/build/css/intlTelInput.css">
+{% endblock %}
+
 {% block content %}
 
-<!-- Hero Section -->
+<!-- ================= HERO SECTION ================= -->
 <section
   class="courses-hero d-flex align-items-center"
   aria-label="Courses hero"
 >
-  <span class="visually-hidden"
-    >Courses and training opportunities at PrimeTech Foundation</span
-  >
+  <span class="visually-hidden">Courses and training opportunities at PrimeTech Foundation</span>
   <div class="container">
-    <div class="row">
+    <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
         <h1
           class="hero-heading-typewriter text-brand-orange display-3 fw-bold mb-3"
         >
-          Find the right course for you
+          Find the right <br>course for you
         </h1>
-        <p class="lead text-white mb-4 hero-subtitle">
-          Unlock your potential with industry-relevant tech courses. Gain the
-          skills you need to excel in the ever-evolving digital world. Our
-          expert-led programs combine hands-on learning with real-world
-          applications, setting you up for success.
+        <!-- Hidden below md: on small screens the visual card carries the
+             message, so we don't stack a long paragraph on top of it. -->
+        <p class="lead text-white mb-4 hero-subtitle d-none d-md-block">
+          Practical, project-based tech courses — Beginner through Advanced,
+          on flexible part-time schedules, with transparent Ksh pricing and
+          instructors who work in the field they teach. Pick a track below
+          and see exactly what's included before you apply.
         </p>
-        <a
-          href="#course-application"
-          class="btn btn-orange btn-lg rounded-pill px-4"
-        >
-          Enroll Now
-        </a>
+
+        <div class="d-flex justify-content-center w-100">
+          <a
+            href="#courses-list"
+            class=" d-inline-flex flex-column px-4 align-items-center justify-content-center text-decoration-none"
+          >
+            <span class="medium mb-2 text-white fw-semibold">Browse Courses Below</span>
+        
+            <!-- Two Downward Arrows Container -->
+            <span
+              class="hero-scroll-arrow rounded-circle d-flex flex-column align-items-center justify-content-center"
+              aria-hidden="true"
+            >
+              <i class="fas fa-chevron-down"></i>
+              <i class="fas fa-chevron-down second-chevron"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Supporting visual: cycles through real, currently-active courses
+           (title, short description, duration) pulled from courses_data —
+           see the hero course slider in extra_js. Shown on every breakpoint;
+           sizing is scaled down on mobile via CSS. -->
+      <div class="col-lg-5 d-flex justify-content-center">
+        <div class="hero-visual position-relative">
+          <div class="hero-visual-card rounded-5 shadow-md p-4" id="heroVisualCard">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="hero-visual-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <p class="mb-0 fw-bold text-white text-truncate" id="heroVisualTitle">
+                  Explore our courses
+                </p>
+                <p class="mb-0 small text-brand-orange fw-semibold" id="heroVisualMeta"></p>
+              </div>
+            </div>
+            <p class="small text-white-50 mb-0" id="heroVisualDesc">
+              Browse the course grid below to see what's available.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Course Listings -->
+<!-- ================= COURSE LISTINGS ================= -->
 <section id="courses-list" class="py-5">
   <div class="container">
     <div class="text-center mb-5 pt-5">
@@ -72,7 +115,7 @@ Our Courses PrimeTech Foundation
       {% endfor %}
     </div>
 
-    <!-- Courses Grid (loaded from database) -->
+    <!-- Courses Grid -->
     <div class="row g-4" id="coursesGrid">
       {% for course in courses %}
       <div
@@ -108,21 +151,18 @@ Our Courses PrimeTech Foundation
           <div class="p-3 d-flex flex-column flex-grow-1">
             <h3 class="h6 fw-bold text-brand-dark">{{ course.title }}</h3>
             <p class="small text-muted flex-grow-1">
-              {{ course.description|default:course.description|truncatechars:100 }}
+              {{ course.description|default:"No description available yet."|truncatechars:100 }}
             </p>
             <div class="d-flex gap-3 small text-brand-orange mb-3">
-              <span
-                ><i class="fas fa-clock me-1"></i>{{ course.duration }}</span
-              >
-              <span
-                ><i class="fas fa-user-graduate me-1"></i>{{ course.level }}</span
-              >
+              <span><i class="fas fa-clock me-1"></i>{{ course.duration }}</span>
+              <span><i class="fas fa-user-graduate me-1"></i>{{ course.level }}</span>
             </div>
+            <!-- "View Details" button – shows the course details section via JS -->
             <button
               class="btn btn-outline-orange rounded-pill w-100 view-course-btn"
               data-course-id="{{ course.id }}"
             >
-              View Details
+              <i class="fas fa-circle-info me-1"></i>View Details
             </button>
           </div>
         </div>
@@ -130,16 +170,14 @@ Our Courses PrimeTech Foundation
       {% empty %}
       <div class="col-12 text-center py-5">
         <i class="fas fa-book-open fs-1 text-brand-orange mb-3"></i>
-        <p class="text-muted">
-          No courses available at the moment. Check back soon!
-        </p>
+        <p class="text-muted">No courses available at the moment. Check back soon!</p>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- Course Details Section (populated via JS from the courses data) -->
+<!-- ================= COURSE DETAILS SECTION ================= -->
 <section class="course-details-section py-5 bg-light" id="courseDetailsSection">
   <div class="container">
     <div class="bg-white rounded-3 overflow-hidden border border-light">
@@ -152,152 +190,252 @@ Our Courses PrimeTech Foundation
       <div class="p-4" id="courseDetailsContent">
         <div class="text-center py-4 text-muted">
           <i class="fas fa-book-open fs-2 text-brand-orange mb-3"></i>
-          <p>
-            Please select a course to view its details, requirements, and
-            duration.
-          </p>
+          <p>Please select a course to view its details, requirements, and duration.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Course Application Form -->
-<section id="course-application" class="py-5 bg-brand-dark">
-  <div class="container">
-    <h2 class="text-center text-white mb-2">Course Application Form</h2>
-    <p class="text-center text-brand-orange fs-5 mb-5">
-      Fill out the form below to register for your selected course
-    </p>
-    <form
-      id="courseApplicationForm"
-      class="bg-light rounded-3 p-4 mx-auto"
-      style="max-width: 920px"
-      method="post"
-      action="{% if selected_course_id %}{% url 'apply_for_course' selected_course_id %}{% endif %}"
-    >
-      {% csrf_token %}
-      {% if messages %}
-      <div class="mb-4">
-        {% for message in messages %}
-          <div class="alert alert-{{ message.tags|default:'info' }} text-center">
-            {{ message }}
-          </div>
-        {% endfor %}
+<!-- ================= ENROLLMENT MODAL (POPUP) ================= -->
+<div
+  class="modal fade"
+  id="enrollmentModal"
+  tabindex="-1"
+  aria-labelledby="enrollmentModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+
+      <!-- Modal Header -->
+      <div class="modal-header bg-brand-dark text-white border-0 rounded-top-4 p-4">
+        <div>
+          <h5 class="modal-title fw-bold" id="enrollmentModalLabel">
+            <i class="fas fa-user-graduate me-2 text-brand-orange"></i>Enroll Now
+          </h5>
+          <p class="text-white-50 small mb-0">Fill in your details to secure your spot.</p>
+        </div>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
       </div>
-      {% endif %}
-      <div id="applicationFeedback" class="alert d-none" role="alert"></div>
-      {% if application_form.errors %}
-      <div class="alert alert-danger mb-4">
-        <ul class="mb-0">
-          {% for field in application_form %}
-            {% for error in field.errors %}
-              <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+
+      <!-- Modal Body – Application Form -->
+      <div class="modal-body p-4 p-lg-5 bg-light">
+        <form id="courseApplicationForm" method="post" action="">
+          {% csrf_token %}
+
+          <!-- Django messages -->
+          {% if messages %}
+          <div class="mb-4">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} text-center">
+              {{ message }}
+            </div>
             {% endfor %}
-          {% endfor %}
-          {% for error in application_form.non_field_errors %}
-            <li>{{ error }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endif %}
-      <input
-        type="hidden"
-        name="course"
-        id="selectedCourseId"
-        required
-        value="{{ selected_course_id|default:'' }}"
-      />
+          </div>
+          {% endif %}
 
-      <!-- Personal Information -->
-      <fieldset class="mb-4">
-        <legend class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light">
-          Personal Information
-        </legend>
-        <div class="row g-3">
-          <div class="col-12">
-            <label for="applicantName" class="form-label fw-semibold">Full Name*</label>
-            <input type="text" id="applicantName" name="full_name" class="form-control" required value="{{ application_form.full_name.value|default:'' }}" />
-          </div>
-          <div class="col-md-6">
-            <label for="applicantEmail" class="form-label fw-semibold">Email Address*</label>
-            <input type="email" id="applicantEmail" name="email" class="form-control" required value="{{ application_form.email.value|default:'' }}" />
-          </div>
-          <div class="col-md-6">
-            <label for="applicantPhone" class="form-label fw-semibold">Phone Number*</label>
-            <input type="tel" id="applicantPhone" name="phone_number" class="form-control" required value="{{ application_form.phone_number.value|default:'' }}" />
-          </div>
-          <div class="col-md-6">
-            <label for="applicantNationality" class="form-label fw-semibold">Nationality</label>
-            <input type="text" id="applicantNationality" name="nationality" class="form-control" placeholder="Your nationality" value="{{ application_form.nationality.value|default:'' }}" />
-          </div>
-          <div class="col-md-6">
-            <label for="applicantGender" class="form-label fw-semibold">Gender</label>
-            <select id="applicantGender" name="gender" class="form-select">
-              <option value="" {% if application_form.gender.value == '' %}selected{% endif %}>Prefer not to say</option>
-              <option value="male" {% if application_form.gender.value == 'male' %}selected{% endif %}>Male</option>
-              <option value="female" {% if application_form.gender.value == 'female' %}selected{% endif %}>Female</option>
-            </select>
-          </div>
-        </div>
-      </fieldset>
+          <!-- Live feedback area: general/non-field messages surface here -->
+          <div id="applicationFeedback" class="alert d-none" role="alert" aria-live="polite"></div>
 
-      <!-- Course Selection -->
-      <fieldset class="mb-4">
-        <legend
-          class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light"
-        >
-          Course Information
-        </legend>
-        <div class="row g-3">
-          <div class="col-12">
-            <label for="selectedCourse" class="form-label fw-semibold"
-              >Selected Course</label
-            >
+          <!-- Non-field errors only (e.g. anything not tied to a specific input) -->
+          {% if application_form.non_field_errors %}
+          <div class="alert alert-danger mb-4">
+            <ul class="mb-0">
+              {% for error in application_form.non_field_errors %}
+              <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <!-- Hidden course ID: used client-side to build the submit URL and populate
+               "Selected Course" below. Not posted as a model field — the view sets
+               CourseApplication.course from the URL's course_id, which is the single
+               source of truth, so there's nothing for the server to validate here. -->
+          <input
+            type="hidden"
+            name="course"
+            id="selectedCourseId"
+            value="{{ selected_course_id|default:'' }}"
+          />
+
+          <!-- ====== PERSONAL INFORMATION ====== -->
+          <fieldset class="mb-4">
+            <legend class="h6 fw-bold text-brand-dark pb-2 border-bottom border-light">
+              <i class="fas fa-user me-2 text-brand-orange"></i>Personal Information
+            </legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="applicantName" class="form-label fw-semibold">Full Name *</label>
+                <input
+                  type="text"
+                  id="applicantName"
+                  name="full_name"
+                  class="form-control{% if application_form.full_name.errors %} is-invalid{% endif %}"
+                  required
+                  value="{{ application_form.full_name.value|default:'' }}"
+                />
+                <div class="invalid-feedback" id="err-full_name">{{ application_form.full_name.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantEmail" class="form-label fw-semibold">Email Address *</label>
+                <input
+                  type="email"
+                  id="applicantEmail"
+                  name="email"
+                  class="form-control{% if application_form.email.errors %} is-invalid{% endif %}"
+                  required
+                  value="{{ application_form.email.value|default:'' }}"
+                />
+                <div class="invalid-feedback" id="err-email">{{ application_form.email.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantPhone" class="form-label fw-semibold">Phone Number *</label>
+                <!-- intl-tel-input attaches to this element -->
+                <input
+                  type="tel"
+                  id="applicantPhone"
+                  name="phone_number"
+                  class="form-control{% if application_form.phone_number.errors %} is-invalid{% endif %}"
+                  required
+                  value="{{ application_form.phone_number.value|default:'' }}"
+                />
+                <div class="invalid-feedback" id="err-phone_number">{{ application_form.phone_number.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantNationality" class="form-label fw-semibold">Nationality</label>
+                <input
+                  type="text"
+                  id="applicantNationality"
+                  name="nationality"
+                  class="form-control{% if application_form.nationality.errors %} is-invalid{% endif %}"
+                  placeholder="e.g. Kenyan"
+                  value="{{ application_form.nationality.value|default:'' }}"
+                />
+                <div class="invalid-feedback" id="err-nationality">{{ application_form.nationality.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantGender" class="form-label fw-semibold">Gender</label>
+                <select id="applicantGender" name="gender" class="form-select{% if application_form.gender.errors %} is-invalid{% endif %}">
+                  <option value="" {% if application_form.gender.value == '' or not application_form.gender.value %}selected{% endif %}>Prefer not to say</option>
+                  <option value="male" {% if application_form.gender.value == 'male' %}selected{% endif %}>Male</option>
+                  <option value="female" {% if application_form.gender.value == 'female' %}selected{% endif %}>Female</option>
+                </select>
+                <div class="invalid-feedback" id="err-gender">{{ application_form.gender.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantEducationLevel" class="form-label fw-semibold">Education Level</label>
+                <select id="applicantEducationLevel" name="education_level" class="form-select{% if application_form.education_level.errors %} is-invalid{% endif %}">
+                  <option value="" {% if not application_form.education_level.value %}selected{% endif %}>Prefer not to say</option>
+                  {% for value, label in application_form.fields.education_level.choices %}
+                    {% if value %}
+                    <option value="{{ value }}" {% if application_form.education_level.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" id="err-education_level">{{ application_form.education_level.errors.0 }}</div>
+              </div>
+              <div class="col-md-6">
+                <label for="applicantEmploymentStatus" class="form-label fw-semibold">Employment Status</label>
+                <select id="applicantEmploymentStatus" name="employment_status" class="form-select{% if application_form.employment_status.errors %} is-invalid{% endif %}">
+                  <option value="" {% if not application_form.employment_status.value %}selected{% endif %}>Prefer not to say</option>
+                  {% for value, label in application_form.fields.employment_status.choices %}
+                    {% if value %}
+                    <option value="{{ value }}" {% if application_form.employment_status.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" id="err-employment_status">{{ application_form.employment_status.errors.0 }}</div>
+              </div>
+              <div class="col-12">
+                <label for="applicantMotivation" class="form-label fw-semibold">Why this course? <span class="text-muted fw-normal">(optional)</span></label>
+                <textarea
+                  id="applicantMotivation"
+                  name="motivation"
+                  rows="3"
+                  class="form-control{% if application_form.motivation.errors %} is-invalid{% endif %}"
+                  placeholder="Why are you interested in this course?"
+                >{{ application_form.motivation.value|default:'' }}</textarea>
+                <div class="invalid-feedback" id="err-motivation">{{ application_form.motivation.errors.0 }}</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ====== COURSE INFORMATION (read‑only) ====== -->
+          <fieldset class="mb-4">
+            <legend class="h6 fw-bold text-brand-dark pb-2 border-bottom border-light">
+              <i class="fas fa-book-open me-2 text-brand-orange"></i>Course Information
+            </legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="selectedCourse" class="form-label fw-semibold">Selected Course</label>
+                <input
+                  type="text"
+                  id="selectedCourse"
+                  name="selectedCourse"
+                  class="form-control bg-white"
+                  readonly
+                  required
+                  placeholder="Select a course above to apply"
+                  value="{{ selected_course_title|default:'' }}"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ====== TERMS & CONDITIONS ====== -->
+          <div class="form-check mb-1 p-3 rounded-3 bg-white border border-light{% if application_form.agreed_to_terms.errors %} border-danger{% endif %}">
             <input
-              type="text"
-              id="selectedCourse"
-              name="selectedCourse"
-              class="form-control"
-              readonly
+              class="form-check-input mt-1"
+              type="checkbox"
+              name="agreed_to_terms"
+              id="agreedToTerms"
               required
-              placeholder="Select a course above to apply"
-              value="{{ selected_course_title|default:'' }}"
+              {% if application_form.agreed_to_terms.value %}checked{% endif %}
             />
+            <label class="form-check-label small text-muted" for="agreedToTerms">
+              I confirm that the information provided is accurate and I consent to PrimeTech
+              Foundation collecting, processing, and storing my personal data for the purpose
+              of course enrollment and communication in line with the Data Protection Act, 2019.
+            </label>
           </div>
-        </div>
-      </fieldset>
+          {% if application_form.agreed_to_terms.errors %}
+          <div class="text-danger small mb-3" id="err-agreed_to_terms">{{ application_form.agreed_to_terms.errors.0 }}</div>
+          {% else %}
+          <div class="mb-3"></div>
+          {% endif %}
 
-      
-      <!-- Education -->
-      <fieldset class="mb-4">
-        <legend class="h5 fw-bold text-brand-dark pb-2 border-bottom border-light">
-          Your Motivation
-        </legend>
-        <div class="row g-3">
-          <div class="col-12">
-            <label for="motivation" class="form-label fw-semibold">Why are you interested in this course?</label>
-            <textarea id="motivation" name="motivation" rows="4" class="form-control" required>{{ application_form.motivation.value|default:'' }}</textarea>
-          </div>
-        </div>
-      </fieldset>
-
-      <!-- Terms -->
-      <div class="form-check mb-4 p-3 rounded-3 bg-white border border-light">
-        <input class="form-check-input mt-1" type="checkbox" name="agreeTerms" id="agreeTerms" required />
-        <label class="form-check-label small text-muted" for="agreeTerms">
-          I confirm that the information provided is accurate and I consent to PrimeTech Foundation collecting, processing, and storing my personal data for the purpose of course enrollment and communication in line with the Data Protection Act, 2019.
-        </label>
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-orange rounded-pill px-5 py-2 w-100 fw-semibold"
+          >
+            <i class="fas fa-paper-plane me-2"></i>Submit Application
+          </button>
+        </form>
       </div>
 
-      <button type="submit" class="btn btn-orange rounded-pill px-5 py-2 w-100 fw-semibold">
-        Submit Application
-      </button>
-    </form>
+      <!-- Modal Footer -->
+      <div class="modal-footer border-0 bg-light rounded-bottom-4">
+        <button
+          type="button"
+          class="btn btn-outline-orange rounded-pill px-4"
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+      </div>
+    </div>
   </div>
-</section>
+</div>
 
-<!-- Testimonials -->
+<!-- ================= TESTIMONIALS ================= -->
 <section class="py-5 bg-brand-dark border-top border-orange">
   <div class="container">
     <h2 class="text-center text-brand-orange mb-5 display-6 fw-bold">
@@ -330,12 +468,8 @@ Our Courses PrimeTech Foundation
               />
               {% endif %}
               <div>
-                <h4 class="h6 fw-bold mb-0 text-brand-dark">
-                  {{ testimonial.name }}
-                </h4>
-                <span class="small text-brand-orange"
-                  >{{ testimonial.role }}</span
-                >
+                <h4 class="h6 fw-bold mb-0 text-brand-dark">{{ testimonial.name }}</h4>
+                <span class="small text-brand-orange">{{ testimonial.role }}</span>
               </div>
             </div>
           </div>
@@ -366,7 +500,7 @@ Our Courses PrimeTech Foundation
   </div>
 </section>
 
-<!-- CTA -->
+<!-- ================= CTA SECTION ================= -->
 <section class="py-5 bg-light text-center">
   <div class="container">
     <h2 class="display-6 fw-bold text-brand-dark">
@@ -377,170 +511,560 @@ Our Courses PrimeTech Foundation
       ready to help you choose the perfect course.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3">
+      <!-- Both CTAs now open the modal -->
       <a
-        href="#course-application"
+        href="#"
         class="btn btn-orange rounded-pill px-4 py-2"
-        >Apply Now</a
-      >
+        data-bs-toggle="modal"
+        data-bs-target="#enrollmentModal"
+      >Apply Now</a>
       <a
         href="#"
         class="btn btn-outline-orange rounded-pill px-4 py-2"
         onclick="redirectToWhatsApp()"
-        >Contact Advisor</a
-      >
+      >Contact Advisor</a>
     </div>
   </div>
 </section>
-{% endblock %} 
 
+{% endblock %}
+
+<!-- ================= JAVASCRIPT ================= -->
 {% block extra_js %}
-<script id="courses-data" type="application/json">{{ courses_json|json_script:"courses-data" }}</script>
+<!-- intl-tel-input JS & utils -->
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.0/build/js/intlTelInput.min.js"></script>
+
+<!-- Courses data as JSON -->
+{{ courses_data|json_script:"courses-data" }}
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // ---------- DOM references ----------
     const categoryBtns = document.querySelectorAll('#categoryFilters button');
     const courseWrappers = document.querySelectorAll('.course-item-wrapper');
     const viewBtns = document.querySelectorAll('.view-course-btn');
     const detailTitle = document.getElementById('detailCourseTitle');
     const detailContent = document.getElementById('courseDetailsContent');
+    const detailsSection = document.getElementById('courseDetailsSection');
     const selectedCourseInput = document.getElementById('selectedCourse');
     const selectedCourseIdInput = document.getElementById('selectedCourseId');
-    const detailsSection = document.getElementById('courseDetailsSection');
     const form = document.getElementById('courseApplicationForm');
-
-    const coursesDataElement = document.getElementById('courses-data');
-    const coursesData = coursesDataElement ? JSON.parse(coursesDataElement.textContent) : {};
     const feedbackEl = document.getElementById('applicationFeedback');
-    const submitButton = form ? form.querySelector('button[type="submit"]') : null;
+    const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+    const phoneInput = document.getElementById('applicantPhone');
+    const modalElement = document.getElementById('enrollmentModal');
+    const modal = new bootstrap.Modal(modalElement, {
+        backdrop: 'static',
+        keyboard: false
+    });
 
+    // ---------- Load course data ----------
+    const dataEl = document.getElementById('courses-data');
+    const coursesData = dataEl ? JSON.parse(dataEl.textContent) : {};
+
+    // ---------- Hero: smooth-scroll the "Browse Courses" cue ----------
+    const heroScrollCta = document.querySelector('.hero-scroll-cta');
+    if (heroScrollCta) {
+        heroScrollCta.addEventListener('click', function (e) {
+            const targetEl = document.querySelector(this.getAttribute('href'));
+            if (targetEl) {
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+
+    // ---------- Hero: cycle real courses through the supporting visual ----------
+    (function initHeroCourseSlider() {
+        const cardEl = document.getElementById('heroVisualCard');
+        const titleEl = document.getElementById('heroVisualTitle');
+        const metaEl = document.getElementById('heroVisualMeta');
+        const descEl = document.getElementById('heroVisualDesc');
+        if (!cardEl || !titleEl || !metaEl || !descEl) return;
+
+        const courseList = Object.values(coursesData || {});
+        if (!courseList.length) return; // keep the static fallback markup as-is
+
+        function truncate(text, maxLen) {
+            if (!text) return '';
+            const clean = String(text).trim();
+            return clean.length > maxLen ? clean.slice(0, maxLen).trim() + '…' : clean;
+        }
+
+        function render(course) {
+            titleEl.textContent = course.title || '';
+            metaEl.textContent = course.duration || '';
+            descEl.textContent = truncate(course.description, 96);
+        }
+
+        let index = 0;
+        render(courseList[0]);
+
+        if (courseList.length < 2) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return; // show the first course only, no auto-cycling
+
+        let cycleTimer = null;
+        function startCycle() {
+            cycleTimer = setInterval(() => {
+                cardEl.classList.add('hero-visual-fade-out');
+                setTimeout(() => {
+                    index = (index + 1) % courseList.length;
+                    render(courseList[index]);
+                    cardEl.classList.remove('hero-visual-fade-out');
+                }, 400); // matches the CSS opacity transition duration
+            }, 4000);
+        }
+        function stopCycle() {
+            clearInterval(cycleTimer);
+        }
+
+        startCycle();
+        // Pause while the visitor's attention is actually on the card.
+        cardEl.addEventListener('mouseenter', stopCycle);
+        cardEl.addEventListener('mouseleave', startCycle);
+        cardEl.addEventListener('focusin', stopCycle);
+        cardEl.addEventListener('focusout', startCycle);
+    })();
+
+    // ---------- 1. Category filter ----------
     categoryBtns.forEach(btn => {
         btn.addEventListener('click', function () {
             categoryBtns.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             const category = this.dataset.category;
-
             courseWrappers.forEach(wrapper => {
-                wrapper.style.display = category === 'all' || wrapper.dataset.category === category ? '' : 'none';
+                wrapper.style.display =
+                    category === 'all' || wrapper.dataset.category === category
+                        ? '' : 'none';
             });
         });
     });
 
+    // ---------- Nationality lookup, keyed by intl-tel-input's iso2 code ----------
+    // Used to auto-fill the Nationality field from the phone country selector.
+    // Falls back to "<Country> national" in applyNationalityAutoFill() for any
+    // country not listed here.
+    const NATIONALITY_BY_ISO2 = {
+        af: 'Afghan', al: 'Albanian', dz: 'Algerian', ad: 'Andorran', ao: 'Angolan',
+        ag: 'Antiguan and Barbudan', ar: 'Argentine', am: 'Armenian', au: 'Australian',
+        at: 'Austrian', az: 'Azerbaijani', bs: 'Bahamian', bh: 'Bahraini',
+        bd: 'Bangladeshi', bb: 'Barbadian', by: 'Belarusian', be: 'Belgian',
+        bz: 'Belizean', bj: 'Beninese', bt: 'Bhutanese', bo: 'Bolivian',
+        ba: 'Bosnian and Herzegovinian', bw: 'Botswanan', br: 'Brazilian',
+        bn: 'Bruneian', bg: 'Bulgarian', bf: 'Burkinabe', bi: 'Burundian',
+        cv: 'Cabo Verdean', kh: 'Cambodian', cm: 'Cameroonian', ca: 'Canadian',
+        cf: 'Central African', td: 'Chadian', cl: 'Chilean', cn: 'Chinese',
+        co: 'Colombian', km: 'Comorian', cg: 'Congolese', cd: 'Congolese',
+        cr: 'Costa Rican', ci: 'Ivorian', hr: 'Croatian', cu: 'Cuban',
+        cy: 'Cypriot', cz: 'Czech', dk: 'Danish', dj: 'Djiboutian',
+        dm: 'Dominican', do: 'Dominican', ec: 'Ecuadorian', eg: 'Egyptian',
+        sv: 'Salvadoran', gq: 'Equatorial Guinean', er: 'Eritrean',
+        ee: 'Estonian', sz: 'Swazi', et: 'Ethiopian', fj: 'Fijian',
+        fi: 'Finnish', fr: 'French', ga: 'Gabonese', gm: 'Gambian',
+        ge: 'Georgian', de: 'German', gh: 'Ghanaian', gr: 'Greek',
+        gd: 'Grenadian', gt: 'Guatemalan', gn: 'Guinean', gw: 'Guinean',
+        gy: 'Guyanese', ht: 'Haitian', hn: 'Honduran', hk: 'Hong Konger',
+        hu: 'Hungarian', is: 'Icelandic', in: 'Indian', id: 'Indonesian',
+        ir: 'Iranian', iq: 'Iraqi', ie: 'Irish', il: 'Israeli', it: 'Italian',
+        jm: 'Jamaican', jp: 'Japanese', jo: 'Jordanian', kz: 'Kazakhstani',
+        ke: 'Kenyan', ki: 'Kiribati', kw: 'Kuwaiti', kg: 'Kyrgyzstani',
+        la: 'Lao', lv: 'Latvian', lb: 'Lebanese', ls: 'Basotho',
+        lr: 'Liberian', ly: 'Libyan', li: 'Liechtensteiner', lt: 'Lithuanian',
+        lu: 'Luxembourgish', mo: 'Macanese', mg: 'Malagasy', mw: 'Malawian',
+        my: 'Malaysian', mv: 'Maldivian', ml: 'Malian', mt: 'Maltese',
+        mh: 'Marshallese', mr: 'Mauritanian', mu: 'Mauritian', mx: 'Mexican',
+        fm: 'Micronesian', md: 'Moldovan', mc: 'Monegasque', mn: 'Mongolian',
+        me: 'Montenegrin', ma: 'Moroccan', mz: 'Mozambican', mm: 'Burmese',
+        na: 'Namibian', nr: 'Nauruan', np: 'Nepali', nl: 'Dutch',
+        nz: 'New Zealander', ni: 'Nicaraguan', ne: 'Nigerien', ng: 'Nigerian',
+        kp: 'North Korean', mk: 'North Macedonian', no: 'Norwegian',
+        om: 'Omani', pk: 'Pakistani', pw: 'Palauan', ps: 'Palestinian',
+        pa: 'Panamanian', pg: 'Papua New Guinean', py: 'Paraguayan',
+        pe: 'Peruvian', ph: 'Filipino', pl: 'Polish', pt: 'Portuguese',
+        qa: 'Qatari', ro: 'Romanian', ru: 'Russian', rw: 'Rwandan',
+        kn: 'Kittitian and Nevisian', lc: 'Saint Lucian',
+        vc: 'Vincentian', ws: 'Samoan', sm: 'Sammarinese',
+        st: 'São Tomean', sa: 'Saudi Arabian', sn: 'Senegalese',
+        rs: 'Serbian', sc: 'Seychellois', sl: 'Sierra Leonean',
+        sg: 'Singaporean', sk: 'Slovak', si: 'Slovenian', sb: 'Solomon Islander',
+        so: 'Somali', za: 'South African', kr: 'South Korean', ss: 'South Sudanese',
+        es: 'Spanish', lk: 'Sri Lankan', sd: 'Sudanese', sr: 'Surinamese',
+        se: 'Swedish', ch: 'Swiss', sy: 'Syrian', tw: 'Taiwanese',
+        tj: 'Tajikistani', tz: 'Tanzanian', th: 'Thai', tl: 'Timorese',
+        tg: 'Togolese', to: 'Tongan', tt: 'Trinidadian and Tobagonian',
+        tn: 'Tunisian', tr: 'Turkish', tm: 'Turkmen', tv: 'Tuvaluan',
+        ug: 'Ugandan', ua: 'Ukrainian', ae: 'Emirati', gb: 'British',
+        us: 'American', uy: 'Uruguayan', uz: 'Uzbekistani', vu: 'Ni-Vanuatu',
+        va: 'Vatican', ve: 'Venezuelan', vn: 'Vietnamese', ye: 'Yemeni',
+        zm: 'Zambian', zw: 'Zimbabwean',
+    };
+
+    // ---------- 2. Initialise intl-tel-input ----------
+    let iti = null;
+    if (phoneInput) {
+        iti = window.intlTelInput(phoneInput, {
+            initialCountry: 'ke',
+            preferredCountries: ['ke', 'ug', 'tz', 'us', 'gb'],
+            separateDialCode: true,
+            // v25 removed the `utilsScript: <url>` option in favor of `loadUtils`,
+            // which must return a Promise from a dynamic import. Without this,
+            // validation/formatting/placeholders silently never load.
+            loadUtils: () => import('https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.0/build/js/utils.js'),
+        });
+
+        // ---------- 2b. Auto-fill nationality from the selected country ----------
+        // Only fills in when the field is empty or still holds our own last
+        // auto-fill — so it never overwrites something the applicant typed
+        // themselves (e.g. a dual national who wants to specify differently).
+        const nationalityInput = document.getElementById('applicantNationality');
+        let lastAutoFilledNationality = '';
+
+        function applyNationalityAutoFill() {
+            if (!nationalityInput) return;
+            const countryData = iti.getSelectedCountryData();
+            if (!countryData || !countryData.iso2) return;
+            const nationality = NATIONALITY_BY_ISO2[countryData.iso2.toLowerCase()]
+                || (countryData.name ? `${countryData.name} national` : '');
+            if (!nationality) return;
+
+            const current = nationalityInput.value.trim();
+            if (current === '' || current === lastAutoFilledNationality) {
+                nationalityInput.value = nationality;
+                lastAutoFilledNationality = nationality;
+            }
+        }
+
+        phoneInput.addEventListener('countrychange', applyNationalityAutoFill);
+        // Also run once on load so the default/initial country (or a country
+        // already implied by a re-rendered phone number) fills an empty field.
+        applyNationalityAutoFill();
+    }
+
+    // ---------- Helper: safely get array from course field ----------
+    function safeArray(value) {
+        if (Array.isArray(value)) return value;
+        if (typeof value === 'string') return value.split(',').map(s => s.trim()).filter(Boolean);
+        return [];
+    }
+
+    // ---------- Helper: escape text before interpolating into innerHTML ----------
+    // Course fields (description, requirements, outcomes, etc.) come from the
+    // database and get inserted via template strings below. Without escaping,
+    // any "<" or ">" in that content renders as markup instead of text.
+    function escapeHtml(value) {
+        const div = document.createElement('div');
+        div.textContent = value == null ? '' : String(value);
+        return div.innerHTML;
+    }
+
+    // ---------- 3. "Enroll" button on each course card ----------
     viewBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
             const courseId = this.dataset.courseId;
             const course = coursesData[courseId];
             if (!course) return;
 
-            if (selectedCourseInput) {
-                selectedCourseInput.value = course.title;
-            }
-            if (selectedCourseIdInput) {
-                selectedCourseIdInput.value = courseId;
-            }
-            if (form) {
-                form.action = `/courses/${courseId}/apply/`;
-            }
-
-            if (feedbackEl) {
-                feedbackEl.classList.add('d-none');
-                feedbackEl.textContent = '';
-            }
-
-            detailsSection.scrollIntoView({ behavior: 'smooth' });
+            // Populate Course Details
             detailTitle.textContent = course.title;
-
             detailContent.replaceChildren();
-            const createDetailBlock = function (title, iconClass, body) {
-                const block = document.createElement('div');
-                block.className = 'mb-3';
-                const heading = document.createElement('h4');
-                heading.className = 'h6 fw-bold';
-                heading.innerHTML = `<i class="${iconClass} text-brand-orange me-2"></i>${title}`;
-                block.appendChild(heading);
-                if (body) {
-                    block.appendChild(body);
-                }
-                return block;
-            };
 
+            // Summary
             const summaryBlock = document.createElement('div');
             summaryBlock.className = 'mb-3';
-            const summaryTitle = document.createElement('h3');
-            summaryTitle.className = 'h5 fw-bold text-brand-dark';
-            summaryTitle.textContent = course.title;
-            const summaryText = document.createElement('p');
-            summaryText.className = 'text-muted';
-            summaryText.textContent = course.description;
-            summaryBlock.appendChild(summaryTitle);
-            summaryBlock.appendChild(summaryText);
+            summaryBlock.innerHTML = `
+                <h3 class="h5 fw-bold text-brand-dark">${escapeHtml(course.title)}</h3>
+                <p class="text-muted">${escapeHtml(course.description)}</p>
+            `;
             detailContent.appendChild(summaryBlock);
 
+            // Details list
             const detailsList = document.createElement('div');
             detailsList.className = 'mb-3';
-            const detailsText = document.createElement('p');
-            detailsText.className = 'mb-1';
-            detailsText.innerHTML = `<strong>Duration:</strong> ${course.duration}`;
-            const hoursText = document.createElement('p');
-            hoursText.className = 'mb-1';
-            hoursText.innerHTML = `<strong>Course Hours:</strong> ${course.schedule}`;
-            const instructorText = document.createElement('p');
-            instructorText.className = 'mb-1';
-            instructorText.innerHTML = `<strong>Instructor:</strong> ${course.instructor}`;
-            const costText = document.createElement('p');
-            costText.className = 'mb-1';
-            costText.innerHTML = `<strong>Cost:</strong> ${course.price}`;
-            detailsList.appendChild(detailsText);
-            detailsList.appendChild(hoursText);
-            detailsList.appendChild(instructorText);
-            detailsList.appendChild(costText);
-            detailContent.appendChild(createDetailBlock('Course Details', 'fas fa-info-circle', detailsList));
+            detailsList.innerHTML = `
+                <p class="mb-1"><strong>Duration:</strong> ${escapeHtml(course.duration)}</p>
+                <p class="mb-1"><strong>Schedule:</strong> ${escapeHtml(course.schedule) || 'Flexible'}</p>
+                <p class="mb-1"><strong>Instructor:</strong> ${escapeHtml(course.instructor) || 'Expert Faculty'}</p>
+                <p class="mb-1"><strong>Cost:</strong> ${escapeHtml(course.price) || 'Contact for pricing'}</p>
+                <p class="mb-1"><strong>Level:</strong> ${escapeHtml(course.level) || 'All levels'}</p>
+            `;
+            detailContent.appendChild(detailsList);
 
-            const requirementsList = document.createElement('ul');
-            (course.requirements || []).forEach(function (item) {
-                const requirementItem = document.createElement('li');
-                requirementItem.textContent = item;
-                requirementsList.appendChild(requirementItem);
+            // Requirements
+            const reqs = safeArray(course.requirements);
+            if (reqs.length) {
+                const reqBlock = document.createElement('div');
+                reqBlock.className = 'mb-3';
+                reqBlock.innerHTML = `
+                    <h4 class="h6 fw-bold"><i class="fas fa-clipboard-check text-brand-orange me-2"></i>Requirements</h4>
+                    <ul>${reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+                `;
+                detailContent.appendChild(reqBlock);
+            }
+
+            // Outcomes
+            const outs = safeArray(course.outcomes);
+            if (outs.length) {
+                const outBlock = document.createElement('div');
+                outBlock.className = 'mb-3';
+                outBlock.innerHTML = `
+                    <h4 class="h6 fw-bold"><i class="fas fa-star text-brand-orange me-2"></i>Learning Outcomes</h4>
+                    <ul>${outs.map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ul>
+                `;
+                detailContent.appendChild(outBlock);
+            }
+
+            // "Enroll" button inside details (opens modal)
+            const enrollAgain = document.createElement('a');
+            enrollAgain.href = '#';
+            enrollAgain.className = 'btn btn-orange rounded-pill px-4';
+            enrollAgain.innerHTML = '<i class="fas fa-hand-pointer me-2"></i>Enroll Now';
+            enrollAgain.addEventListener('click', function (e) {
+                e.preventDefault();
+                populateModalAndOpen(courseId, course);
             });
-            detailContent.appendChild(createDetailBlock('Requirements', 'fas fa-clipboard-check', requirementsList));
+            detailContent.appendChild(enrollAgain);
 
-            const outcomesList = document.createElement('ul');
-            (course.outcomes || []).forEach(function (item) {
-                const outcomeItem = document.createElement('li');
-                outcomeItem.textContent = item;
-                outcomesList.appendChild(outcomeItem);
-            });
-            detailContent.appendChild(createDetailBlock('Learning Outcomes', 'fas fa-star', outcomesList));
-
-            const applyLink = document.createElement('a');
-            applyLink.href = '#course-application';
-            applyLink.className = 'btn btn-orange rounded-pill px-4';
-            applyLink.textContent = 'Apply Now';
-            detailContent.appendChild(applyLink);
+            // Just show the details — enrolling happens via the button above
+            detailsSection.scrollIntoView({ behavior: 'smooth' });
         });
     });
 
+    // ---------- Helper: populate modal fields ----------
+    function populateModalAndOpen(courseId, course) {
+        if (!course) {
+            course = coursesData[courseId];
+            if (!course) return;
+        }
+        if (selectedCourseInput) selectedCourseInput.value = course.title;
+        if (selectedCourseIdInput) selectedCourseIdInput.value = courseId;
+        if (form) form.action = `/courses/${courseId}/apply/`;
+
+        // Reset feedback and enable submit
+        if (feedbackEl) {
+            feedbackEl.classList.add('d-none');
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'alert d-none';
+        }
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Application';
+            submitBtn.style.display = ''; // show if hidden
+        }
+        // Enable all inputs (if previously disabled)
+        form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = false);
+        clearFieldErrors();
+
+        modal.show();
+    }
+
+    // ---------- 4. AJAX Form Submission ----------
     if (form) {
         form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Validate course selection
             if (!selectedCourseIdInput.value) {
-                e.preventDefault();
-                if (feedbackEl) {
-                    feedbackEl.className = 'alert alert-warning';
-                    feedbackEl.textContent = 'Please select a course by clicking "View Details" before submitting your application.';
-                    feedbackEl.classList.remove('d-none');
-                    feedbackEl.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    alert('Please select a course by clicking "View Details" before submitting your application.');
-                }
+                showFeedback('warning', 'Please select a course by clicking "Enroll" on a course card first.');
                 return;
             }
 
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...';
+            // Get full phone number
+            if (iti && phoneInput) {
+                phoneInput.value = iti.getNumber();
             }
+
+            // Disable form elements to prevent double submission
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Submitting...
+                `;
+            }
+            form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
+
+            // Build FormData
+            const formData = new FormData(form);
+
+            // Send AJAX request
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest', // so Django can detect AJAX
+                },
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => { throw data; });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // Success feedback
+                    clearFieldErrors();
+                    showFeedback('success', data.message || 'Application submitted successfully!');
+                    // Hide the submit button — the modal footer's Close button
+                    // (or the auto-close below) is how the user dismisses it now.
+                    if (submitBtn) {
+                        submitBtn.style.display = 'none';
+                    }
+                    // Auto-close after 5 seconds
+                    setTimeout(() => {
+                        modal.hide();
+                    }, 5000);
+                } else {
+                    // data.errors is Django's form.errors: { field_name: ["message", ...] }.
+                    // Render each message next to its input instead of dumping the
+                    // object into a single alert (which used to show "[object Object]").
+                    handleServerErrors(data.errors);
+                    enableForm();
+                }
+            })
+            .catch(error => {
+                console.error('Submission error:', error);
+                // `error` here is either the parsed { success:false, errors } payload
+                // thrown above for non-2xx responses, or a genuine network/JS Error.
+                if (error && typeof error === 'object' && error.errors) {
+                    handleServerErrors(error.errors);
+                } else {
+                    showFeedback('danger', 'Network error. Please check your connection and try again.');
+                }
+                enableForm();
+            });
         });
     }
+
+    // Helper: show general/non-field feedback inside modal
+    function showFeedback(type, message) {
+        if (!feedbackEl) return;
+        feedbackEl.className = `alert alert-${type}`;
+        feedbackEl.textContent = message;
+        feedbackEl.classList.remove('d-none');
+        // Scroll to feedback
+        feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Maps Django field names to their inputs and error slots
+    const FIELD_ERROR_MAP = {
+        full_name: 'applicantName', email: 'applicantEmail', phone_number: 'applicantPhone',
+        nationality: 'applicantNationality', gender: 'applicantGender',
+        education_level: 'applicantEducationLevel', employment_status: 'applicantEmploymentStatus',
+        motivation: 'applicantMotivation', agreed_to_terms: 'agreedToTerms',
+    };
+
+    // Helper: render Django form.errors next to each field, and summarize
+    // anything that doesn't map to a visible input in the top alert.
+    function handleServerErrors(errors) {
+        clearFieldErrors();
+        if (!errors || typeof errors !== 'object') {
+            showFeedback('danger', 'Please correct the errors below and try again.');
+            return;
+        }
+        const unmatched = [];
+        let firstInvalidInput = null;
+        Object.keys(errors).forEach(fieldName => {
+            const messages = Array.isArray(errors[fieldName]) ? errors[fieldName] : [String(errors[fieldName])];
+            const inputId = FIELD_ERROR_MAP[fieldName];
+            const inputEl = inputId ? document.getElementById(inputId) : null;
+            const errorEl = document.getElementById(`err-${fieldName}`);
+            if (inputEl && errorEl) {
+                inputEl.classList.add('is-invalid');
+                errorEl.textContent = messages[0];
+                errorEl.classList.remove('d-none');
+                errorEl.style.display = 'block';
+                if (!firstInvalidInput) firstInvalidInput = inputEl;
+            } else {
+                unmatched.push(...messages);
+            }
+        });
+        showFeedback('danger', unmatched.length ? unmatched.join(' ') : 'Please correct the highlighted fields below.');
+        if (firstInvalidInput) {
+            firstInvalidInput.focus();
+        } else {
+            feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    // Helper: clear all field-level error states
+    function clearFieldErrors() {
+        Object.values(FIELD_ERROR_MAP).forEach(inputId => {
+            const inputEl = document.getElementById(inputId);
+            if (inputEl) inputEl.classList.remove('is-invalid');
+        });
+        form.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.textContent = '';
+            el.style.display = '';
+        });
+    }
+
+    // Helper: re-enable form elements
+    function enableForm() {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit Application';
+        }
+        form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = false);
+    }
+
+    // ---------- 5. Reset modal state when closed ----------
+    modalElement.addEventListener('hidden.bs.modal', function () {
+        // Reset feedback and enable form
+        if (feedbackEl) {
+            feedbackEl.classList.add('d-none');
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'alert d-none';
+        }
+        clearFieldErrors();
+        enableForm();
+    });
+
+    // ---------- 6. Testimonials slider ----------
+    const track = document.getElementById('testimonialsTrack');
+    const leftArrow = document.querySelector('.testimonial-arrow.left');
+    const rightArrow = document.querySelector('.testimonial-arrow.right');
+    if (track && leftArrow && rightArrow) {
+        let currentSlide = 0;
+        const slides = track.querySelectorAll('.testimonial-slide');
+        const totalSlides = slides.length;
+
+        // Diagnostic: if you added 4 testimonials in the admin but this logs
+        // 1, the JS/CSS aren't the problem — the extra 3 aren't reaching the
+        // template at all (most likely "Is active" is unchecked on them, or
+        // they didn't actually save). Check that before touching this code.
+        console.log(`Testimonials slider: found ${totalSlides} slide(s) in the DOM.`);
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            currentSlide = index;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        if (totalSlides <= 1) {
+            // Nothing to slide to — hide the controls instead of leaving
+            // dead arrows that click but visibly do nothing.
+            leftArrow.style.display = 'none';
+            rightArrow.style.display = 'none';
+        } else {
+            leftArrow.addEventListener('click', () => goToSlide(currentSlide - 1));
+            rightArrow.addEventListener('click', () => goToSlide(currentSlide + 1));
+            let autoPlay = setInterval(() => goToSlide(currentSlide + 1), 5000);
+            track.addEventListener('mouseenter', () => clearInterval(autoPlay));
+            track.addEventListener('mouseleave', () => {
+                autoPlay = setInterval(() => goToSlide(currentSlide + 1), 5000);
+            });
+        }
+    }
+
+    // Small helper to close modal from outside (e.g., if you have a close button in feedback)
+    window.closeEnrollmentModal = function() {
+        modal.hide();
+    };
 });
 </script>
-
 {% endblock %}

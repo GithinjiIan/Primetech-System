@@ -6,11 +6,11 @@
 
 {% block content %}
 
-<div class="container-fluid p-3 p-md-4">
+<div class="container-fluid px-1 px-sm-0 px-md-1 py-2">
     <div class="row justify-content-center">
     <div class="col-lg-8 col-xl-7">
         <div class="section shadow-sm border-0">
-            <div class="section-header bg-light border-bottom-0 py-4 text-center rounded-top">
+            <div class="section-header bg-light border-bottom-0 py-3 py-sm-4 text-center rounded-top">
                 <div class="stats-icon bg-primary text-white mx-auto mb-3 shadow-sm" style="width: 56px; height: 56px; font-size: 1.5rem;">
                     <i class="fas fa-file-signature"></i>
                 </div>
@@ -18,7 +18,7 @@
                 <p class="text-muted mt-2 mb-0 small">You are enrolling in: <strong id="courseName" class="text-dark">Selected Course</strong></p>
             </div>
             
-            <div class="section-body p-4 p-md-5">
+            <div class="section-body p-3 p-sm-4 p-md-5">
                 <form class="row g-4" method="post">
                     {% csrf_token %}
                     

@@ -16,8 +16,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
 
-from .models import CourseCategory, Course, Testimonial, Statistic, CourseApplication, Enrollment, NewsletterSubscriber
-from .models import PartnershipApplication
+from .models import *
 from .forms import NewsletterSendForm
 
 User = get_user_model()
@@ -28,6 +27,18 @@ def _generate_temp_password(length=10):
     alphabet = string.ascii_letters + string.digits + '!@#$%'
     return ''.join(secrets.choice(alphabet) for _ in range(length))
 
+@admin.register(contact)
+class contactAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email')
+    list_filter = ('email',)
+    search_fields = ('name', 'email') 
+
+@admin.register(Executive)
+class ExecutiveAdmin(admin.ModelAdmin):
+    list_display = ('name', 'position')
+    list_filter = ('position',)
+    search_fields = ('name', 'position')
+    
 
 @admin.register(CourseCategory)
 class CourseCategoryAdmin(admin.ModelAdmin):

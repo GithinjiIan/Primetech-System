@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Certificate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 48px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+        }
+        .icon {
+            width: 64px;
+            height: 64px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+        h1 { color: #16a34a; font-size: 24px; margin-bottom: 8px; }
+        p.lead { color: #666; margin-bottom: 32px; }
+        .detail {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .detail-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+        }
+        .cert-id {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #aaa;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon"><i class="fas fa-check"></i></div>
+        <h1>Valid Certificate</h1>
+        <p class="lead">This certificate is authentic and verified.</p>
+
+        <div class="detail">
+            <div class="detail-label">Student</div>
+            <div class="detail-value">{{ student_name }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Course</div>
+            <div class="detail-value">{{ course_name }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Issued On</div>
+            <div class="detail-value">{{ issued_at|date:"F d, Y" }}</div>
+        </div>
+
+        <div class="cert-id">ID: {{ certificate_id }}</div>
+    </div>
+</body>
+</html>

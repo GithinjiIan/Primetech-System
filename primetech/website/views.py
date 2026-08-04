@@ -1,8 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
-import json
 from django.http import JsonResponse
 from .models import Course, CourseCategory, Testimonial, Statistic, CourseApplication, NewsletterSubscriber, Executive, RecentActivity
-from .forms import CourseApplicationForm, NewsletterSignupForm, PartnershipApplicationForm
+from .forms import CourseApplicationForm, NewsletterSignupForm, PartnershipApplicationForm, contactform
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 
@@ -62,7 +61,17 @@ def about(request):
 
 def contact(request):
     """Render the contact page."""
-    return render(request, 'website/contact.html')
+    if request.method == 'POST':
+        form = contactform(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Thank you for your message. We have received it and will get back to you as soon as possible.')
+            return redirect('contact')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = contactform()
+    return render(request, 'website/contact.html', {'form': form})
 
 
 def partnership(request):
@@ -122,7 +131,12 @@ def _build_courses_context(category_slug=None, application_form=None, selected_c
         'courses': courses,
         'categories': categories,
         'testimonials': testimonials,
-        'courses_json': json.dumps(courses_dict),
+        # Pass the raw dict — the template serializes it exactly once with
+        # {{ courses_data|json_script:"courses-data" }}. Don't json.dumps()
+        # it here too, or json_script will double-encode it into a JSON
+        # string-of-a-string and JSON.parse() in the browser will hand back
+        # a string instead of an object.
+        'courses_data': courses_dict,
         'application_form': application_form,
         'selected_course_id': selected_course_id,
         'selected_course_title': selected_course_title,
@@ -139,8 +153,15 @@ def courses(request):
 
 @require_POST
 def apply_for_course(request, course_id):
-    """Handle course application submission from the website."""
+    """Handle course application submission from the website.
+
+    The modal on courses.html submits via fetch() and always expects a
+    JSON response (see the AJAX handler in extra_js). This view now checks
+    for that the same way partnership() does, instead of returning a
+    redirect/full-page render that response.json() can't parse.
+    """
     course = get_object_or_404(Course, pk=course_id, is_active=True)
+    is_ajax = request.headers.get('x-requested-with') == 'XMLHttpRequest'
 
     form = CourseApplicationForm(request.POST)
     if form.is_valid():
@@ -162,12 +183,18 @@ def apply_for_course(request, course_id):
                         f'"{course.title}". Please review the application.',
             )
 
-        messages.success(
-            request,
+        success_message = (
             'Your application has been submitted successfully! '
             'We will review it and get back to you soon.'
         )
+        if is_ajax:
+            return JsonResponse({'success': True, 'message': success_message})
+
+        messages.success(request, success_message)
         return redirect('courses')
+
+    if is_ajax:
+        return JsonResponse({'success': False, 'errors': form.errors}, status=400)
 
     messages.error(request, 'Please correct the errors below.')
     category_slug = request.GET.get('category', None)

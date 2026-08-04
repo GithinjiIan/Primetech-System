@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}PrimeTech Foundation{% endblock %}</title>
 
-    <!-- Google Fonts: Merriweather & Open Sans -->
+  
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
@@ -93,11 +93,11 @@
                         </li>
                         <li class="nav-item ms-lg-2">
                             {% if user.is_authenticated %}
-                            <a class="btn btn-prime px-3 py-2 rounded-pill" href="{% if user.role == 'staff' %}{% url 'staff:dashboard' %}{% elif user.role == 'superadmin' %}{% url 'admin:index' %}{% else %}{% url 'students:dashboard' %}{% endif %}">
+                            <a class="btn btn-prime px-3 py-2 rounded-pill" href="{% if user.role == 'staff' %}{% url 'staff:dashboard' %}{% elif user.role == 'superadmin' %}{% url 'admin:index' %}{% else %}{% url 'students:dashboard' %}{% endif %} " target="_blank" >   
                                 <i class="fas fa-tachometer-alt me-1"></i>Dashboard
                             </a>
                             {% else %}
-                            <a class="btn btn-prime px-3 py-2 " href="{% url 'accounts:login' %}">Our LMS</a>
+                            <a class="btn btn-prime px-3 py-2 " href="{% url 'accounts:login' %}" target="_blank" >Our LMS</a>
                             {% endif %}
                         </li>
                     </ul>
@@ -154,8 +154,8 @@
             </div>
 
             <div class="col-md-6 col-lg-4">
-                <h3 class="footer-title">Stay Connected</h3>
-                <p class="text-white-50 mb-3">Subscribe for news on new courses, events, and impact stories.</p>
+                <h3 class="footer-title">Join our Community</h3>
+                <p class="text-white-50 mb-3">Sign up to keep track of events, updates and opportunities with our e-Newsletter.</p>
                 <form method="post" action="{% url 'newsletter_signup' %}" class="footer-newsletter-form">
                     {% csrf_token %}
                     <div class="input-group mb-3 gap-4">

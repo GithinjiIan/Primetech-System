@@ -1,5 +1,5 @@
 
-
+import os
 from pathlib import Path
 from decouple import config
 from django.core.exceptions import ImproperlyConfigured
@@ -8,7 +8,9 @@ from django.core.exceptions import ImproperlyConfigured
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', 
+                       cast=lambda v: [s.strip() for s in v.split(',')])
+
 SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
@@ -109,8 +111,7 @@ WSGI_APPLICATION = 'primetech.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-
-        
+    
 DATABASES = {
     'default': {
         'ENGINE': config('ENGINE', default='django.db.backends.sqlite3'),
@@ -121,7 +122,6 @@ DATABASES = {
         'PORT': config('DB_PORT'),
     }
 }
-
 #=========Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -184,18 +184,13 @@ CACHES = {
     }
 }   
 
-#=================== Caching — local memory for development, Redis is for production
-##'default': {
-        #'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-    #}
-#}
 
 #=================== Single SESSION_ENGINE definition (To switch in production)
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 
 #EMAIL_BACKEND = "django.core.mail.backends.console.EmailBacked"
-DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@primetechfoundation.org')
 
 # ----------------------Gmail SMTP settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -255,6 +250,7 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 # Production-only security settings — auto-enabled when DEBUG=False
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
