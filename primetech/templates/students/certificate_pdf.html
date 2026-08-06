@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,161 +9,336 @@
             margin: 0;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --brand-dark: #020617;
+            --brand-navy: #0f172a;
+            --brand-accent: #0ea5e9;
+            --brand-orange: #f7941d;
+            --brand-light: #f8fafc;
+            --brand-gray: #cbd5e1;
+        }
+
         body {
             width: 100%; height: 100%;
-            font-family: Georgia, 'Times New Roman', serif;
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
             position: relative;
-            background: #fff;
+            background: var(--brand-light);
+            color: var(--brand-navy);
+            overflow: hidden;
         }
+
+        /* Soft brand-color glows, echoing the site's hero background */
+        .bg-glow-accent,
+        .bg-glow-orange {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow-accent {
+            top: -220px; left: -180px;
+            width: 620px; height: 620px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, transparent 70%);
+        }
+        .bg-glow-orange {
+            bottom: -240px; right: -180px;
+            width: 620px; height: 620px;
+            background: radial-gradient(circle, rgba(247, 148, 29, 0.14) 0%, transparent 70%);
+        }
+
+        /* Faint oversized wordmark watermark, matching .hero::after on the site */
+        .watermark {
+            position: absolute;
+            right: 3vw;
+            bottom: -40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 230px;
+            font-weight: 800;
+            color: rgba(15, 23, 42, 0.035);
+            letter-spacing: -6px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Frame */
         .border-outer {
             position: absolute;
-            top: 18px; left: 18px; right: 18px; bottom: 18px;
-            border: 4px solid #1a365d;
-            border-radius: 12px;
+            top: 16px; left: 16px; right: 16px; bottom: 16px;
+            border: 2px solid var(--brand-navy);
+            border-radius: 16px;
+            z-index: 1;
         }
         .border-inner {
             position: absolute;
-            top: 26px; left: 26px; right: 26px; bottom: 26px;
-            border: 1px solid #c9a227;
-            border-radius: 8px;
+            top: 24px; left: 24px; right: 24px; bottom: 24px;
+            border: 1px solid var(--brand-accent);
+            border-radius: 12px;
+            z-index: 1;
         }
-        .content {
+
+        /* Corner accent blocks instead of a flat gold rule */
+        .corner-accent {
             position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            width: 75%;
+            width: 130px; height: 130px;
+            z-index: 1;
         }
-        .logo-text {
-            font-size: 14px;
-            letter-spacing: 4px;
+        .corner-accent.top-left {
+            top: 16px; left: 16px;
+            border-top: 6px solid var(--brand-orange);
+            border-left: 6px solid var(--brand-orange);
+            border-top-left-radius: 16px;
+        }
+        .corner-accent.bottom-right {
+            bottom: 16px; right: 16px;
+            border-bottom: 6px solid var(--brand-orange);
+            border-right: 6px solid var(--brand-orange);
+            border-bottom-right-radius: 16px;
+        }
+
+        /* ===== Logo + brand header ===== */
+        .brand-header {
+            position: absolute;
+            top: 46px; left: 0; right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+        .logo-wrap {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--brand-accent), var(--brand-navy));
+            box-shadow: 0 8px 20px rgba(2, 6, 23, 0.18);
+        }
+        .logo-wrap img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+        }
+        .logo-fallback {
+            color: #fff;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        .brand-name {
+            font-size: 15px;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            color: #1a365d;
-            margin-bottom: 16px;
             font-weight: 700;
         }
+        .brand-name .brand-primary { color: var(--brand-navy); }
+        .brand-name .brand-secondary { color: var(--brand-orange); margin-left: 6px; }
+
+        /* ===== Main content ===== */
+        .content {
+            position: absolute;
+            top: 54%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 78%;
+            z-index: 2;
+        }
+
         h1 {
-            font-size: 56px;
-            color: #1a365d;
-            margin-bottom: 24px;
-            letter-spacing: 2px;
+            font-size: 46px;
+            font-weight: 800;
+            color: var(--brand-navy);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
         }
+        h1 .accent-word { color: var(--brand-orange); }
+
         .subtitle {
-            font-size: 20px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brand-gray);
+            font-weight: 600;
+            margin-bottom: 26px;
+        }
+
+        .lead-text {
+            font-size: 15px;
             color: #555;
-            margin-bottom: 20px;
+            font-weight: 400;
         }
+
         .student-name {
-            font-size: 42px;
-            color: #bfa230;
-            font-weight: bold;
-            margin: 20px 0;
-            border-bottom: 2px solid #bfa230;
+            font-size: 38px;
+            color: var(--brand-navy);
+            font-weight: 800;
+            margin: 14px 0 10px;
             display: inline-block;
-            padding: 0 50px 10px;
+            position: relative;
+            padding: 0 10px 12px;
         }
+        /* Underline accent bar instead of a plain border */
+        .student-name::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--brand-accent), var(--brand-orange));
+        }
+
         .course-name {
-            font-size: 26px;
-            color: #1a365d;
-            font-weight: bold;
-            margin: 16px 0;
+            font-size: 22px;
+            color: var(--brand-accent);
+            font-weight: 700;
+            margin: 14px 0 6px;
         }
+
         .date {
-            font-size: 17px;
-            color: #444;
-            margin-top: 12px;
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 500;
         }
-        /* QR Code */
+
+        /* ===== QR block ===== */
         .qr-section {
             position: absolute;
-            bottom: 55px;
-            left: 55px;
+            bottom: 52px;
+            left: 52px;
             text-align: center;
+            z-index: 2;
+        }
+        .qr-frame {
+            padding: 6px;
+            background: #fff;
+            border: 1px solid var(--brand-gray);
+            border-radius: 10px;
+            display: inline-block;
         }
         .qr-section img {
-            width: 90px;
-            height: 90px;
+            width: 78px;
+            height: 78px;
+            display: block;
         }
         .qr-label {
-            font-size: 10px;
-            color: #666;
-            margin-top: 4px;
-            font-family: Arial, sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 6px;
+            font-weight: 600;
         }
-        /* Signature */
+
+        /* ===== Signature block ===== */
         .signature-section {
             position: absolute;
-            bottom: 55px;
-            right: 55px;
+            bottom: 52px;
+            right: 52px;
             text-align: center;
-            width: 180px;
+            width: 190px;
+            z-index: 2;
         }
         .signature-img {
             width: 140px;
-            height: 55px;
+            height: 50px;
             object-fit: contain;
             margin-bottom: 4px;
         }
         .signature-line {
             width: 100%;
-            border-top: 1px solid #333;
+            border-top: 1.5px solid var(--brand-navy);
             margin: 6px 0;
         }
         .director-name {
-            font-size: 15px;
-            font-weight: bold;
-            color: #1a365d;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-navy);
         }
         .director-title {
-            font-size: 12px;
-            color: #555;
+            font-size: 10.5px;
+            letter-spacing: 0.5px;
+            color: #777;
+            text-transform: uppercase;
         }
+
+        /* ===== Cert ID chip ===== */
         .cert-id {
             position: absolute;
-            bottom: 28px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 11px;
-            color: #888;
-            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #fff;
+            background: var(--brand-navy);
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-family: 'Courier New', monospace;
+            z-index: 2;
         }
     </style>
 </head>
 <body>
+    <div class="bg-glow-accent"></div>
+    <div class="bg-glow-orange"></div>
+    <div class="watermark">PRIMETECH</div>
+
     <div class="border-outer"></div>
     <div class="border-inner"></div>
+    <div class="corner-accent top-left"></div>
+    <div class="corner-accent bottom-right"></div>
+
+    <!-- Logo section: pass logo_base64 (data URI) for a real logo, otherwise a "PT" badge is shown -->
+    <div class="brand-header">
+        <div class="logo-wrap">
+            {% if logo_base64 %}
+                <img src="data:image/png;base64,{{ logo_base64 }}" alt="PrimeTech Foundation logo">
+            {% else %}
+                <span class="logo-fallback">PT</span>
+            {% endif %}
+        </div>
+        <div class="brand-name">
+            <span class="brand-primary">PrimeTech</span><span class="brand-secondary">Foundation</span>
+        </div>
+    </div>
 
     <div class="content">
-        <div class="logo-text">PrimeTech LMS</div>
-        <h1>Certificate</h1>
-        <div class="subtitle">of Completion</div>
+        <h1>Certificate <span class="accent-word">of Completion</span></h1>
+        <div class="subtitle">Awarded for Outstanding Achievement</div>
 
-        <p style="font-size: 17px; color: #555;">This is to certify that</p>
+        <p class="lead-text">This is to certify that</p>
 
         <div class="student-name">{{ student_name }}</div>
 
-        <p style="font-size: 17px; color: #555;">has successfully completed</p>
+        <p class="lead-text">has successfully completed the course</p>
 
         <div class="course-name">{{ course_name }}</div>
 
-        <div class="date">{{ completion_date }}</div>
+        <div class="date">Issued on {{ completion_date }}</div>
     </div>
 
     <!-- QR Code -->
     <div class="qr-section">
-        <img src="data:image/png;base64,{{ qr_base64 }}" alt="Verify">
+        <div class="qr-frame">
+            <img src="data:image/png;base64,{{ qr_base64 }}" alt="Verify">
+        </div>
         <div class="qr-label">Scan to Verify</div>
     </div>
 
     <!-- Director Signature -->
     <div class="signature-section">
         <!-- Replace src with your actual signature image -->
-        <img src="/static/images/director-signature.png" class="signature-img" alt="Signature">
+        <img src="{% static 'img/signature.png' %}" class="signature-img" alt="Signature">
         <div class="signature-line"></div>
         <div class="director-name">{{ director_name }}</div>
         <div class="director-title">{{ director_title }}</div>
     </div>
 
-    <div class="cert-id">Certificate ID: {{ certificate_id }}</div>
+    <div class="cert-id">CERTIFICATE ID: {{ certificate_id }}</div>
 </body>
 </html>

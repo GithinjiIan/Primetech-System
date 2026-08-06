@@ -19,6 +19,7 @@ User = get_user_model()
 @override_settings(
     STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage',
     DEFAULT_FILE_STORAGE='django.core.files.storage.FileSystemStorage',
+    CACHES={'default': {'BACKEND': 'django.core.cache.backends.dummy.DummyCache'}},
 )
 class CertificateTests(TestCase):
     def setUp(self):
@@ -71,7 +72,7 @@ class CertificateTests(TestCase):
         self.assignment = Assignment.objects.create(
             course=self.course,
             title='Test Assignment',
-            description='Do something',
+            instructions='Do something',
             is_published=True,
             due_date=timezone.now() + timezone.timedelta(days=7),
         )
@@ -148,7 +149,9 @@ class CertificateTests(TestCase):
         self.assertContains(response, 'Pending')
 
     def test_course_report_completed_with_certificate(self):
-        """Completed course shows certificate download button."""
+        """Completed course shows certificate download button when all requirements met."""
+        from courses.models import Submission, Grade
+
         # Mark all materials complete
         for material in [self.material1, self.material2]:
             MaterialProgress.objects.create(
@@ -156,6 +159,19 @@ class CertificateTests(TestCase):
                 material=material,
                 completed=True,
             )
+
+        # Submit assignment and grade it
+        sub = Submission.objects.create(
+            assignment=self.assignment,
+            student=self.student,
+            status='submitted',
+        )
+        Grade.objects.create(
+            submission=sub,
+            score=90.0,
+            feedback='Good job',
+            graded_by=self.student,
+        )
 
         # Mark enrollment completed
         self.enrollment.status = 'completed'
@@ -241,7 +257,7 @@ class CertificateTests(TestCase):
         self.assertContains(response, 'Valid Certificate')
         self.assertContains(response, 'John Doe')
         self.assertContains(response, 'Test Python Course')
-        self.assertContains(response, str(cert.id).upper())
+        self.assertContains(response, str(cert.id))
 
     def test_verify_certificate_404_for_invalid_uuid(self):
         """Invalid certificate ID returns 404."""

@@ -20,7 +20,7 @@
     --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.007), 0 2px 6px -2px rgb(0 0 0 / 0.05);
     --shadow-lg: 0 10px 30px -4px rgba(0, 0, 0, 0.11), 0 4px 10px -4px rgb(0 0 0 / 0.06);
     --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-    --sidebar-link-color: rgba(255, 255, 255, 0.72);
+    --sidebar-link-color: rgb(255, 255, 255);
     --sidebar-divider: rgba(255, 255, 255, 0.07);
     --header-height: 68px;
 }
@@ -206,7 +206,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .sidebar .logo .brand-name {
     color: var(--text-on-dark);
-    font-family: 'Merriweather', serif;
+    font-family: 'montserrat', serif;
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -235,7 +235,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Nav links */
 .sidebar .nav-link {
-    color: var(--sidebar-link-color);
+
     padding: 0.7rem 1.1rem;
     margin: 0.15rem 0.85rem;
     border-radius: var(--radius-sm);
@@ -258,6 +258,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.95rem;
     flex-shrink: 0;
     transition: transform var(--transition);
+    color: rgba(255, 255, 255, 0.911);
 }
 
 .sidebar .nav-link .nav-label {
@@ -265,6 +266,7 @@ h1, h2, h3, h4, h5, h6 {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #f1f5f9;
 }
 
 /* hover state */
@@ -278,7 +280,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* active state — accent pill */
 .sidebar .nav-link.active {
-    color: var(--brand-navy);
+    color: var(--brand-accent);
     font-weight: 700;
     box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
 }
@@ -546,71 +548,45 @@ h1, h2, h3, h4, h5, h6 {
 /* ─────────────────────────────────────────────────────────
    MAIN CONTENT
    ───────────────────────────────────────────────────────── */
-
-
-.content {
-    padding: 1.5rem;
-    min-height: calc(100vh - var(--header-height) - 56px);
-    max-width: 100%;
-    margin: 0 auto;
+.main-content {
+    min-height: calc(100vh - var(--header-height));
     width: 100%;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 }
-@media (max-width: 1400.98px) {
-    .content {
-        padding: 1.5rem;
-        min-height: calc(100vh - var(--header-height) - 56px);
-        max-width: 100%;
-        margin: 0 auto;
-        width: 100%;
-        box-sizing: border-box;
-    }
+
+.content {
+    flex: 1 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.25rem 1.5rem;
 }
+
 @media (max-width: 991.98px) {
-    /* Fixed header on mobile — content needs top offset */
+    /* Fixed header on mobile */
     .header {
-        padding: 0 0.75rem;
         position: fixed;
         top: 0;
         right: 0;
         left: 0;
         z-index: 1040;
         width: 100%;
+        padding: 0 0.85rem;
     }
-    /* Push content below fixed header */
+
+    .main-content {
+        padding-top: var(--header-height);
+    }
+
     .content {
-        padding-top: 0.25rem !important;
-    }
-    /* App-like edge-to-edge: 12px gutters like native mobile apps */
-    .content {
-        padding: 0.75rem 0.75rem 1rem;
-    }
-    /* Remove inner container padding on small screens — let .content handle it */
-    .content .container-fluid,
-    .content .reader-shell,
-    .content .lesson-shell {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-    }
-    /* Cards and sections stretch edge-to-edge */
-    .content .card,
-    .content .section-card,
-    .content .module-card,
-    .content .lesson-card {
-        border-radius: 12px;
+        padding: 0.85rem 0.75rem 1.25rem;
     }
 }
 
 @media (max-width: 575.98px) {
-    /* On phones: even tighter — 8px gutters */
     .content {
-        padding: 0.5rem 0.5rem 1rem;
-        padding-top: 60px;
-    }
-    .content .card,
-    .content .section-card,
-    .content .module-card {
-        border-radius: 4px;
+        padding: 0.65rem 0.5rem 1rem;
     }
 }
 

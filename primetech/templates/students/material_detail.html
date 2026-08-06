@@ -6,48 +6,288 @@
 
 {% block extra_css %}
 <style>
-.lesson-shell { max-width: 100%; margin: 0 auto; padding: 0; width: 100%; }
-.lesson-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
-.lesson-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; width: 100%; }
-@media (max-width: 575.98px) {
-  .lesson-top { margin-bottom: 0.5rem; }
-  .lesson-card { border-radius: 4px; }
+.lesson-shell {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
 }
-.lesson-header { background: var(--brand-navy); color: #fff; padding: 1rem 1.25rem; }
-@media (max-width: 575.98px) {
-  .lesson-header { padding: 0.75rem 0.6rem; }
+
+.lesson-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
 }
-.lesson-header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0; margin: .35rem 0; word-break: break-word; }
-@media (min-width: 768px) { .lesson-header h1 { font-size: 1.55rem; } }
-.position-pill { background: #e0f2fe; color: #075985; border-radius: 999px; padding: .25rem .65rem; font-size: .75rem; font-weight: 800; }
-.lesson-body { padding: 1rem; }
-@media (max-width: 575.98px) { .lesson-body { padding: 0.6rem 0.4rem; } }
-@media (min-width: 576px) { .lesson-body { padding: 1.35rem; } }
-.ck-content { color: #1f2937; font-size: 0.98rem; line-height: 1.75; overflow-wrap: break-word; word-wrap: break-word; }
-@media (max-width: 575.98px) { .ck-content { font-size: 0.925rem; line-height: 1.65; } }
-.ck-content h2, .ck-content h3, .ck-content h4 { color: var(--brand-dark); font-weight: 800; margin-top: 1.25rem; letter-spacing: 0; word-break: break-word; }
-.ck-content a { color: #0284c7; font-weight: 700; word-break: break-all; }
-.ck-content blockquote { border-left: 4px solid var(--brand-accent); background: #f0f9ff; border-radius: 0 7px 7px 0; padding: .65rem 0.85rem; color: #334155; margin: 0.85rem 0; }
-.ck-content img { max-width: 100%; height: auto; border-radius: 8px; }
-.ck-content figure { margin: 1rem 0; max-width: 100%; }
-.ck-content figure.image { text-align: center; }
-.ck-content iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; }
-.ck-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.ck-content th, .ck-content td { border: 1px solid #cbd5e1; padding: .5rem .65rem; }
-.ck-content pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 0.75rem 0.85rem; overflow-x: auto; font-size: 0.85rem; max-width: 100%; }
-.video-box { position: relative; aspect-ratio: 16 / 9; background: var(--brand-dark); border-radius: 8px; overflow: hidden; width: 100%; }
-.video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.resource-box { background: var(--brand-light); border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem 0.75rem; text-align: center; }
-.pdf-reader { height: min(78vh, 980px); min-height: 480px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #f8fafc; width: 100%; }
-.pdf-reader iframe { display: block; width: 100%; height: 100%; border: 0; }
-.nav-footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 0.75rem; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
-@media (max-width: 575.98px) { .nav-footer { padding: 0.6rem 0.4rem; } }
-.reader-btn { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; border: 1px solid #cbd5e1; color: #334155; background: #fff; border-radius: 7px; padding: .45rem .75rem; font-weight: 800; font-size: 0.85rem; }
-.reader-btn:hover { color: #fff; background: var(--brand-accent); border-color: var(--brand-accent); }
-.reader-btn.disabled { opacity: .45; pointer-events: none; }
-.complete-btn { background: var(--brand-orange); color: #111827; border: 0; border-radius: 7px; padding: .5rem 0.85rem; font-weight: 900; font-size: 0.85rem; }
-.complete-btn:hover { background: #ea7f0b; }
+
+@media (max-width: 575.98px) {
+  .lesson-top {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.lesson-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .lesson-card {
+    border-radius: 6px;
+  }
+}
+
+.lesson-header {
+  background: var(--brand-navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .lesson-header {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+.lesson-header h1 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0.25rem 0 0.15rem;
+  word-break: break-word;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .lesson-header h1 {
+    font-size: 1.45rem;
+  }
+}
+
+.position-pill {
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.lesson-body {
+  padding: 0.85rem 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .lesson-body {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .lesson-body {
+    padding: 1.15rem 1.25rem;
+  }
+}
+
+.ck-content {
+  color: #1f2937;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 575.98px) {
+  .ck-content {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+.ck-content h2,
+.ck-content h3,
+.ck-content h4 {
+  color: var(--brand-dark);
+  font-weight: 800;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0;
+  word-break: break-word;
+}
+
+.ck-content a {
+  color: #0284c7;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.ck-content blockquote {
+  border-left: 4px solid var(--brand-accent);
+  background: #f0f9ff;
+  border-radius: 0 6px 6px 0;
+  padding: 0.55rem 0.75rem;
+  color: #334155;
+  margin: 0.65rem 0;
+}
+
+.ck-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.ck-content figure {
+  margin: 0.75rem 0;
+  max-width: 100%;
+}
+
+.ck-content figure.image {
+  text-align: center;
+}
+
+.ck-content iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+}
+
+.ck-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ck-content th,
+.ck-content td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.55rem;
+}
+
+.ck-content pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  font-size: 0.825rem;
+  max-width: 100%;
+}
+
+.video-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--brand-dark);
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.resource-box {
+  background: var(--brand-light);
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+}
+
+.pdf-reader {
+  height: min(70vh, 850px);
+  min-height: 380px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f8fafc;
+  width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .pdf-reader {
+    height: 60vh;
+    min-height: 320px;
+  }
+}
+
+.pdf-reader iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.nav-footer {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 575.98px) {
+  .nav-footer {
+    padding: 0.55rem 0.65rem;
+  }
+}
+
+.reader-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  font-weight: 800;
+  font-size: 0.825rem;
+}
+
+.reader-btn:hover {
+  color: #fff;
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+.reader-btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.complete-btn {
+  background: var(--brand-orange);
+  color: #111827;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  font-weight: 900;
+  font-size: 0.825rem;
+}
+
+.complete-btn:hover {
+  background: #ea7f0b;
+}
 </style>
+
 {% endblock %}
 
 {% block content %}
@@ -66,9 +306,9 @@
   </div>
 
   <article class="lesson-card">
-    <header class="lesson-header">
+    <header class="lesson-header text-white">
       <span class="badge bg-light text-dark">{{ material.get_material_type_display }}</span>
-      <h1>{{ material.title }}</h1>
+      <h1 class="text-white">{{ material.title }}</h1>
       {% if material.description %}<p class="mb-0 text-white-50">{{ material.description }}</p>{% endif %}
     </header>
 
@@ -147,7 +387,23 @@
     </div>
 
     <footer class="nav-footer">
-      {% if not progress.completed %}
+      {% if enrollment.status == 'completed' %}
+        <!-- Completed course: revision mode -->
+        <div class="d-flex align-items-center gap-2">
+           <span class="badge bg-success py-2 px-3 rounded-3"><i class="fas fa-check-circle me-1"></i> Completed</span>
+           <a href="{% url 'students:course_report' course.pk %}" class="btn btn-outline-success btn-sm fw-bold">
+             <i class="fas fa-chart-bar me-1"></i>View Report
+           </a>
+        </div>
+        <div class="d-flex gap-2">
+          {% if prev_material_id %}
+            <a href="{% url 'students:material_detail' course.pk prev_material_id %}" class="reader-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+          {% endif %}
+          {% if next_material_id %}
+            <a href="{% url 'students:material_detail' course.pk next_material_id %}" class="reader-btn">Next <i class="fas fa-arrow-right"></i></a>
+          {% endif %}
+        </div>
+      {% elif not progress.completed %}
         {% if current_page == total_pages %}
           <form method="post" class="m-0">
             {% csrf_token %}
@@ -174,3 +430,4 @@
   </article>
 </div>
 {% endblock %}
+

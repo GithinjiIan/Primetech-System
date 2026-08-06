@@ -2,67 +2,331 @@
 {% block title %}{{ course.title }} — Report{% endblock %}
 {% block page_title %}Course Report{% endblock %}
 
+{% block extra_css %}
+<style>
+  .report-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .report-hero h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .report-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .req-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    transition: box-shadow 0.2s ease;
+  }
+  .req-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .req-card.passed { border-left: 4px solid #22c55e; }
+  .req-card.pending { border-left: 4px solid #f59e0b; }
+  .req-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .req-icon.passed { background: #dcfce7; color: #16a34a; }
+  .req-icon.pending { background: #fef3c7; color: #d97706; }
+  .cert-section {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+    border: 2px solid #86efac;
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .cert-section .cert-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(34,197,94,0.25);
+  }
+  .cert-pending-section {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .cert-pending-section .pending-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #eab308);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(245,158,11,0.25);
+  }
+  .progress-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #0ea5e9 calc(var(--pct) * 1%),
+      #e2e8f0 calc(var(--pct) * 1%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .progress-ring-inner {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #0f172a;
+  }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="container-fluid py-4">
-    <!-- Header -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <div class="row align-items-center">
+    <!-- Messages -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Hero Header -->
+    <div class="report-hero mb-4">
+        <div class="position-relative z-1">
+            <a href="{% url 'students:my_courses' %}" class="text-white text-decoration-none small opacity-75">
+                <i class="fas fa-arrow-left me-1"></i> Back to My Courses
+            </a>
+            <div class="row align-items-center mt-3">
                 <div class="col-md-8">
-                    <h4 class="mb-1">{{ course.title }}</h4>
-                    <p class="text-muted mb-0">{{ course.category.name|default:"" }}</p>
+                    <h4 class="fw-bold mb-1">{{ course.title }}</h4>
+                    <p class="text-white-50 mb-0">{{ course.category.name|default:"" }}</p>
                 </div>
                 <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                    {% if is_completed and certificate %}
-                        <a href="{% url 'students:download_certificate' certificate.id %}" class="btn btn-success">
-                            <i class="fas fa-download me-1"></i>Download Certificate
-                        </a>
-                    {% elif is_completed %}
-                        <span class="badge bg-success">Completed</span>
+                    {% if is_completed %}
+                        <span class="badge bg-success bg-opacity-25 text-white px-3 py-2 rounded-pill fw-bold">
+                            <i class="fas fa-check-circle me-1"></i>Course Completed
+                        </span>
                     {% else %}
-                        <span class="badge bg-warning text-dark">In Progress</span>
+                        <span class="badge bg-warning bg-opacity-25 text-white px-3 py-2 rounded-pill fw-bold">
+                            <i class="fas fa-spinner me-1"></i>In Progress
+                        </span>
                     {% endif %}
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Progress -->
-    <div class="row g-4 mb-4">
-        <div class="col-md-4">
+    <!-- Progress & Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h6 class="text-muted mb-2">Course Progress</h6>
-                    <div class="display-5 fw-bold text-primary">{{ progress_pct }}%</div>
-                    <small class="text-muted">{{ completed_materials }} / {{ total_materials }} materials</small>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h6 class="text-muted mb-2">Assignments Submitted</h6>
-                    <div class="display-5 fw-bold text-info">
-                        {{ assignment_rows|length }}
+                <div class="card-body text-center py-4">
+                    <div class="progress-ring mx-auto mb-2" style="--pct: {{ progress_pct }}">
+                        <div class="progress-ring-inner">{{ progress_pct }}%</div>
                     </div>
-                    <small class="text-muted">total assignments</small>
+                    <small class="text-muted fw-semibold">Course Progress</small>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h6 class="text-muted mb-2">Status</h6>
+                <div class="card-body text-center d-flex flex-column justify-content-center py-4">
+                    <div class="display-5 fw-bold text-primary">{{ completed_materials }}/{{ total_materials }}</div>
+                    <small class="text-muted fw-semibold">Materials Completed</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center d-flex flex-column justify-content-center py-4">
+                    <div class="display-5 fw-bold text-info">
+                        {{ completion_requirements.assignments.done }}/{{ completion_requirements.assignments.total }}
+                    </div>
+                    <small class="text-muted fw-semibold">Assignments Submitted</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center d-flex flex-column justify-content-center py-4">
                     <div class="display-5 fw-bold {% if is_completed %}text-success{% else %}text-warning{% endif %}">
                         {% if is_completed %}Done{% else %}Active{% endif %}
                     </div>
-                    <small class="text-muted">
-                        {% if is_completed %}Completed on {{ enrollment.updated_at|date:"M d, Y" }}{% else %}Keep learning!{% endif %}
+                    <small class="text-muted fw-semibold">
+                        {% if is_completed %}Completed on {{ completion_date|default:enrollment.enrolled_at|date:"M d, Y" }}{% else %}Keep learning!{% endif %}
                     </small>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Completion Requirements -->
+    {% if is_completed %}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-0 pt-3 ps-4">
+            <h5 class="mb-0"><i class="fas fa-clipboard-check me-2 text-primary"></i>Completion Requirements</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="req-card {% if completion_requirements.materials.passed %}passed{% else %}pending{% endif %}">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="req-icon {% if completion_requirements.materials.passed %}passed{% else %}pending{% endif %}">
+                                <i class="fas {% if completion_requirements.materials.passed %}fa-check{% else %}fa-hourglass-half{% endif %}"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">All Materials</div>
+                                <small class="text-muted">{{ completion_requirements.materials.done }}/{{ completion_requirements.materials.total }} completed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="req-card {% if completion_requirements.assignments.passed %}passed{% else %}pending{% endif %}">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="req-icon {% if completion_requirements.assignments.passed %}passed{% else %}pending{% endif %}">
+                                <i class="fas {% if completion_requirements.assignments.passed %}fa-check{% else %}fa-hourglass-half{% endif %}"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">All Assignments</div>
+                                <small class="text-muted">{{ completion_requirements.assignments.done }}/{{ completion_requirements.assignments.total }} submitted</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="req-card {% if completion_requirements.grades.passed %}passed{% else %}pending{% endif %}">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="req-icon {% if completion_requirements.grades.passed %}passed{% else %}pending{% endif %}">
+                                <i class="fas {% if completion_requirements.grades.passed %}fa-check{% else %}fa-hourglass-half{% endif %}"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">All Graded</div>
+                                <small class="text-muted">{{ completion_requirements.grades.done }}/{{ completion_requirements.grades.total }} graded</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Certificate Section -->
+    {% if is_completed %}
+    <div class="mb-4">
+        {% if is_eligible_for_certificate and certificate %}
+        <div class="cert-section">
+            <div class="cert-badge"><i class="fas fa-award"></i></div>
+            <h4 class="fw-bold text-success mb-2">Certificate Earned!</h4>
+            <p class="text-muted mb-4">
+                Congratulations! You've met all the requirements. Your certificate of completion is ready.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{% url 'students:download_certificate' certificate.id %}" class="btn btn-success btn-lg fw-bold px-4 shadow-sm">
+                    <i class="fas fa-download me-2"></i>Download Certificate (PDF)
+                </a>
+                <a href="{% url 'students:verify_certificate' certificate.id %}" target="_blank" class="btn btn-outline-success btn-lg fw-bold px-4">
+                    <i class="fas fa-eye me-2"></i>Verify Certificate
+                </a>
+            </div>
+            <p class="text-muted small mt-3 mb-0">
+                <i class="fas fa-shield-alt me-1"></i>Certificate ID: {{ certificate.id }}
+            </p>
+        </div>
+        {% else %}
+        <div class="cert-pending-section">
+            <div class="pending-badge"><i class="fas fa-hourglass-half"></i></div>
+            <h4 class="fw-bold text-warning mb-2">Certificate Not Yet Available</h4>
+            <p class="text-muted mb-3">
+                Complete all requirements below to unlock your certificate:
+            </p>
+            <div class="d-inline-flex flex-column gap-2 text-start">
+                {% if not completion_requirements.materials.passed %}
+                <div class="text-danger small">
+                    <i class="fas fa-times-circle me-2"></i>
+                    Complete remaining materials ({{ completion_requirements.materials.done }}/{{ completion_requirements.materials.total }} done)
+                </div>
+                {% endif %}
+                {% if not completion_requirements.assignments.passed %}
+                <div class="text-danger small">
+                    <i class="fas fa-times-circle me-2"></i>
+                    Submit remaining assignments ({{ completion_requirements.assignments.done }}/{{ completion_requirements.assignments.total }} submitted)
+                </div>
+                {% endif %}
+                {% if not completion_requirements.grades.passed %}
+                <div class="text-warning small">
+                    <i class="fas fa-clock me-2"></i>
+                    Waiting for grading ({{ completion_requirements.grades.done }}/{{ completion_requirements.grades.total }} graded)
+                </div>
+                {% endif %}
+            </div>
+            {% if not completion_requirements.assignments.passed %}
+            <div class="mt-3">
+                <a href="{% url 'students:submissions' %}" class="btn btn-warning fw-bold px-4">
+                    <i class="fas fa-file-arrow-up me-2"></i>Go to Assignments
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    {% if is_completed %}
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'students:course_materials' course.id %}" class="btn btn-outline-primary fw-bold">
+            <i class="fas fa-book-open me-2"></i>Review Materials
+        </a>
+        <a href="{% url 'students:submissions' %}" class="btn btn-outline-info fw-bold">
+            <i class="fas fa-file-arrow-up me-2"></i>View Assignments
+        </a>
+        <a href="{% url 'students:my_courses' %}" class="btn btn-outline-secondary fw-bold">
+            <i class="fas fa-arrow-left me-2"></i>Back to My Courses
+        </a>
+    </div>
+    {% endif %}
 
     <!-- Assignments Table -->
     <div class="card border-0 shadow-sm">

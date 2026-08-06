@@ -9,7 +9,6 @@
   .reader-shell {
     max-width: 100%;
     margin: 0 auto;
-    padding: 0;
     width: 100%;
   }
 
@@ -17,19 +16,27 @@
     background: var(--brand-navy);
     color: #fff;
     border-radius: 8px;
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 0.85rem;
     display: flex;
     flex-direction: column;
-    flex-sm-row: row;
     justify-content: space-between;
     gap: 0.75rem;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   @media (max-width: 575.98px) {
     .course-hero {
-      border-radius: 4px;
-      padding: 0.75rem 0.6rem;
+      border-radius: 6px;
+      padding: 0.65rem 0.75rem;
+      gap: 0.5rem;
+    }
+    .course-hero-stats {
+      text-align: left !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
   }
 
@@ -42,16 +49,17 @@
   }
 
   .course-hero h1 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
     letter-spacing: 0;
-    margin: 0 0 0.25rem;
+    margin: 0.2rem 0 0.25rem;
     word-break: break-word;
+    color: #fff;
   }
 
   @media (min-width: 768px) {
     .course-hero h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
     }
   }
 
@@ -60,18 +68,19 @@
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 0.75rem 0.85rem;
-    margin: 0.75rem 0;
+    margin: 0.65rem 0;
   }
 
   @media (max-width: 575.98px) {
     .progress-panel {
-      border-radius: 4px;
-      padding: 0.65rem 0.5rem;
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      margin: 0.5rem 0;
     }
   }
 
   .progress-track {
-    height: 9px;
+    height: 8px;
     border-radius: 999px;
     background: #e2e8f0;
     overflow: hidden;
@@ -86,18 +95,19 @@
     background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
     overflow: hidden;
   }
 
   @media (max-width: 575.98px) {
     .section-card {
-      border-radius: 4px;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
     }
   }
 
   .section-head {
-    padding: 0.75rem 0.85rem;
+    padding: 0.65rem 0.85rem;
     border-bottom: 1px solid #e2e8f0;
     display: flex;
     align-items: center;
@@ -108,12 +118,12 @@
 
   @media (max-width: 575.98px) {
     .section-head {
-      padding: 0.6rem 0.5rem;
+      padding: 0.5rem 0.65rem;
     }
   }
 
   .section-head h2 {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 800;
     margin: 0;
     color: var(--brand-dark);
@@ -126,28 +136,32 @@
 
   @media (max-width: 575.98px) {
     .section-body {
-      padding: 0.5rem 0.35rem;
+      padding: 0.55rem 0.65rem;
     }
   }
 
   .syllabus-grid {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    padding: 0.5rem 0;
+    overflow: hidden;
   }
 
   .syl-block {
-    border-left: 4px solid var(--brand-accent);
+    border-left: 3px solid var(--brand-accent);
     background: var(--brand-light);
-    border-radius: 0 7px 7px 0;
-    padding: 0.75rem 0.85rem;
+    border-radius: 0 6px 6px 0;
+    padding: 0.65rem 0.75rem;
+    margin: 0.5rem 0;
+    overflow: hidden;
   }
 
   .syl-block h3 {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     text-transform: uppercase;
     color: var(--brand-navy);
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.35rem;
     letter-spacing: 0.04em;
   }
 
@@ -155,19 +169,20 @@
     background: #fff;
     border: 1px solid #dbe3ee;
     border-radius: 8px;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
     overflow: hidden;
   }
 
   @media (max-width: 575.98px) {
     .module-card {
-      border-radius: 4px;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
     }
   }
 
   .module-head {
     background: var(--brand-light);
-    padding: 0.75rem 0.85rem;
+    padding: 0.65rem 0.85rem;
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
@@ -178,7 +193,7 @@
 
   @media (max-width: 575.98px) {
     .module-head {
-      padding: 0.6rem 0.5rem;
+      padding: 0.55rem 0.65rem;
     }
   }
 
@@ -188,7 +203,7 @@
   }
 
   .module-head h3 {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 800;
     margin: 0;
     letter-spacing: 0;
@@ -197,9 +212,9 @@
   .module-notes {
     border-left: 4px solid var(--brand-orange);
     background: #fff7ed;
-    padding: 0.75rem 0.85rem;
-    border-radius: 0 7px 7px 0;
-    margin-bottom: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 0.65rem;
   }
 
   .lesson-grid {
@@ -216,20 +231,21 @@
     color: inherit;
     display: flex;
     gap: 0.65rem;
-    min-height: 110px;
+    min-height: 100px;
     background: #fff;
   }
 
   @media (max-width: 575.98px) {
     .lesson-card {
-      border-radius: 4px;
-      padding: 0.6rem 0.5rem;
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      min-height: auto;
     }
   }
 
   .lesson-card:hover {
     border-color: var(--brand-accent);
-    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
   }
 
   .lesson-card.locked {
@@ -262,7 +278,7 @@
 
   .badge-soft {
     border-radius: 999px;
-    padding: 0.25rem 0.55rem;
+    padding: 0.2rem 0.5rem;
     font-size: 0.72rem;
     font-weight: 800;
   }
@@ -292,29 +308,29 @@
 
   .ck-content {
     color: #334155;
-    line-height: 1.75;
+    line-height: 1.7;
   }
 
   .ck-content img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   .ck-content figure {
-    margin: 0.75rem 0;
+    margin: 0.65rem 0;
   }
 
   .ck-content iframe {
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   .empty-state {
     text-align: center;
-    padding: 2rem 0.5rem;
+    padding: 1.5rem 0.5rem;
     color: #64748b;
   }
 </style>
@@ -335,11 +351,11 @@
     <div>
       <a href="{% url 'students:my_courses' %}" class="text-white text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> Back to courses</a>
       <h1>{{ course.title }}</h1>
-      <div class="text-white-50 small">{{ course.assigned_instructor.get_full_name|default:"Instructor" }}</div>
+      <div class="text-white small">{{ course.assigned_instructor.get_full_name|default:"Instructor" }}</div>
     </div>
-    <div class="text-end">
+    <div class="text-end course-hero-stats">
       <div class="fw-bold">{{ progress_pct }}%</div>
-      <div class="small text-white-50">{{ completed_count }} of {{ total_count }} materials</div>
+      <div class="small text-white">{{ completed_count }} of {{ total_count }} materials</div>
     </div>
   </div>
 
@@ -350,6 +366,25 @@
     </div>
     <div class="progress-track"><div class="progress-fill" style="width: {{ progress_pct }}%;"></div></div>
   </div>
+
+  {% if enrollment.status == 'completed' %}
+  <div class="section-card" style="border-left: 4px solid #22c55e; background: linear-gradient(135deg, #f0fdf4, #ecfeff);">
+    <div class="section-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 py-3">
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:44px;height:44px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="fw-bold text-success">Course Completed!</div>
+          <div class="small text-muted">You can review all materials below for revision. View your report to access your certificate.</div>
+        </div>
+      </div>
+      <a href="{% url 'students:course_report' course.pk %}" class="btn btn-success fw-bold px-4 shadow-sm flex-shrink-0">
+        <i class="fas fa-chart-bar me-2"></i>View Course Report
+      </a>
+    </div>
+  </div>
+  {% endif %}
 
   <section class="section-card">
     <div class="section-head">
@@ -363,7 +398,7 @@
     </div>
     <div id="syllabusCollapse" class="section-body collapse">
       {% if syllabus %}
-      <div class="syllabus-grid ck-content">
+      <div class="syllabus-grid ck-content p-2 p-sm-3">
         {% if syllabus.instructor_intro %}<div class="syl-block"><h3>Instructor Introduction</h3>{{ syllabus.instructor_intro|safe }}</div>{% endif %}
         {% if syllabus.learning_outcomes %}<div class="syl-block"><h3>Learning Outcomes</h3>{{ syllabus.learning_outcomes|safe }}</div>{% endif %}
         {% if syllabus.course_relevance %}<div class="syl-block"><h3>Course Relevance</h3>{{ syllabus.course_relevance|safe }}</div>{% endif %}

@@ -108,6 +108,13 @@
                 <div class="nav-section-label">Account</div>
                 <ul class="nav flex-column">
                     <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'my_courses' %}active{% endif %}"
+                           href="{% url 'students:my_courses' %}">
+                            <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                            <span class="nav-label">Course Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'my_certificates' %}active{% endif %}"
                            href="{% url 'students:my_certificates' %}">
                             <span class="nav-icon"><i class="fas fa-certificate"></i></span>

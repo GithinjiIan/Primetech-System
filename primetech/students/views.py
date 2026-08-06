@@ -62,7 +62,10 @@ def course_report(request, course_id):
         course=course, is_published=True
     ).count()
     completed_materials = MaterialProgress.objects.filter(
-        student=request.user, material__course=course, completed=True
+        student=request.user,
+        material__course=course,
+        material__is_published=True,
+        completed=True,
     ).count()
     progress_pct = int((completed_materials / total_materials) * 100) if total_materials else 0
 
@@ -72,19 +75,49 @@ def course_report(request, course_id):
     ).order_by('due_date')
 
     assignment_rows = []
+    total_assignments = 0
+    submitted_count = 0
+    graded_count = 0
     for assignment in assignments:
+        total_assignments += 1
         submission = Submission.objects.filter(
             assignment=assignment, student=request.user
         ).select_related('grade').first()
+        grade = None
+        if submission:
+            submitted_count += 1
+            try:
+                grade = submission.grade
+                if grade:
+                    graded_count += 1
+            except Grade.DoesNotExist:
+                grade = None
         assignment_rows.append({
             'assignment': assignment,
             'submission': submission,
-            'grade': submission.grade if submission and hasattr(submission, 'grade') else None,
+            'grade': grade,
         })
 
-    # Certificate
+    # Completion requirements check
+    all_materials_done = total_materials > 0 and completed_materials == total_materials
+    all_assignments_submitted = total_assignments == 0 or submitted_count == total_assignments
+    all_graded = total_assignments == 0 or graded_count == total_assignments
+    is_eligible_for_certificate = (
+        enrollment.status == 'completed'
+        and all_materials_done
+        and all_assignments_submitted
+        and all_graded
+    )
+
+    completion_requirements = {
+        'materials': {'done': completed_materials, 'total': total_materials, 'passed': all_materials_done},
+        'assignments': {'done': submitted_count, 'total': total_assignments, 'passed': all_assignments_submitted},
+        'grades': {'done': graded_count, 'total': total_assignments, 'passed': all_graded},
+    }
+
+    # Certificate — only create when fully eligible
     certificate = None
-    if enrollment.status == 'completed':
+    if is_eligible_for_certificate:
         certificate = _get_or_create_certificate(enrollment)
 
     return render(request, 'students/course_report.html', {
@@ -95,7 +128,10 @@ def course_report(request, course_id):
         'progress_pct': progress_pct,
         'assignment_rows': assignment_rows,
         'certificate': certificate,
+        'completion_date': certificate.issued_at.strftime('%B %d, %Y') if certificate else None,
         'is_completed': enrollment.status == 'completed',
+        'is_eligible_for_certificate': is_eligible_for_certificate,
+        'completion_requirements': completion_requirements,
     })
 
 
@@ -272,7 +308,7 @@ def _split_html_pages(html, current_page):
 def student_dashboard(request):
     """Student dashboard: enrolled courses and notifications."""
     enrollments = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).select_related('course', 'course__category')
 
     notifications = Notification.objects.filter(
@@ -286,8 +322,11 @@ def student_dashboard(request):
         is_published=True,
     ).exclude(submissions__student=request.user).count()
 
+    completed_enrollments = enrollments.filter(status='completed')
+
     return render(request, 'students/dashboard.html', {
         'enrollments': enrollments,
+        'completed_enrollments': completed_enrollments,
         'notifications': notifications,
         'pending_assignments': pending_assignments,
     })
@@ -326,7 +365,7 @@ def student_notification_detail(request, pk):
 def my_courses(request):
     """Show ONLY the courses this student is enrolled in."""
     enrollments = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).select_related('course', 'course__category', 'course__assigned_instructor')
 
     for enrollment in enrollments:
@@ -354,7 +393,7 @@ def course_materials(request, course_id):
       - Mark-as-complete POST action is supported.
     """
     course = get_object_or_404(Course, pk=course_id, is_active=True)
-    enrollment = get_object_or_404(Enrollment, student=request.user, course=course, status='active')
+    enrollment = get_object_or_404(Enrollment, student=request.user, course=course, status__in=['active', 'completed'])
 
     # ── Handle mark-as-complete POST ────────────────────────────
     if request.method == 'POST':
@@ -406,7 +445,7 @@ def course_materials(request, course_id):
 def material_detail(request, course_id, material_id):
     """View a single course material."""
     course = get_object_or_404(Course, pk=course_id, is_active=True)
-    get_object_or_404(Enrollment, student=request.user, course=course, status='active')
+    enrollment = get_object_or_404(Enrollment, student=request.user, course=course, status__in=['active', 'completed'])
     material = get_object_or_404(CourseMaterial, pk=material_id, course=course, is_published=True)
     completed_ids = _completed_material_ids(request.user, course)
 
@@ -423,16 +462,15 @@ def material_detail(request, course_id, material_id):
     prev_material_id = all_material_ids[current_index - 1] if current_index > 0 else None
     next_material_id = all_material_ids[current_index + 1] if current_index < len(all_material_ids) - 1 else None
 
-    if request.method == 'POST':
+    if request.method == 'POST' and enrollment.status == 'active':
         progress.mark_complete()
         
         # If this is the last material in the entire course sequence, mark enrollment as completed
         if not next_material_id:
-            enrollment = get_object_or_404(Enrollment, student=request.user, course=course, status='active')
             enrollment.status = 'completed'
             enrollment.save()
-            messages.success(request, f'Congratulations! You have completed the course "{course.title}".')
-            return redirect('students:my_courses')
+            messages.success(request, f'Congratulations! You have completed the course "{course.title}". Review your course report below.')
+            return redirect('students:course_report', course_id=course_id)
 
         messages.success(request, f'"{material.title}" marked as complete!')
         # Go to next material if available, else back to list
@@ -466,6 +504,7 @@ def material_detail(request, course_id, material_id):
         'total_pages': total_pages,
         'current_page': current_page,
         'embed_url': embed_url,
+        'enrollment': enrollment,
     })
 
 
@@ -474,7 +513,7 @@ def material_detail(request, course_id, material_id):
 def pdf_reader(request, course_id, material_id):
     """Stream a published PDF for an enrolled student inside the same-site reader."""
     course = get_object_or_404(Course, pk=course_id, is_active=True)
-    get_object_or_404(Enrollment, student=request.user, course=course, status='active')
+    get_object_or_404(Enrollment, student=request.user, course=course, status__in=['active', 'completed'])
     material = get_object_or_404(
         CourseMaterial,
         pk=material_id,
@@ -502,7 +541,7 @@ def pdf_reader(request, course_id, material_id):
 def student_sessions(request):
     """Show scheduled sessions for all enrolled courses."""
     enrolled_course_ids = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).values_list('course_id', flat=True)
 
     sessions = ClassSession.objects.filter(
@@ -517,7 +556,7 @@ def student_sessions(request):
 def student_submissions(request):
     """List all assignments for enrolled courses and submission status."""
     enrolled_course_ids = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).values_list('course_id', flat=True)
 
     assignments = Assignment.objects.filter(
@@ -542,7 +581,7 @@ def student_submissions(request):
 def submit_assignment(request, assignment_id):
     """Submit or resubmit work for an assignment."""
     enrolled_course_ids = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).values_list('course_id', flat=True)
 
     assignment = get_object_or_404(
@@ -617,7 +656,7 @@ def student_profile(request):
         form = StudentProfileForm(instance=request.user)
 
     enrollments = Enrollment.objects.filter(
-        student=request.user, status='active'
+        student=request.user, status__in=['active', 'completed']
     ).select_related('course')
 
     return render(request, 'students/student_profile.html', {
