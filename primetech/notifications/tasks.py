@@ -4,8 +4,10 @@ Celery tasks for sending emails asynchronously.
 import logging
 
 from celery import shared_task
+from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils.html import strip_tags
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
@@ -59,7 +61,6 @@ def send_welcome_email(self, user_id, temp_password):
 def send_password_reset_email(self, user_id):
     """Send password reset email with a secure token link."""
     from django.contrib.auth import get_user_model
-    from accounts.tokens import password_reset_token
     User = get_user_model()
 
     try:
@@ -70,8 +71,12 @@ def send_password_reset_email(self, user_id):
 
     try:
         uid = urlsafe_base64_encode(force_bytes(user.pk))
-        token = password_reset_token.make_token(user)
-        reset_url = f"{settings.SITE_URL}/accounts/password/reset/{uid}/{token}/"
+        token = default_token_generator.make_token(user)
+        reset_path = reverse(
+            'accounts:password_reset_confirm',
+            kwargs={'uidb64': uid, 'token': token},
+        )
+        reset_url = f"{settings.SITE_URL.rstrip('/')}{reset_path}"
 
         subject = 'PrimeTech LMS — Password Reset'
         html_message = render_to_string('emails/password_reset.html', {

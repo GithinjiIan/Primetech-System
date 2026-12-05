@@ -1,5 +1,6 @@
 
 import os
+import ssl
 from pathlib import Path
 from decouple import config
 from django.core.exceptions import ImproperlyConfigured
@@ -122,6 +123,19 @@ DATABASES = {
         'PORT': config('DB_PORT'),
     }
 }
+
+# ── Redis cache configuration ─────────────────────────────────── 
+UPSTASH_REDIS_URL = config('UPSTASH_REDIS_URL')
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": UPSTASH_REDIS_URL,
+        "KEY_PREFIX": "dev",
+        "TIMEOUT": 300,  # seconds
+    }
+}   
+
 #=========Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -173,16 +187,6 @@ if not DEBUG:
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# ── Redis cache configuration ─────────────────────────────────── 
-CACHES = {
-    'default': {
-        'BACKEND': 'django_redis.cache.RedisCache',
-        'LOCATION': 'redis://127.0.0.1:6379/1',
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
-    }
-}   
 
 
 #=================== Single SESSION_ENGINE definition (To switch in production)
@@ -202,8 +206,10 @@ EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 EMAIL_TIMEOUT = 60
 
 # ── Celery configuration ────────────────────────────────────────
-CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='redis://127.0.0.1:6379/0')
+CELERY_BROKER_URL = config('CELERY_BROKER_URL', default=UPSTASH_REDIS_URL)
 CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default=CELERY_BROKER_URL)
+CELERY_BROKER_USE_SSL = {'ssl_cert_reqs': ssl.CERT_REQUIRED}
+CELERY_REDIS_BACKEND_USE_SSL = {'ssl_cert_reqs': ssl.CERT_REQUIRED}
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'

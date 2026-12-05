@@ -3,7 +3,7 @@ Forms for authentication and user management.
 """
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm
 
 User = get_user_model()
 
@@ -55,8 +55,8 @@ class ForcePasswordChangeForm(SetPasswordForm):
     )
 
 
-class ForgotPasswordForm(forms.Form):
-    """Form for requesting a password reset link."""
+class AsyncPasswordResetForm(PasswordResetForm):
+    """Use Django's reset form eligibility rules while queueing email delivery."""
 
     email = forms.EmailField(
         widget=forms.EmailInput(attrs={
@@ -65,3 +65,9 @@ class ForgotPasswordForm(forms.Form):
             'id': 'email',
         })
     )
+
+    def save(self, *args, **kwargs):
+        from notifications.tasks import send_password_reset_email
+
+        for user in self.get_users(self.cleaned_data['email']):
+            send_password_reset_email.delay(user.pk)

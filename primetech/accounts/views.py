@@ -10,9 +10,9 @@ from django.utils.encoding import force_str
 from django.views.decorators.http import require_POST, require_http_methods
 from django.views.decorators.cache import never_cache
 
-from .forms import LoginForm, ForcePasswordChangeForm, ForgotPasswordForm
+from .forms import LoginForm, ForcePasswordChangeForm
 from .decorators import student_required, staff_required
-from .tokens import email_verification_token, password_reset_token
+from .tokens import email_verification_token
 
 User = get_user_model()
 
@@ -99,55 +99,6 @@ def force_password_change(request):
         form = ForcePasswordChangeForm(request.user)
 
     return render(request, 'accounts/force_password_change.html', {'form': form})
-
-
-def forgot_password_view(request):
-    """Handle forgot-password requests."""
-    if request.method == 'POST':
-        form = ForgotPasswordForm(request.POST)
-        if form.is_valid():
-            email = form.cleaned_data['email']
-            try:
-                user = User.objects.get(email=email)
-                from notifications.tasks import send_password_reset_email
-                send_password_reset_email.delay(user.id)
-            except User.DoesNotExist:
-                pass  # Don't reveal whether the email exists
-            messages.success(
-                request,
-                'If an account exists with that email, a password reset link has been sent.'
-            )
-            return redirect('accounts:forgot_password')
-    else:
-        form = ForgotPasswordForm()
-
-    return render(request, 'accounts/forgotpassword.html', {'form': form})
-
-
-def password_reset_confirm_view(request, uidb64, token):
-    """Validate token and allow user to set a new password."""
-    try:
-        uid = force_str(urlsafe_base64_decode(uidb64))
-        user = User.objects.get(pk=uid)
-    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
-        user = None
-
-    if user is not None and password_reset_token.check_token(user, token):
-        if request.method == 'POST':
-            form = ForcePasswordChangeForm(user, request.POST)
-            if form.is_valid():
-                form.save()
-                messages.success(request, 'Password reset successful. Please log in.')
-                return redirect('accounts:login')
-        else:
-            form = ForcePasswordChangeForm(user)
-        return render(request, 'accounts/password_reset_confirm.html', {
-            'form': form, 'validlink': True,
-        })
-    else:
-        return render(request, 'accounts/password_reset_confirm.html', {
-            'validlink': False,
-        })
 
 
 # ── email verification ──────────────────────────────────────────
